@@ -1,0 +1,14 @@
+*.ppm !text !filter !merge !diff
+*.png !text !filter !merge !diff
+*.jpg !text !filter !merge !diff
+*.jpeg !text !filter !merge !diff
+*.gif !text !filter !merge !diff
+*.webp !text !filter !merge !diff
+*.bmp !text !filter !merge !diff
+*.EFI !text !filter !merge !diff
+*.efi !text !filter !merge !diff
+*.img !text !filter !merge !diff
+*.iso !text !filter !merge !diff
+*.pdb !text !filter !merge !diff
+*.map !text !filter !merge !diff
+*.bin !text !filter !merge !diff
