@@ -1,0 +1,38 @@
+rustc --edition=2021 --crate-type=lib --emit=obj -D warnings -C panic=abort -C opt-level=2 -C no-vectorize-loops -C no-vectorize-slp --target x86_64-unknown-uefi -C no-redzone=yes src/kernel/tty_input.rs -o build/obj/src/kernel/tty_input.rs.obj
+/tmp/toolchain/usr/bin/nasm -f bin -Wall -Werror src/boot/bios/mbr.asm -o build/bios-mbr.bin
+c++ -std=c++17 -ffreestanding -fno-exceptions -fno-rtti -Iinclude -Wall -Wextra -Werror -c src/ui/pixel_codec.cpp -o build/host/pixel_codec.o
+error: declaration of a `no_mangle` function
+ --> src/kernel/tty_input.rs:5:1
+  |
+5 | #[no_mangle]
+  | ^^^^^^^^^^^^
+  |
+  = note: the linker's behavior with multiple libraries exporting duplicate symbol names is undefined and Rust cannot provide guarantees when you manually override them
+note: the lint level is defined here
+ --> src/kernel/tty_input.rs:2:11
+  |
+2 | #![forbid(unsafe_code)]
+  |           ^^^^^^^^^^^
+
+rustc --edition=2021 --crate-type=lib --emit=obj -D warnings -C panic=abort -C opt-level=2 -C no-vectorize-loops -C no-vectorize-slp src/kernel/tty_input.rs -o build/host/tty_input.o
+error: aborting due to 1 previous error
+
+make: *** [Makefile:110: build/obj/src/kernel/tty_input.rs.obj] Error 1
+make: *** Waiting for unfinished jobs....
+error: declaration of a `no_mangle` function
+ --> src/kernel/tty_input.rs:5:1
+  |
+5 | #[no_mangle]
+  | ^^^^^^^^^^^^
+  |
+  = note: the linker's behavior with multiple libraries exporting duplicate symbol names is undefined and Rust cannot provide guarantees when you manually override them
+note: the lint level is defined here
+ --> src/kernel/tty_input.rs:2:11
+  |
+2 | #![forbid(unsafe_code)]
+  |           ^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+make: *** [Makefile:114: build/host/tty_input.o] Error 1
+Meridian OS tools: archive-snapshot-1e0f8af @ 1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda

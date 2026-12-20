@@ -1,0 +1,79 @@
+build/obj/src/kernel/tty_input.rs.obj: x86-64 COFF object file, not stripped, 4 sections, symbol offset=0x13e, 13 symbols, 1st section name ".text", 2nd section name ".data"
+
+build/obj/src/kernel/tty_input.rs.obj:     file format pe-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <os_tty_classify_v1>:
+   0:	0f b6 c9             	movzbl %cl,%ecx
+   3:	89 d0                	mov    %edx,%eax
+   5:	83 e0 08             	and    $0x8,%eax
+   8:	c1 e8 03             	shr    $0x3,%eax
+   b:	83 f9 0d             	cmp    $0xd,%ecx
+   e:	41 0f 94 c2          	sete   %r10b
+  12:	41 84 c2             	test   %al,%r10b
+  15:	74 1e                	je     35 <os_tty_classify_v1+0x35>
+  17:	b9 0a 00 00 00       	mov    $0xa,%ecx
+  1c:	f6 c2 04             	test   $0x4,%dl
+  1f:	75 19                	jne    3a <os_tty_classify_v1+0x3a>
+  21:	f6 c2 01             	test   $0x1,%dl
+  24:	75 30                	jne    56 <os_tty_classify_v1+0x56>
+  26:	41 b8 0a 00 00 00    	mov    $0xa,%r8d
+  2c:	b8 00 01 00 00       	mov    $0x100,%eax
+  31:	44 09 c0             	or     %r8d,%eax
+  34:	c3                   	ret
+  35:	f6 c2 04             	test   $0x4,%dl
+  38:	74 0a                	je     44 <os_tty_classify_v1+0x44>
+  3a:	b8 00 02 00 00       	mov    $0x200,%eax
+  3f:	44 39 c1             	cmp    %r8d,%ecx
+  42:	74 1d                	je     61 <os_tty_classify_v1+0x61>
+  44:	b8 00 01 00 00       	mov    $0x100,%eax
+  49:	f6 c2 01             	test   $0x1,%dl
+  4c:	75 03                	jne    51 <os_tty_classify_v1+0x51>
+  4e:	09 c8                	or     %ecx,%eax
+  50:	c3                   	ret
+  51:	83 f9 0a             	cmp    $0xa,%ecx
+  54:	75 0f                	jne    65 <os_tty_classify_v1+0x65>
+  56:	41 b8 0a 00 00 00    	mov    $0xa,%r8d
+  5c:	b8 00 03 00 00       	mov    $0x300,%eax
+  61:	44 09 c0             	or     %r8d,%eax
+  64:	c3                   	ret
+  65:	b8 00 04 00 00       	mov    $0x400,%eax
+  6a:	45 89 c8             	mov    %r9d,%r8d
+  6d:	44 39 c9             	cmp    %r9d,%ecx
+  70:	74 ef                	je     61 <os_tty_classify_v1+0x61>
+  72:	31 c0                	xor    %eax,%eax
+  74:	3b 4c 24 30          	cmp    0x30(%rsp),%ecx
+  78:	ba 00 05 00 00       	mov    $0x500,%edx
+  7d:	0f 44 c2             	cmove  %edx,%eax
+  80:	3b 4c 24 28          	cmp    0x28(%rsp),%ecx
+  84:	0f 44 c2             	cmove  %edx,%eax
+  87:	09 c8                	or     %ecx,%eax
+  89:	c3                   	ret
+build/obj/src/ui/pixel_codec.cpp.obj: x86-64 COFF object file, not stripped, 6 sections, symbol offset=0xa73, 16 symbols, created Sun Dec 20 16:24:48 2026, 1st section name ".text", 2nd section name ".data"
+
+build/obj/src/ui/pixel_codec.cpp.obj:     file format pe-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <os_pixel_encode_v1>:
+   0:	89 c8                	mov    %ecx,%eax
+   2:	85 d2                	test   %edx,%edx
+   4:	74 06                	je     c <os_pixel_encode_v1+0xc>
+   6:	25 ff ff ff 00       	and    $0xffffff,%eax
+   b:	c3                   	ret
+   c:	89 c1                	mov    %eax,%ecx
+   e:	c1 e9 10             	shr    $0x10,%ecx
+  11:	0f b6 c9             	movzbl %cl,%ecx
+  14:	89 c2                	mov    %eax,%edx
+  16:	81 e2 00 ff 00 00    	and    $0xff00,%edx
+  1c:	09 ca                	or     %ecx,%edx
+  1e:	0f b6 c0             	movzbl %al,%eax
+  21:	c1 e0 10             	shl    $0x10,%eax
+  24:	09 d0                	or     %edx,%eax
+  26:	c3                   	ret
+Entry 1 0000000000000000 00000000 Import Directory [parts of .idata]
+Entry b 0000000000000000 00000000 Bound Import Directory
+Entry d 0000000000000000 00000000 Delay Import Directory

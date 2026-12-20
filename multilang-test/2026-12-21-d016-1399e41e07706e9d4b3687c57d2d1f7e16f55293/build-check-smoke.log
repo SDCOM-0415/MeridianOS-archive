@@ -1,0 +1,86 @@
+2026-12-21T00:25:12+08:00
+rustc 1.85.1 (4eb161250 2025-03-15)
+binary: rustc
+commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181
+commit-date: 2025-03-15
+host: x86_64-unknown-linux-gnu
+release: 1.85.1
+LLVM version: 19.1.7
+x86_64-unknown-linux-gnu
+x86_64-unknown-uefi
+Debian clang version 19.1.7 (3+b1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /tmp/toolchain/usr/lib/llvm-19/bin
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
++ make clean
+rm -rf -- 'build'
++ make -j4 all check
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -g -MMD -MP -MF build/obj/src/arch/x86_64/interrupt_entry.S.d -c src/arch/x86_64/interrupt_entry.S -o build/obj/src/arch/x86_64/interrupt_entry.S.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/interrupts.c.d -c src/arch/x86_64/interrupts.c -o build/obj/src/arch/x86_64/interrupts.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/paging.c.d -c src/arch/x86_64/paging.c -o build/obj/src/arch/x86_64/paging.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/pci.c.d -c src/arch/x86_64/pci.c -o build/obj/src/arch/x86_64/pci.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/serial.c.d -c src/arch/x86_64/serial.c -o build/obj/src/arch/x86_64/serial.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -g -MMD -MP -MF build/obj/src/arch/x86_64/thread_context.S.d -c src/arch/x86_64/thread_context.S -o build/obj/src/arch/x86_64/thread_context.S.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/virtio_blk.c.d -c src/arch/x86_64/virtio_blk.c -o build/obj/src/arch/x86_64/virtio_blk.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/bios.c.d -c src/boot/bios.c -o build/obj/src/boot/bios.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -g -MMD -MP -MF build/obj/src/boot/handoff.S.d -c src/boot/handoff.S -o build/obj/src/boot/handoff.S.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/loader.c.d -c src/boot/loader.c -o build/obj/src/boot/loader.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/map.c.d -c src/boot/map.c -o build/obj/src/boot/map.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/uefi.c.d -c src/boot/uefi.c -o build/obj/src/boot/uefi.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/console.c.d -c src/kernel/console.c -o build/obj/src/kernel/console.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/log.c.d -c src/kernel/log.c -o build/obj/src/kernel/log.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/main.c.d -c src/kernel/main.c -o build/obj/src/kernel/main.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/memory.c.d -c src/kernel/memory.c -o build/obj/src/kernel/memory.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/runtime.c.d -c src/kernel/runtime.c -o build/obj/src/kernel/runtime.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/scheduler.c.d -c src/kernel/scheduler.c -o build/obj/src/kernel/scheduler.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/shell.c.d -c src/kernel/shell.c -o build/obj/src/kernel/shell.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/surface.c.d -c src/kernel/surface.c -o build/obj/src/kernel/surface.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/text.c.d -c src/kernel/text.c -o build/obj/src/kernel/text.c.obj
+/tmp/toolchain/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/tty.c.d -c src/kernel/tty.c -o build/obj/src/kernel/tty.c.obj
+/tmp/toolchain/usr/bin/clang++-19 --target=x86_64-pc-win32-coff -Iinclude -std=c++17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -MMD -MP -MF build/obj/src/ui/pixel_codec.cpp.d -c src/ui/pixel_codec.cpp -o build/obj/src/ui/pixel_codec.cpp.obj
+rustc --edition=2021 --crate-type=lib --emit=obj -D warnings -C panic=abort -C opt-level=2 -C no-vectorize-loops -C no-vectorize-slp --target x86_64-unknown-uefi -C no-redzone=yes src/kernel/tty_input.rs -o build/obj/src/kernel/tty_input.rs.obj
+/tmp/toolchain/usr/bin/nasm -f bin -Wall -Werror src/boot/bios/mbr.asm -o build/bios-mbr.bin
+c++ -std=c++17 -ffreestanding -fno-exceptions -fno-rtti -Iinclude -Wall -Wextra -Werror -c src/ui/pixel_codec.cpp -o build/host/pixel_codec.o
+rustc --edition=2021 --crate-type=lib --emit=obj -D warnings -C panic=abort -C opt-level=2 -C no-vectorize-loops -C no-vectorize-slp src/kernel/tty_input.rs -o build/host/tty_input.o
+/tmp/toolchain/usr/bin/lld-link-19 /subsystem:efi_application /entry:efi_main /machine:x64 /nodefaultlib \
+	/base:0x200000 /export:os_bios_entry /noimplib /dynamicbase /fixed:no /Brepro /timestamp:0 /map:build/kernel.map \
+	/debug /pdb:build/kernel.pdb /pdbaltpath:kernel.pdb /out:build/esp/EFI/BOOT/BOOTX64.EFI build/obj/src/arch/x86_64/interrupt_entry.S.obj build/obj/src/arch/x86_64/interrupts.c.obj build/obj/src/arch/x86_64/paging.c.obj build/obj/src/arch/x86_64/pci.c.obj build/obj/src/arch/x86_64/serial.c.obj build/obj/src/arch/x86_64/thread_context.S.obj build/obj/src/arch/x86_64/virtio_blk.c.obj build/obj/src/boot/bios.c.obj build/obj/src/boot/handoff.S.obj build/obj/src/boot/loader.c.obj build/obj/src/boot/map.c.obj build/obj/src/boot/uefi.c.obj build/obj/src/kernel/console.c.obj build/obj/src/kernel/log.c.obj build/obj/src/kernel/main.c.obj build/obj/src/kernel/memory.c.obj build/obj/src/kernel/runtime.c.obj build/obj/src/kernel/scheduler.c.obj build/obj/src/kernel/shell.c.obj build/obj/src/kernel/surface.c.obj build/obj/src/kernel/text.c.obj build/obj/src/kernel/tty.c.obj build/obj/src/ui/pixel_codec.cpp.obj build/obj/src/kernel/tty_input.rs.obj
+Meridian OS tools: archive-snapshot-1e0f8af @ 1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/bios_image.py layout build/esp/EFI/BOOT/BOOTX64.EFI build/bios-kernel.inc
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/virtio_test_image.py build/virtio-test.img
+cc -std=c17 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/surface.c src/kernel/surface.c build/host/pixel_codec.o -o build/test-surface
+cc -std=c17 -Iinclude -Isrc/boot -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/boot_map.c src/boot/map.c src/kernel/memory.c -o build/test-boot-map
+cc -std=c17 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/tty.c src/kernel/tty.c build/host/tty_input.o -o build/test-tty
+cc -std=c17 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/console.c src/kernel/console.c src/kernel/text.c src/kernel/surface.c src/kernel/tty.c build/host/pixel_codec.o build/host/tty_input.o -o build/test-console
+cc -std=c17 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/shell.c src/kernel/shell.c src/kernel/tty.c build/host/tty_input.o -o build/test-shell
+/tmp/toolchain/usr/bin/nasm -f bin -Wall -Werror -Ibuild/ src/boot/bios/stage2.asm -o build/bios-stage2.bin
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/bios_image.py image build/esp/EFI/BOOT/BOOTX64.EFI build/bios-mbr.bin build/bios-stage2.bin build/meridian-bios.img
+build/test-surface
+build/test-boot-map
+build/test-tty
+build/test-console
+build/test-shell
+PYTHONPATH="/tmp/meridian-test/clean3/build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda" python3 -B -m unittest discover -s build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests -p 'test_*.py'
+.......QEMU firmware: BIOS
+QEMU accelerator: tcg (test)
+...QEMU firmware: UEFI
+QEMU accelerator: kvm (test)
+......
+----------------------------------------------------------------------
+Ran 16 tests in 0.150s
+
+OK
++ make smoke
+Meridian OS tools: archive-snapshot-1e0f8af @ 1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/qemu.py --build build smoke
+QEMU firmware: UEFI
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, both TTYs and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/qemu.py --build build --firmware bios smoke
+QEMU firmware: BIOS
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, both TTYs and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
