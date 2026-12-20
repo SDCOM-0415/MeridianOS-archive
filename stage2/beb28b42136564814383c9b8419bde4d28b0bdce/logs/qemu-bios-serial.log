@@ -1,0 +1,89 @@
+Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64809 free_pages=64675 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: ready sectors=4096 queue=1024
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+TTY1 OS> meq m
+MEM total_pages=64809 free_pages=64675 cr3=0x0000000000100000
+TTY1 OS> pci
+00:00.0 8086:29c0 class=060000
+00:01.0 1234:1111 class=030000
+00:02.0 1af4:1001 class=010000
+00:1f.0 8086:2918 class=060100
+00:1f.2 8086:2922 class=010601
+00:1f.3 8086:2930 class=0c0500
+PCI functions=6
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=184
+THREAD idle id=2 state=ready runs=181
+SCHED cooperative reclaimed=4
+TTY1 OS> disk
+VIRTIO-BLK: PASS lba=2 bytes=512 write/read/compare/restore
+TTY1 OS> ticks
+TICKS 256
+TTY1 OS> ticks
+TICKS 295
+TTY1 OS> raw
+RAW ready: type one byte
+RAW byte=0x03
+TTY1 OS> tty
+TTY1 canonical echo=on intr=on
+TTY1 OS> me
+[VT2]
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> echo off
+ECHO off
+Type echo on to restore input echo.
+TTY2 OS> 
+TTY2 canonical echo=off intr=on
+TTY2 OS> 
+ECHO on
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=64809 free_pages=64675 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 475
+TTY2 OS> 
+[VT1]
+TTY1 OS> Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64809 free_pages=64675 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: ready sectors=4096 queue=1024
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+TTY1 OS> fault
