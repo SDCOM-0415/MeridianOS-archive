@@ -1,0 +1,60 @@
+clang --target=x86_64-pc-win32-coff -Iinclude -g -MMD -MP -MF build/obj/src/arch/x86_64/interrupt_entry.S.d -c src/arch/x86_64/interrupt_entry.S -o build/obj/src/arch/x86_64/interrupt_entry.S.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/interrupts.c.d -c src/arch/x86_64/interrupts.c -o build/obj/src/arch/x86_64/interrupts.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/paging.c.d -c src/arch/x86_64/paging.c -o build/obj/src/arch/x86_64/paging.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/pci.c.d -c src/arch/x86_64/pci.c -o build/obj/src/arch/x86_64/pci.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/serial.c.d -c src/arch/x86_64/serial.c -o build/obj/src/arch/x86_64/serial.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -g -MMD -MP -MF build/obj/src/arch/x86_64/thread_context.S.d -c src/arch/x86_64/thread_context.S -o build/obj/src/arch/x86_64/thread_context.S.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/virtio_blk.c.d -c src/arch/x86_64/virtio_blk.c -o build/obj/src/arch/x86_64/virtio_blk.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/bios.c.d -c src/boot/bios.c -o build/obj/src/boot/bios.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -g -MMD -MP -MF build/obj/src/boot/handoff.S.d -c src/boot/handoff.S -o build/obj/src/boot/handoff.S.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/loader.c.d -c src/boot/loader.c -o build/obj/src/boot/loader.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/map.c.d -c src/boot/map.c -o build/obj/src/boot/map.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/uefi.c.d -c src/boot/uefi.c -o build/obj/src/boot/uefi.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/console.c.d -c src/kernel/console.c -o build/obj/src/kernel/console.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/log.c.d -c src/kernel/log.c -o build/obj/src/kernel/log.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/main.c.d -c src/kernel/main.c -o build/obj/src/kernel/main.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/memory.c.d -c src/kernel/memory.c -o build/obj/src/kernel/memory.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/runtime.c.d -c src/kernel/runtime.c -o build/obj/src/kernel/runtime.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/scheduler.c.d -c src/kernel/scheduler.c -o build/obj/src/kernel/scheduler.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/shell.c.d -c src/kernel/shell.c -o build/obj/src/kernel/shell.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/surface.c.d -c src/kernel/surface.c -o build/obj/src/kernel/surface.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/text.c.d -c src/kernel/text.c -o build/obj/src/kernel/text.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/tty.c.d -c src/kernel/tty.c -o build/obj/src/kernel/tty.c.obj
+nasm -f bin -Wall -Werror src/boot/bios/mbr.asm -o build/bios-mbr.bin
+python3 scripts/virtio_test_image.py build/virtio-test.img
+cc -std=c17 -Iinclude -Wall -Wextra -Werror tests/surface.c src/kernel/surface.c -o build/test-surface
+cc -std=c17 -Iinclude -Isrc/boot -Wall -Wextra -Werror tests/boot_map.c src/boot/map.c src/kernel/memory.c -o build/test-boot-map
+cc -std=c17 -Iinclude -Wall -Wextra -Werror tests/tty.c src/kernel/tty.c -o build/test-tty
+cc -std=c17 -Iinclude -Wall -Wextra -Werror tests/console.c src/kernel/console.c src/kernel/text.c src/kernel/surface.c src/kernel/tty.c -o build/test-console
+cc -std=c17 -Iinclude -Wall -Wextra -Werror tests/shell.c src/kernel/shell.c src/kernel/tty.c -o build/test-shell
+lld-link /subsystem:efi_application /entry:efi_main /machine:x64 /nodefaultlib \
+	/base:0x200000 /export:os_bios_entry /noimplib /dynamicbase /fixed:no /Brepro /timestamp:0 /map:build/kernel.map \
+	/debug /pdb:build/kernel.pdb /pdbaltpath:kernel.pdb /out:build/esp/EFI/BOOT/BOOTX64.EFI build/obj/src/arch/x86_64/interrupt_entry.S.obj build/obj/src/arch/x86_64/interrupts.c.obj build/obj/src/arch/x86_64/paging.c.obj build/obj/src/arch/x86_64/pci.c.obj build/obj/src/arch/x86_64/serial.c.obj build/obj/src/arch/x86_64/thread_context.S.obj build/obj/src/arch/x86_64/virtio_blk.c.obj build/obj/src/boot/bios.c.obj build/obj/src/boot/handoff.S.obj build/obj/src/boot/loader.c.obj build/obj/src/boot/map.c.obj build/obj/src/boot/uefi.c.obj build/obj/src/kernel/console.c.obj build/obj/src/kernel/log.c.obj build/obj/src/kernel/main.c.obj build/obj/src/kernel/memory.c.obj build/obj/src/kernel/runtime.c.obj build/obj/src/kernel/scheduler.c.obj build/obj/src/kernel/shell.c.obj build/obj/src/kernel/surface.c.obj build/obj/src/kernel/text.c.obj build/obj/src/kernel/tty.c.obj
+python3 scripts/bios_image.py layout build/esp/EFI/BOOT/BOOTX64.EFI build/bios-kernel.inc
+build/test-surface
+build/test-boot-map
+build/test-tty
+build/test-console
+build/test-shell
+python3 -m unittest discover -s tests -p 'test_*.py'
+nasm -f bin -Wall -Werror -Ibuild/ src/boot/bios/stage2.asm -o build/bios-stage2.bin
+python3 scripts/bios_image.py image build/esp/EFI/BOOT/BOOTX64.EFI build/bios-mbr.bin build/bios-stage2.bin build/meridian-bios.img
+.......QEMU firmware: BIOS
+QEMU accelerator: tcg (test)
+...QEMU firmware: UEFI
+QEMU accelerator: kvm (test)
+......
+----------------------------------------------------------------------
+Ran 16 tests in 0.347s
+
+OK
+python3 scripts/qemu.py --build build smoke
+QEMU firmware: UEFI
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, both TTYs and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+python3 scripts/qemu.py --build build --firmware bios smoke
+QEMU firmware: BIOS
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, both TTYs and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic

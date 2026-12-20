@@ -1,0 +1,3 @@
+Firmware=bios, accelerator=tcg (/dev/kvm is missing), duration>=180s
+PASS: 182.42s, rounds=70, VT switches=280, overlong lines=70, cancelled lines=70, raw reads=70, threads reclaimed=140, disk round-trips=4, total pages=64809, free pages=64675, CR3=0x0000000000100000, elapsed PIT ticks=12572
+PASS: scanout, diagnostic channel and byte-identical disposable disk verified

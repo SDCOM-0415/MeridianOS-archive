@@ -1,3 +1,6 @@
+# Preserve the exact terminal bytes, including CRLF and escape sequences.
+stage*/**/logs/*serial.log -text -diff
+stage*/**/logs/*kernel.log -text -diff
 *.ppm !text !filter !merge !diff
 *.png !text !filter !merge !diff
 *.jpg !text !filter !merge !diff

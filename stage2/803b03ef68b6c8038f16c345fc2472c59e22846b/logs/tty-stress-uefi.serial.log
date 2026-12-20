@@ -1,0 +1,1615 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=111
+MM: self-test passed
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: ready sectors=4096 queue=1024
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> ticks
+TICKS 11
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 41
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=66
+THREAD idle id=2 state=ready runs=64
+SCHED cooperative reclaimed=2
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 110
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=119
+THREAD idle id=2 state=ready runs=116
+SCHED cooperative reclaimed=4
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 170
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=177
+THREAD idle id=2 state=ready runs=173
+SCHED cooperative reclaimed=6
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 242
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=241
+THREAD idle id=2 state=ready runs=236
+SCHED cooperative reclaimed=8
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 358
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=285
+THREAD idle id=2 state=ready runs=279
+SCHED cooperative reclaimed=10
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 460
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=335
+THREAD idle id=2 state=ready runs=328
+SCHED cooperative reclaimed=12
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 571
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=385
+THREAD idle id=2 state=ready runs=377
+SCHED cooperative reclaimed=14
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 677
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=425
+THREAD idle id=2 state=ready runs=416
+SCHED cooperative reclaimed=16
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 775
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=473
+THREAD idle id=2 state=ready runs=463
+SCHED cooperative reclaimed=18
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 882
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=527
+THREAD idle id=2 state=ready runs=516
+SCHED cooperative reclaimed=20
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 1017
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=570
+THREAD idle id=2 state=ready runs=558
+SCHED cooperative reclaimed=22
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 1132
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=610
+THREAD idle id=2 state=ready runs=597
+SCHED cooperative reclaimed=24
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 1239
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=660
+THREAD idle id=2 state=ready runs=646
+SCHED cooperative reclaimed=26
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 1331
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=708
+THREAD idle id=2 state=ready runs=693
+SCHED cooperative reclaimed=28
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 1540
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=776
+THREAD idle id=2 state=ready runs=760
+SCHED cooperative reclaimed=30
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 1740
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=831
+THREAD idle id=2 state=ready runs=814
+SCHED cooperative reclaimed=32
+TTY1 OS> disk
+VIRTIO-BLK: PASS lba=2 bytes=512 write/read/compare/restore
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 1883
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=887
+THREAD idle id=2 state=ready runs=869
+SCHED cooperative reclaimed=34
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 1979
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=935
+THREAD idle id=2 state=ready runs=916
+SCHED cooperative reclaimed=36
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 2096
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=987
+THREAD idle id=2 state=ready runs=967
+SCHED cooperative reclaimed=38
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 2351
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1046
+THREAD idle id=2 state=ready runs=1025
+SCHED cooperative reclaimed=40
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 2690
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1094
+THREAD idle id=2 state=ready runs=1072
+SCHED cooperative reclaimed=42
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 3247
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1141
+THREAD idle id=2 state=ready runs=1118
+SCHED cooperative reclaimed=44
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 3727
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1191
+THREAD idle id=2 state=ready runs=1167
+SCHED cooperative reclaimed=46
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 4114
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1253
+THREAD idle id=2 state=ready runs=1228
+SCHED cooperative reclaimed=48
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 4348
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1302
+THREAD idle id=2 state=ready runs=1276
+SCHED cooperative reclaimed=50
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 4685
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1354
+THREAD idle id=2 state=ready runs=1327
+SCHED cooperative reclaimed=52
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 4904
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1406
+THREAD idle id=2 state=ready runs=1378
+SCHED cooperative reclaimed=54
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 5247
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1456
+THREAD idle id=2 state=ready runs=1427
+SCHED cooperative reclaimed=56
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 5417
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1506
+THREAD idle id=2 state=ready runs=1476
+SCHED cooperative reclaimed=58
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 5555
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1554
+THREAD idle id=2 state=ready runs=1523
+SCHED cooperative reclaimed=60
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 5701
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1610
+THREAD idle id=2 state=ready runs=1578
+SCHED cooperative reclaimed=62
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 5833
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1662
+THREAD idle id=2 state=ready runs=1629
+SCHED cooperative reclaimed=64
+TTY1 OS> disk
+VIRTIO-BLK: PASS lba=2 bytes=512 write/read/compare/restore
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 6014
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1721
+THREAD idle id=2 state=ready runs=1687
+SCHED cooperative reclaimed=66
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 6131
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1772
+THREAD idle id=2 state=ready runs=1737
+SCHED cooperative reclaimed=68
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 6356
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1824
+THREAD idle id=2 state=ready runs=1788
+SCHED cooperative reclaimed=70
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 6696
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1880
+THREAD idle id=2 state=ready runs=1843
+SCHED cooperative reclaimed=72
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 7217
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1930
+THREAD idle id=2 state=ready runs=1892
+SCHED cooperative reclaimed=74
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 7523
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=1976
+THREAD idle id=2 state=ready runs=1937
+SCHED cooperative reclaimed=76
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 7969
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2016
+THREAD idle id=2 state=ready runs=1976
+SCHED cooperative reclaimed=78
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 8239
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2072
+THREAD idle id=2 state=ready runs=2031
+SCHED cooperative reclaimed=80
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 8524
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2124
+THREAD idle id=2 state=ready runs=2082
+SCHED cooperative reclaimed=82
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 8692
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2171
+THREAD idle id=2 state=ready runs=2128
+SCHED cooperative reclaimed=84
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 8813
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2221
+THREAD idle id=2 state=ready runs=2177
+SCHED cooperative reclaimed=86
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 8931
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2273
+THREAD idle id=2 state=ready runs=2228
+SCHED cooperative reclaimed=88
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 9053
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2327
+THREAD idle id=2 state=ready runs=2281
+SCHED cooperative reclaimed=90
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 9187
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2374
+THREAD idle id=2 state=ready runs=2327
+SCHED cooperative reclaimed=92
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 9304
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2427
+THREAD idle id=2 state=ready runs=2379
+SCHED cooperative reclaimed=94
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 9521
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2485
+THREAD idle id=2 state=ready runs=2436
+SCHED cooperative reclaimed=96
+TTY1 OS> disk
+VIRTIO-BLK: PASS lba=2 bytes=512 write/read/compare/restore
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 9806
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2546
+THREAD idle id=2 state=ready runs=2496
+SCHED cooperative reclaimed=98
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 10050
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2606
+THREAD idle id=2 state=ready runs=2555
+SCHED cooperative reclaimed=100
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 10255
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2667
+THREAD idle id=2 state=ready runs=2615
+SCHED cooperative reclaimed=102
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 10434
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2720
+THREAD idle id=2 state=ready runs=2667
+SCHED cooperative reclaimed=104
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 10677
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2787
+THREAD idle id=2 state=ready runs=2733
+SCHED cooperative reclaimed=106
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 11007
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2843
+THREAD idle id=2 state=ready runs=2788
+SCHED cooperative reclaimed=108
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 11122
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2898
+THREAD idle id=2 state=ready runs=2842
+SCHED cooperative reclaimed=110
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 11233
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2941
+THREAD idle id=2 state=ready runs=2884
+SCHED cooperative reclaimed=112
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 11378
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=2993
+THREAD idle id=2 state=ready runs=2935
+SCHED cooperative reclaimed=114
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 11734
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=3039
+THREAD idle id=2 state=ready runs=2980
+SCHED cooperative reclaimed=116
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 11888
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=3090
+THREAD idle id=2 state=ready runs=3030
+SCHED cooperative reclaimed=118
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 12252
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=3134
+THREAD idle id=2 state=ready runs=3073
+SCHED cooperative reclaimed=120
+TTY1 OS> me
+[VT2]
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52845 free_pages=52730 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 12459
+TTY2 OS> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> raw
+RAW ready: type one byte
+RAW byte=0x1d
+TTY2 OS> 
+[VT1]
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=3185
+THREAD idle id=2 state=ready runs=3123
+SCHED cooperative reclaimed=122
+TTY1 OS> 
