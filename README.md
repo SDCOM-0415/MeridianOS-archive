@@ -4,9 +4,9 @@ Meridian OS 验收证据存档仓库，不影响主仓（GitHub SDCOM-0415/Merid
 
 ## 存什么
 
-- [构建工具](scripts/README.md)（`scripts/`）和配套单元测试（`tests/`）。主仓按固定标签和提交 SHA 取用。
+- [构建工具](scripts/README.md)（`scripts/`）和配套单元测试（`tests/`）。主仓通过 GitHub raw 按完整提交 SHA 取用，并逐文件校验 SHA-256。
 
-- 构建镜像、串口日志、QEMU 截图等验收证据（按阶段/提交 SHA 组织，如 `stage2/<sha>/`）
+- 构建镜像、串口日志、QEMU 截图等验收证据（按阶段/提交 SHA 组织，如 `stage2/<sha>/`），镜像和截图均使用普通 Git 对象。
 - 压力测试脚本（`stress/`，只存本仓库，不进主仓；阶段关闭验收时取用运行）
 
 ## 不存什么
