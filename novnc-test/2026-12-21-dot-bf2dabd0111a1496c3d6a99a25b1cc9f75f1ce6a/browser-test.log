@@ -1,0 +1,94 @@
+WebSocket HTTP status: 101
+Loaded http://127.0.0.1:6090/vnc.html?autoconnect=1&resize=off
+Canvas and GOP: (1280, 800)
+01-tty1-boot OCR:
+Meridian OS | TTY1
+
+Switch: Alt+Fi-F2 or serial Ctrl+] then 1-2,
+TyPe helP for commands,
+
+TTyY1 O5> _
+
+02-help-echo OCR:
+Meridian OS | TTY1
+
+Switch: Alt+Fi-F2 or serial Ctrl+] then 1-2,
+TyPe helP for commands,
+
+TTY1 O5> helP_
+
+03-help-output OCR:
+Meridian OS | TTY1
+
+Switch: Alt+Fi-F2 or serial Ctrl+] then 1-2,
+
+TyPe helP for commands,
+
+TTY1 O5S> help
+
+helP - commands
+
+mem — Physical allocator and Page root
+
+Poi - enumerate PCI functions
+
+ticks - PIT interruPt counter
+
+threads - show kernel thread states
+
+sched - run two kernel threads
+
+disk - test and restore a sector on the marked virtio disk
+tty - terminal settings
+
+echo on ¢ echo of f - inPut echo
+
+raw - read one unedited bute and restore terminal settings
+Ctrl+C - cancel inPut Ctrl+U - erase line
+
+fault - halt this YM with a diagnostic excePtion
+
+TTyY1 O5> _
+
+04-tty2 OCR:
+Meridian O05 | TTY2
+
+Switch: Alt+Fi-F2 or serial Ctrl+] then 1-2,
+TyPe helP for commands,
+
+TTy2 OS) _
+
+05-tty1-restored OCR:
+Meridian OS | TTY1
+
+Switch: Alt+Fi-F2 or serial Ctrl+] then 1-2,
+
+TyPe helP for commands,
+
+TTY1 O5S> help
+
+helP - commands
+
+mem — Physical allocator and Page root
+
+Poi - enumerate PCI functions
+
+ticks - PIT interruPt counter
+
+threads - show kernel thread states
+
+sched - run two kernel threads
+
+disk - test and restore a sector on the marked virtio disk
+tty - terminal settings
+
+echo on ¢ echo of f - inPut echo
+
+raw - read one unedited bute and restore terminal settings
+Ctrl+C - cancel inPut Ctrl+U - erase line
+
+fault - halt this YM with a diagnostic excePtion
+
+TTyY1 O5> _
+
+PASS: GOP, keyboard echo, help, TTY2 and restoration

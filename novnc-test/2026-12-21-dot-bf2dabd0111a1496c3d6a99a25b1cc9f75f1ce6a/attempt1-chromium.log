@@ -1,0 +1,4 @@
+[11:11:1221/000330.022463:FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)
+[1221/000330.025871:ERROR:third_party/crashpad/crashpad/util/linux/scoped_ptrace_attach.cc:27] ptrace: Operation not permitted (1)
+[23:23:0100/000000.062054:ERROR:content/zygote/zygote_linux.cc:662] write: Broken pipe (32)
+[25:25:0100/000000.109162:ERROR:content/zygote/zygote_linux.cc:662] write: Broken pipe (32)
