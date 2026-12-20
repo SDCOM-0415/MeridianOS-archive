@@ -1,0 +1,44 @@
+Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64852 free_pages=64718 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+Type help for commands.
+OS> meq m
+MEM total_pages=64852 free_pages=64718 cr3=0x0000000000100000
+OS> pci
+00:00.0 8086:29c0 class=060000
+00:01.0 1234:1111 class=030000
+00:1f.0 8086:2918 class=060100
+00:1f.2 8086:2922 class=010601
+00:1f.3 8086:2930 class=0c0500
+PCI functions=5
+OS> ticks
+TICKS 96
+OS> ticks
+TICKS 132
+OS> Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64852 free_pages=64718 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+Type help for commands.
+OS> fault
+
+EXCEPTION vector=0x0000000000000006 error=0x0000000000000000 rip=0x0000000000202620 cs=0x0000000000000008 rflags=0x0000000000000246 rsp=0x000000000021c078
+
+PANIC: unhandled x86-64 exception

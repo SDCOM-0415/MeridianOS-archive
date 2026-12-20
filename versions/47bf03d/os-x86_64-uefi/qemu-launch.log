@@ -1,0 +1,2 @@
+QEMU accelerator: tcg (no read/write access to /dev/kvm)
+QEMU accelerator (verified): tcg

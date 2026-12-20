@@ -1,0 +1,8 @@
+Meridian OS | kernel log
+TTY: virtual consoles ready count=2
+Meridian OS | kernel log
+TTY: virtual consoles ready count=2
+
+EXCEPTION vector=0x0000000000000006 error=0x0000000000000000 rip=0x0000000000202710 cs=0x0000000000000008 rflags=0x0000000000000246 rsp=0x000000000022a068
+
+PANIC: unhandled x86-64 exception

@@ -1,6 +1,13 @@
 # Preserve the exact terminal bytes, including CRLF and escape sequences.
 stage*/**/logs/*serial.log -text -diff
 stage*/**/logs/*kernel.log -text -diff
+*.ppm filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.gif filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.bmp filter=lfs diff=lfs merge=lfs -text
 *.ppm !text !filter !merge !diff
 *.png !text !filter !merge !diff
 *.jpg !text !filter !merge !diff

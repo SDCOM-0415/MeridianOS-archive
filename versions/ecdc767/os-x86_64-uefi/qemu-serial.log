@@ -1,0 +1,44 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=128
+MM: self-test passed
+MEM total_pages=52831 free_pages=52717 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+Type help for commands.
+OS> meq m
+MEM total_pages=52831 free_pages=52717 cr3=0x0000000000100000
+OS> pci
+00:00.0 8086:29c0 class=060000
+00:01.0 1234:1111 class=030000
+00:1f.0 8086:2918 class=060100
+00:1f.2 8086:2922 class=010601
+00:1f.3 8086:2930 class=0c0500
+PCI functions=5
+OS> ticks
+TICKS 94
+OS> ticks
+TICKS 130
+OS> [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=128
+MM: self-test passed
+MEM total_pages=52831 free_pages=52717 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+Type help for commands.
+OS> fault
+
+EXCEPTION vector=0x0000000000000006 error=0x0000000000000000 rip=0x0000000000202620 cs=0x0000000000000008 rflags=0x0000000000000246 rsp=0x000000000025b078
+
+PANIC: unhandled x86-64 exception
