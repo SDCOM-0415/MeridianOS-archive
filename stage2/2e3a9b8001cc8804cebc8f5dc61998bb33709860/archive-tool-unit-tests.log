@@ -1,0 +1,9 @@
+test_larger_payload_fits_high_staging_and_usb_gap (test_bios_image.BiosImageTest.test_larger_payload_fits_high_staging_and_usb_gap) ... ok
+test_layout_and_raw_payload (test_bios_image.BiosImageTest.test_layout_and_raw_payload) ... ok
+test_rejects_outside_bounds_and_wrong_abi (test_bios_image.BiosImageTest.test_rejects_outside_bounds_and_wrong_abi) ... ok
+test_rejects_unbootable_stage_inputs (test_bios_image.BiosImageTest.test_rejects_unbootable_stage_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.016s
+
+OK
