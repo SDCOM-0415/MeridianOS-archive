@@ -1,0 +1,89 @@
+Installer IO v1: legacy provider binary-size compatibility; missing/invalid/incomplete/short provider and detach; unsupported geometry PASS
+64 MiB Legacy: marker gate, success, single boot choice and 258 fault paths PASS
+64 MiB UEFI: marker gate, success, single boot choice and 232 fault paths PASS
+128 MiB Legacy: marker gate, success, single boot choice and 264 fault paths PASS
+128 MiB UEFI: marker gate, success, single boot choice and 238 fault paths PASS
+64 MiB: MBR and opposite-mode exclusion + both GPT layouts, checksums and partition bounds PASS
+128 MiB: MBR and opposite-mode exclusion + both GPT layouts, checksums and partition bounds PASS
+legacy FAT32 DATA: standard BPB, FSInfo, dual FATs and empty root PASS
+uefi FAT32 DATA: standard BPB, FSInfo, dual FATs and empty root PASS
+fsck.fat 4.2 (2021-01-31)
+legacy-128.fat: 1 files, 217/124896 clusters
+ Volume in drive : has no label
+ Volume Serial Number is 4E44-524D
+Directory for ::/
+
+KERNEL   BIN    110193 1980-01-01   0:00 
+        1 file              110 193 bytes
+                         63 835 648 bytes free
+
+fsck.fat 4.2 (2021-01-31)
+legacy-64.fat: 1 files, 217/124896 clusters
+ Volume in drive : has no label
+ Volume Serial Number is 4E44-524D
+Directory for ::/
+
+KERNEL   BIN    110193 1980-01-01   0:00 
+        1 file              110 193 bytes
+                         63 835 648 bytes free
+
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary uninitialized (should be 124895)
+legacy-data.fat: 0 files, 1/124896 clusters
+fsck.fat 4.2 (2021-01-31)
+uefi-128.fat: 3 files, 219/124896 clusters
+ Volume in drive : has no label
+ Volume Serial Number is 4E44-524D
+Directory for ::/
+
+EFI          <DIR>     1980-01-01   0:00 
+        1 file                    0 bytes
+
+Directory for ::/EFI
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+BOOT         <DIR>     1980-01-01   0:00 
+        3 files                   0 bytes
+
+Directory for ::/EFI/BOOT
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+BOOTX64  EFI    110193 1980-01-01   0:00 
+        3 files             110 193 bytes
+
+Total files listed:
+        7 files             110 193 bytes
+                         63 834 624 bytes free
+
+fsck.fat 4.2 (2021-01-31)
+uefi-64.fat: 3 files, 219/124896 clusters
+ Volume in drive : has no label
+ Volume Serial Number is 4E44-524D
+Directory for ::/
+
+EFI          <DIR>     1980-01-01   0:00 
+        1 file                    0 bytes
+
+Directory for ::/EFI
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+BOOT         <DIR>     1980-01-01   0:00 
+        3 files                   0 bytes
+
+Directory for ::/EFI/BOOT
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+BOOTX64  EFI    110193 1980-01-01   0:00 
+        3 files             110 193 bytes
+
+Total files listed:
+        7 files             110 193 bytes
+                         63 834 624 bytes free
+
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary uninitialized (should be 124895)
+uefi-data.fat: 0 files, 1/124896 clusters

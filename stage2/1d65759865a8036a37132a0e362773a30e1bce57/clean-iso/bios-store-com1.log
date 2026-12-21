@@ -1,0 +1,28 @@
+Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64759 free_pages=64625 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: vd0 installed 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: FAT32 DATA (persistent).
+TTY1 OS> df
+FAT32 DATA /  1 reachable clusters (256 max), 1024 bytes/file
+TTY1 OS> mkdir notes
+TTY1 OS> cd notes
+TTY1 OS> write proof.txt final build
+TTY1 OS> lang zh-TW
+已儲存語言: zh-TW (繁體中文)。
+TTY1 OS> shutdown
+正在關機...

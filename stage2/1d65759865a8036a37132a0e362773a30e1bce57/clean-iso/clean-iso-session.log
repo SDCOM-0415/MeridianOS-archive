@@ -1,0 +1,26 @@
+bios: optical install / cancel non-mutating / confirmed: (1024, 768)
+legacy: partition map + mirrored FAT32 BOOT 2048+126976, DATA 133120+126976: PASS
+bios-before: map_front LBA [0,35) SHA256=2fee4ba8cbf3ad20205ad6e5572de5bdf3f8d2c8014b4f27d4cada47babc6842
+bios-before: bios_gap LBA [36,2048) SHA256=37116df136840c4221a9996494012e3a667489f2d34c5f89541bd76178432aa8
+bios-before: boot_62MiB LBA [2048,129024) SHA256=c9a55b998fedd2e16e9b81a88218f70fc1cd2f4f36b2bd34f17bf0957a8076c8
+bios-before: gap_and_data_bpb LBA [129024,133152) SHA256=072065a72abe20202fce3d04a87b4ca470de856ec2c27884daf19a77c164d552
+bios-before: map_back LBA [260096,262144) SHA256=30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58
+bios-after: map_front LBA [0,35) SHA256=2fee4ba8cbf3ad20205ad6e5572de5bdf3f8d2c8014b4f27d4cada47babc6842
+bios-after: bios_gap LBA [36,2048) SHA256=37116df136840c4221a9996494012e3a667489f2d34c5f89541bd76178432aa8
+bios-after: boot_62MiB LBA [2048,129024) SHA256=c9a55b998fedd2e16e9b81a88218f70fc1cd2f4f36b2bd34f17bf0957a8076c8
+bios-after: gap_and_data_bpb LBA [129024,133152) SHA256=072065a72abe20202fce3d04a87b4ca470de856ec2c27884daf19a77c164d552
+bios-after: map_back LBA [260096,262144) SHA256=30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58
+legacy: exact clean ISO / independent cold disk boot / persisted file and language / protected sectors unchanged: PASS
+uefi: optical install / cancel non-mutating / confirmed: (1280, 800)
+uefi: partition map + mirrored FAT32 BOOT 2048+126976, DATA 133120+126976: PASS
+uefi-before: map_front LBA [0,35) SHA256=e57a9a9aa3278d36dd84e318e3ea1882f81987cf8ade49a0f559235be1cc976d
+uefi-before: bios_gap LBA [36,2048) SHA256=37116df136840c4221a9996494012e3a667489f2d34c5f89541bd76178432aa8
+uefi-before: boot_62MiB LBA [2048,129024) SHA256=0cd30b1c7d1330b2cc94dc22afd6eff7696c5d0b92d2bd0a00e6a85b32522cc7
+uefi-before: gap_and_data_bpb LBA [129024,133152) SHA256=072065a72abe20202fce3d04a87b4ca470de856ec2c27884daf19a77c164d552
+uefi-before: map_back LBA [260096,262144) SHA256=1e616570eb595619bba267a43e70e49db421ec0683d5a733318a915e3e97c4af
+uefi-after: map_front LBA [0,35) SHA256=e57a9a9aa3278d36dd84e318e3ea1882f81987cf8ade49a0f559235be1cc976d
+uefi-after: bios_gap LBA [36,2048) SHA256=37116df136840c4221a9996494012e3a667489f2d34c5f89541bd76178432aa8
+uefi-after: boot_62MiB LBA [2048,129024) SHA256=0cd30b1c7d1330b2cc94dc22afd6eff7696c5d0b92d2bd0a00e6a85b32522cc7
+uefi-after: gap_and_data_bpb LBA [129024,133152) SHA256=072065a72abe20202fce3d04a87b4ca470de856ec2c27884daf19a77c164d552
+uefi-after: map_back LBA [260096,262144) SHA256=1e616570eb595619bba267a43e70e49db421ec0683d5a733318a915e3e97c4af
+uefi: exact clean ISO / independent cold disk boot / persisted file and language / protected sectors unchanged: PASS

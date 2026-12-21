@@ -1,0 +1,86 @@
+Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64759 free_pages=64625 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: vd0 installed 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: FAT32 DATA (persistent).
+TTY1 OS> df
+FAT32 DATA /  1 reachable clusters (256 max), 1024 bytes/file
+TTY1 OS> mkdir notes
+TTY1 OS> cd notes
+TTY1 OS> pwd
+/NOTES
+TTY1 OS> write first.txt disk persistence
+TTY1 OS> cp first.txt copy.txt
+TTY1 OS> mv copy.txt result.txt
+TTY1 OS> touch empty.txt
+TTY1 OS> cat result.txt
+disk persistence
+TTY1 OS> rm first.txt
+TTY1 OS> cat first.txt
+Path not found.
+TTY1 OS> rm /notes
+In use.
+TTY1 OS> edit result.txt
+disk persistence
+Append lines | :p print  :d drop last  :clear erase  :wq save  :q cancel
+edit> :clear
+edit> edited in Meridian OS
+edit> :wq
+Saved to FAT32 DATA.
+TTY1 OS> cat result.txt
+edited in Meridian OS
+TTY1 OS> write toolongname.txt invalid
+Invalid arguments or 8.3 path.
+TTY1 OS> ls
+RESULT.TXT
+EMPTY.TXT
+TTY1 OS> edit bound.txt
+Append lines | :p print  :d drop last  :clear erase  :wq save  :q cancel
+edit> 00:012345678901234567890123456789012345678901234567890123456789
+edit> 01:012345678901234567890123456789012345678901234567890123456789
+edit> 02:012345678901234567890123456789012345678901234567890123456789
+edit> 03:012345678901234567890123456789012345678901234567890123456789
+edit> 04:012345678901234567890123456789012345678901234567890123456789
+edit> 05:012345678901234567890123456789012345678901234567890123456789
+edit> 06:012345678901234567890123456789012345678901234567890123456789
+edit> 07:012345678901234567890123456789012345678901234567890123456789
+edit> 08:012345678901234567890123456789012345678901234567890123456789
+edit> 09:012345678901234567890123456789012345678901234567890123456789
+edit> 10:012345678901234567890123456789012345678901234567890123456789
+edit> 11:012345678901234567890123456789012345678901234567890123456789
+edit> 12:012345678901234567890123456789012345678901234567890123456789
+edit> 13:012345678901234567890123456789012345678901234567890123456789
+edit> 14:012345678901234567890123456789012345678901234567890123456789
+edit> 15:012345678901234567890123456789012345678901234567890123456789
+edit> 
+FAT32 DATA size or depth limit reached.
+edit> :wq
+Saved to FAT32 DATA.
+TTY1 OS> cd /
+TTY1 OS> rm notes
+Directory not empty.
+TTY1 OS> df
+FAT32 DATA /  5 reachable clusters (256 max), 1024 bytes/file
+TTY1 OS> lang zh-TW
+已儲存語言: zh-TW (繁體中文)。
+TTY1 OS> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=zh-TW
+TTY=TTY1
+TTY1 OS> shutdown
+正在關機...

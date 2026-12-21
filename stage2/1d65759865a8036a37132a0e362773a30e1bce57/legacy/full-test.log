@@ -1,0 +1,39 @@
+ISO sha256 8418ec9b33566599b3590abe3b41a50e8dba7adea61aa93a2e551f534447327b
+bios: optical install / cancel non-mutating / confirmed: (1024, 768)
+legacy: partition map + mirrored FAT32 BOOT 2048+126976, DATA 133120+126976: PASS
+bios-before: map_front LBA [0,35) SHA256=2fee4ba8cbf3ad20205ad6e5572de5bdf3f8d2c8014b4f27d4cada47babc6842
+bios-before: bios_gap LBA [36,2048) SHA256=37116df136840c4221a9996494012e3a667489f2d34c5f89541bd76178432aa8
+bios-before: boot_62MiB LBA [2048,129024) SHA256=23e7d51bb169e379f0d93c8e033acd0bb0fcd2703d8ad3c298ca1020f6163f56
+bios-before: gap_and_data_bpb LBA [129024,133152) SHA256=072065a72abe20202fce3d04a87b4ca470de856ec2c27884daf19a77c164d552
+bios-before: map_back LBA [260096,262144) SHA256=30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58
+bios-after: map_front LBA [0,35) SHA256=2fee4ba8cbf3ad20205ad6e5572de5bdf3f8d2c8014b4f27d4cada47babc6842
+bios-after: bios_gap LBA [36,2048) SHA256=37116df136840c4221a9996494012e3a667489f2d34c5f89541bd76178432aa8
+bios-after: boot_62MiB LBA [2048,129024) SHA256=23e7d51bb169e379f0d93c8e033acd0bb0fcd2703d8ad3c298ca1020f6163f56
+bios-after: gap_and_data_bpb LBA [129024,133152) SHA256=072065a72abe20202fce3d04a87b4ca470de856ec2c27884daf19a77c164d552
+bios-after: map_back LBA [260096,262144) SHA256=30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58
+legacy: partition map + mirrored FAT32 BOOT 2048+126976, DATA 133120+126976: PASS
+$ fsck.fat -n /tmp/test-disk/data.fat
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary uninitialized (should be 124891)
+/tmp/test-disk/data.fat: 4 files, 5/124896 clusters
+$ mdir -i /tmp/test-disk/data.fat ::/NOTES
+ Volume in drive : has no label
+ Volume Serial Number is 4444-524D
+Directory for ::/NOTES
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+BOUND    TXT      1024 1980-01-01   0:00 
+RESULT   TXT        22 1980-01-01   0:00 
+EMPTY    TXT         0 1980-01-01   0:00 
+        5 files               1 046 bytes
+                         63 944 192 bytes free
+
+mtype ::/NOTES/RESULT.TXT: 22 bytes verified; SHA256=8c5cb1b2654e608fae61ccc9080c11fc56e0a02ef9d3165a7e28b5aeb4addf70
+mtype ::/NOTES/EMPTY.TXT: 0 bytes verified; SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+mtype ::/NOTES/BOUND.TXT: 1024 bytes verified; SHA256=2c0bdb07b3c4555c03f32f4611759d1e0814f414f39df0f5e62aaec0b19bed69
+bios: disk-only cold boot / file and language persistence / external consistency: PASS
+bios: no-disk -> volatile RAMFS, live TTY, no disk writes: PASS
+bios: read-only -> volatile RAMFS, live TTY, no disk writes: PASS
+bios: bad-bpb -> volatile RAMFS, live TTY, no disk writes: PASS
+bios: bad-fat-mirror -> volatile RAMFS, live TTY, no disk writes: PASS

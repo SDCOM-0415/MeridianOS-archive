@@ -1,0 +1,13 @@
+FAT32: persistence, layout, directory, editor, limits, corruption and 9 fault boundaries passed.
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary uninitialized (should be 124892)
+./checkout-evidence/fat-final/host-interop.fat: 2 files, 4/124896 clusters
+ Volume in drive : has no label
+ Volume Serial Number is 4444-524D
+Directory for ::/
+
+GAMMA    TXT         9 1980-01-01   0:00 
+DONE     TXT      1024 1980-01-01   0:00 
+        2 files               1 033 bytes
+                         63 944 704 bytes free
+

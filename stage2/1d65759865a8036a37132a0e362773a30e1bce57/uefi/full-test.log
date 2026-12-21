@@ -1,0 +1,39 @@
+ISO sha256 8418ec9b33566599b3590abe3b41a50e8dba7adea61aa93a2e551f534447327b
+uefi: optical install / cancel non-mutating / confirmed: (1280, 800)
+uefi: partition map + mirrored FAT32 BOOT 2048+126976, DATA 133120+126976: PASS
+uefi-before: map_front LBA [0,35) SHA256=b129b3baaa0f7b44092df19a45563df55fbff64fb0cea58d89aff1d6de6d2602
+uefi-before: bios_gap LBA [36,2048) SHA256=37116df136840c4221a9996494012e3a667489f2d34c5f89541bd76178432aa8
+uefi-before: boot_62MiB LBA [2048,129024) SHA256=3c972f34ef8fc2bc228551ac81af3c0cd71e0e5e5f93dcbf892a21802e9f1ade
+uefi-before: gap_and_data_bpb LBA [129024,133152) SHA256=072065a72abe20202fce3d04a87b4ca470de856ec2c27884daf19a77c164d552
+uefi-before: map_back LBA [260096,262144) SHA256=a23ae68dae774394064580a1c1ce30d7cd368ee83bda0d232d6c43b2c11573f2
+uefi-after: map_front LBA [0,35) SHA256=b129b3baaa0f7b44092df19a45563df55fbff64fb0cea58d89aff1d6de6d2602
+uefi-after: bios_gap LBA [36,2048) SHA256=37116df136840c4221a9996494012e3a667489f2d34c5f89541bd76178432aa8
+uefi-after: boot_62MiB LBA [2048,129024) SHA256=3c972f34ef8fc2bc228551ac81af3c0cd71e0e5e5f93dcbf892a21802e9f1ade
+uefi-after: gap_and_data_bpb LBA [129024,133152) SHA256=072065a72abe20202fce3d04a87b4ca470de856ec2c27884daf19a77c164d552
+uefi-after: map_back LBA [260096,262144) SHA256=a23ae68dae774394064580a1c1ce30d7cd368ee83bda0d232d6c43b2c11573f2
+uefi: partition map + mirrored FAT32 BOOT 2048+126976, DATA 133120+126976: PASS
+$ fsck.fat -n /tmp/test-disk/data.fat
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary uninitialized (should be 124891)
+/tmp/test-disk/data.fat: 4 files, 5/124896 clusters
+$ mdir -i /tmp/test-disk/data.fat ::/NOTES
+ Volume in drive : has no label
+ Volume Serial Number is 4444-524D
+Directory for ::/NOTES
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+BOUND    TXT      1024 1980-01-01   0:00 
+RESULT   TXT        22 1980-01-01   0:00 
+EMPTY    TXT         0 1980-01-01   0:00 
+        5 files               1 046 bytes
+                         63 944 192 bytes free
+
+mtype ::/NOTES/RESULT.TXT: 22 bytes verified; SHA256=8c5cb1b2654e608fae61ccc9080c11fc56e0a02ef9d3165a7e28b5aeb4addf70
+mtype ::/NOTES/EMPTY.TXT: 0 bytes verified; SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+mtype ::/NOTES/BOUND.TXT: 1024 bytes verified; SHA256=2c0bdb07b3c4555c03f32f4611759d1e0814f414f39df0f5e62aaec0b19bed69
+uefi: disk-only cold boot / file and language persistence / external consistency: PASS
+uefi: no-disk -> volatile RAMFS, live TTY, no disk writes: PASS
+uefi: read-only -> volatile RAMFS, live TTY, no disk writes: PASS
+uefi: bad-bpb -> volatile RAMFS, live TTY, no disk writes: PASS
+uefi: bad-fat-mirror -> volatile RAMFS, live TTY, no disk writes: PASS
