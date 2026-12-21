@@ -1,0 +1,2 @@
+legacy: KERNEL.BIN matches normal EFI payload byte-for-byte (b56ef68eeb479de0bfff738b0bdbd47dbb176a0f6585538c21b7295bb311466a); EFI/BOOT/BOOTX64.EFI absent
+uefi: EFI/BOOT/BOOTX64.EFI matches normal EFI payload byte-for-byte (b56ef68eeb479de0bfff738b0bdbd47dbb176a0f6585538c21b7295bb311466a); KERNEL.BIN absent

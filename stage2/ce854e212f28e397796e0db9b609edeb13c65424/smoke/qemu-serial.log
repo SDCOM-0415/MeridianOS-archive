@@ -1,0 +1,89 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=111
+MM: self-test passed
+MEM total_pages=52808 free_pages=52693 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: ready sectors=4096 queue=1024
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+TTY1 OS> meq m
+MEM total_pages=52808 free_pages=52693 cr3=0x0000000000100000
+TTY1 OS> pci
+00:00.0 8086:29c0 class=060000
+00:01.0 1234:1111 class=030000
+00:02.0 1af4:1001 class=010000
+00:1f.0 8086:2918 class=060100
+00:1f.2 8086:2922 class=010601
+00:1f.3 8086:2930 class=0c0500
+PCI functions=6
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=3
+SCHED demo PASS
+TTY1 OS> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS> threads
+THREAD console id=1 state=running runs=198
+THREAD idle id=2 state=ready runs=195
+SCHED cooperative reclaimed=4
+TTY1 OS> disk
+VIRTIO-BLK: PASS lba=2 bytes=512 write/read/compare/restore
+TTY1 OS> ticks
+TICKS 277
+TTY1 OS> ticks
+TICKS 305
+TTY1 OS> raw
+RAW ready: type one byte
+RAW byte=0x03
+TTY1 OS> tty
+TTY1 canonical echo=on intr=on
+TTY1 OS> me
+[VT2]
+TTY2 OS> cancel^C
+Interrupted
+TTY2 OS> echo off
+ECHO off
+Type echo on to restore input echo.
+TTY2 OS> 
+TTY2 canonical echo=off intr=on
+TTY2 OS> 
+ECHO on
+TTY2 OS> tix c
+[VT1]
+TTY1 OS> mem
+MEM total_pages=52808 free_pages=52693 cr3=0x0000000000100000
+TTY1 OS> 
+[VT2]
+TTY2 OS> ticks
+TICKS 510
+TTY2 OS> 
+[VT1]
+TTY1 OS> [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=111
+MM: self-test passed
+MEM total_pages=52808 free_pages=52693 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: ready sectors=4096 queue=1024
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+TTY1 OS> fault

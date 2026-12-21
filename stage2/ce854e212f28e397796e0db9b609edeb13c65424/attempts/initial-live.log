@@ -1,0 +1,16 @@
+bios optical / legacy installation: completed
+Traceback (most recent call last):
+  File "./test-evidence/shell_qemu.py", line 204, in <module>
+    if __name__ == "__main__":
+        ^^^^^^
+  File "./test-evidence/shell_qemu.py", line 187, in main
+    inspect_layout(disk, mode)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "./test-evidence/shell_qemu.py", line 90, in __enter__
+    self.await_text(r"TTY1 OS> ", 90)
+  File "./test-evidence/shell_qemu.py", line 106, in await_text
+    self.offset, _ = expect(self.log, self.proc, pattern, after=self.offset, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/meridian-shell/build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/qemu.py", line 126, in expect
+    raise RuntimeError(f"did not see {pattern!r} in guest serial log")
+RuntimeError: did not see 'TTY1 OS> ' in guest serial log

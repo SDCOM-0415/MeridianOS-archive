@@ -1,0 +1,41 @@
+Installer IO v1: missing/invalid/incomplete/short provider and detach PASS
+Legacy: marker gate, success, single boot choice and 258 fault paths PASS
+UEFI: marker gate, success, single boot choice and 232 fault paths PASS
+Protective MBR + primary and backup GPT headers, entry array, ESP type and CRCs PASS
+fsck.fat 4.2 (2021-01-31)
+legacy.fat: 1 files, 217/124896 clusters
+ Volume in drive : has no label
+ Volume Serial Number is 4E44-524D
+Directory for ::/
+
+KERNEL   BIN    110193 1980-01-01   0:00 
+        1 file              110 193 bytes
+                         63 835 648 bytes free
+
+fsck.fat 4.2 (2021-01-31)
+uefi.fat: 3 files, 219/124896 clusters
+ Volume in drive : has no label
+ Volume Serial Number is 4E44-524D
+Directory for ::/
+
+EFI          <DIR>     1980-01-01   0:00 
+        1 file                    0 bytes
+
+Directory for ::/EFI
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+BOOT         <DIR>     1980-01-01   0:00 
+        3 files                   0 bytes
+
+Directory for ::/EFI/BOOT
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+BOOTX64  EFI    110193 1980-01-01   0:00 
+        3 files             110 193 bytes
+
+Total files listed:
+        7 files             110 193 bytes
+                         63 834 624 bytes free
+

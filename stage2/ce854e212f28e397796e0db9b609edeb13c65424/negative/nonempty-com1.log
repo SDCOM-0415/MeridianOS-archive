@@ -1,0 +1,26 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64747 free_pages=64613 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: vd0 marked target 64 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+TTY1 OS> install vd1 legacy
+Usage: install vd0 uefi|legacy
+TTY1 OS> install vd0 uefi
+All data on vd0 will be erased. Type ERASE vd0 to continue or Ctrl+C to cancel.
+TTY1 OS> ERASE vd0
+Install progress: 0%
+Installation failed. Do not boot the target.
+TTY1 OS> 

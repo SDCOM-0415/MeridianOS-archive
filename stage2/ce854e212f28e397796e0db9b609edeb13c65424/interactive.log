@@ -1,0 +1,4 @@
+bios optical / legacy installation: completed
+legacy partition layout / disk-only boot / reboot / shutdown / locale cold boot: PASS
+uefi optical / uefi installation: completed
+uefi partition layout / disk-only boot / reboot / shutdown / locale cold boot: PASS

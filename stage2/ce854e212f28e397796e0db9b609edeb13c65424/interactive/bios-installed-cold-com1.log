@@ -1,0 +1,24 @@
+Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64769 free_pages=64635 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: vd0 installed 64 MiB
+
+[VT1]
+Meridian OS | TTY1
+切換終端: Alt+F1/F2 或序列埠 Ctrl+] 後按 1/2。
+輸入 help 查看指令。
+TTY1 OS> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=zh-TW
+TTY=TTY1
+TTY1 OS> 

@@ -1,0 +1,36 @@
++ for installer in 0 1
++ for locale in 0 1
++ clang-19 --target=x86_64-pc-win32-coff -std=c17 -ffreestanding -Wall -Wextra -Werror -Iinclude -DOS_SHELL_INSTALLER=0 -DOS_SHELL_LOCALE=0 -c src/arch/x86_64/virtio_blk.c -o build/config-0-0.obj
++ nm build/config-0-0.obj
++ grep ' T os_'
+0000000000000c90 T os_language_load_v1
+0000000000000ec0 T os_language_save_v1
+0000000000000000 T os_virtio_blk_init
+0000000000000970 T os_virtio_blk_test
++ for locale in 0 1
++ clang-19 --target=x86_64-pc-win32-coff -std=c17 -ffreestanding -Wall -Wextra -Werror -Iinclude -DOS_SHELL_INSTALLER=0 -DOS_SHELL_LOCALE=1 -c src/arch/x86_64/virtio_blk.c -o build/config-0-1.obj
++ nm build/config-0-1.obj
++ grep ' T os_'
+0000000000000c90 T os_language_load_v1
+0000000000000ec0 T os_language_save_v1
+0000000000000000 T os_virtio_blk_init
+0000000000000970 T os_virtio_blk_test
++ for installer in 0 1
++ for locale in 0 1
++ clang-19 --target=x86_64-pc-win32-coff -std=c17 -ffreestanding -Wall -Wextra -Werror -Iinclude -DOS_SHELL_INSTALLER=1 -DOS_SHELL_LOCALE=0 -c src/arch/x86_64/virtio_blk.c -o build/config-1-0.obj
++ grep ' T os_'
++ nm build/config-1-0.obj
+0000000000000c90 T os_language_load_v1
+0000000000000ed0 T os_language_save_v1
+00000000000014d0 T os_target_interface_v1
+0000000000000000 T os_virtio_blk_init
+0000000000000970 T os_virtio_blk_test
++ for locale in 0 1
++ clang-19 --target=x86_64-pc-win32-coff -std=c17 -ffreestanding -Wall -Wextra -Werror -Iinclude -DOS_SHELL_INSTALLER=1 -DOS_SHELL_LOCALE=1 -c src/arch/x86_64/virtio_blk.c -o build/config-1-1.obj
++ nm build/config-1-1.obj
++ grep ' T os_'
+0000000000000c90 T os_language_load_v1
+0000000000000ed0 T os_language_save_v1
+00000000000014d0 T os_target_interface_v1
+0000000000000000 T os_virtio_blk_init
+0000000000000970 T os_virtio_blk_test

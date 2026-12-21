@@ -1,0 +1,10 @@
+=== build with SHELL_TOOLS=0 ===
+=== build with SHELL_RAMFS=0 ===
+=== build with SHELL_LOCALE=0 ===
+=== build with INSTALLER=0 ===
+=== build all four optional modules disabled ===
+Full configuration Shell unit test omitted (optional modules disabled)
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          34
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00  32768          64
+Ran 16 tests in 0.270s
+OK
