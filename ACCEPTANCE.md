@@ -50,7 +50,7 @@
 - 从干净检出（指定提交 SHA、无未提交文件和本地构建缓存）的环境重建本阶段适用的全部目标产物；工具链、构建参数、依赖版本或来源应有记录。
 - 对当前 x86-64 阶段，至少覆盖 EFI、Legacy BIOS 镜像、受控测试磁盘和适用的宿主测试程序；后续增加架构或发行介质时同步扩展清单。
 - 构建过程不得隐式依赖开发者工作区内未提交文件、私有路径或手工修改的产物。CI 生成的临时文件应明确由脚本创建。
-- 本地和 CI 使用同一份 Makefile，从 [GitHub 存档仓](https://github.com/SDCOM-0415/MeridianOS-archive) 按完整提交 SHA 通过 raw HTTPS 获取必需的构建脚本和单元测试，逐文件与主仓固定的 SHA-256 比对后使用。不克隆存档仓、不跟随分支或标签。预取与离线复现见[阶段手册](https://www.google.com/search?q=bringup.md%23%E6%9E%84%E5%BB%BA%E4%B8%8E%E6%B5%8B%E8%AF%95%E5%B7%A5%E5%85%B7)。
+- 本地和 CI 使用同一份 Makefile，从 [GitHub 存档仓](https://github.com/SDCOM-0415/MeridianOS-archive) 按完整提交 SHA 通过 raw HTTPS 获取必需的构建脚本和单元测试，逐文件与主仓固定的 SHA-256 比对后使用。不克隆存档仓、不跟随分支或标签。预取与离线复现见[阶段手册](https://github.com/SDCOM-0415/MeridianOS/blob/main/docs/bringup.md#构建与测试工具)。
 - **验收证据**：记录源码与工具的提交 SHA、工具链信息、执行命令、构建结果和产物清单；失败时保留可定位日志。
 
 ### 2. 自动化测试
@@ -77,7 +77,7 @@
 
 ### 5. 文档一致性
 
-- 每个里程碑完成或架构决策改变时，对照源码和测试结果检查 `README.md`、`docs/roadmap.md`、`docs/design.md`、`docs/decisions.md`，必要时同步更新；涉及启动和介质时还应检查 `docs/bringup.md`、`docs/boot-media.md`。
+- 每个里程碑完成或架构决策改变时，对照源码和测试结果检查 `README.md`、`docs/roadmap.md`、`docs/design.md`、`docs/decisions.md`，必要时同步更新；涉及启动和介质时还应检查 `docs/bringup.md`（已合并启动介质说明）。
 - 区分“已实现”“已测试”“实验性”“仅规划”；功能完成勾选必须有对应可复现的验收证据。
 - 新决策应记录原因及受影响文档，不得未经维护者授权擅自改变已确认的阶段顺序或目标。
 - **验收证据**：提交或 PR 说明中列出检查过的文档、实际更新项及无需修改的理由。
