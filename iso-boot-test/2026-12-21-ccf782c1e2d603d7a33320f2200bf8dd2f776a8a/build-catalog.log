@@ -1,0 +1,116 @@
+2026-12-21T12:20:48+08:00
+rustc 1.85.1 (4eb161250 2025-03-15)
+Debian clang version 19.1.7 (3+b1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /tmp/meridian-iso-test/root/usr/lib/llvm-19/bin
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso 1.5.6
+ISO 9660 Rock Ridge filesystem manipulator and CD/DVD/BD burn program
+Copyright (C) 2023, Thomas Schmitt <scdbackup@gmx.net>, libburnia project.
+xorriso version   :  1.5.6
+Version timestamp :  2023.06.07.180001
+Build timestamp   :  -none-given-
+libisofs   in use :  1.5.6  (min. 1.5.6)
+libjte     in use :  2.0.0  (min. 2.0.0)
+libburn    in use :  1.5.6  (min. 1.5.6)
+libburn OS adapter:  internal GNU/Linux SG_IO adapter sg-linux
+libisoburn in use :  1.5.6  (min. 1.5.6)
+Provided under GNU GPL version 3 or later, due to libreadline license.
+There is NO WARRANTY, to the extent permitted by law.
++ make -j4 all check iso
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -g -MMD -MP -MF build/obj/src/arch/x86_64/interrupt_entry.S.d -c src/arch/x86_64/interrupt_entry.S -o build/obj/src/arch/x86_64/interrupt_entry.S.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/interrupts.c.d -c src/arch/x86_64/interrupts.c -o build/obj/src/arch/x86_64/interrupts.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/paging.c.d -c src/arch/x86_64/paging.c -o build/obj/src/arch/x86_64/paging.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/pci.c.d -c src/arch/x86_64/pci.c -o build/obj/src/arch/x86_64/pci.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/serial.c.d -c src/arch/x86_64/serial.c -o build/obj/src/arch/x86_64/serial.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -g -MMD -MP -MF build/obj/src/arch/x86_64/thread_context.S.d -c src/arch/x86_64/thread_context.S -o build/obj/src/arch/x86_64/thread_context.S.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/virtio_blk.c.d -c src/arch/x86_64/virtio_blk.c -o build/obj/src/arch/x86_64/virtio_blk.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/bios.c.d -c src/boot/bios.c -o build/obj/src/boot/bios.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -g -MMD -MP -MF build/obj/src/boot/handoff.S.d -c src/boot/handoff.S -o build/obj/src/boot/handoff.S.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/loader.c.d -c src/boot/loader.c -o build/obj/src/boot/loader.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/map.c.d -c src/boot/map.c -o build/obj/src/boot/map.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/boot/uefi.c.d -c src/boot/uefi.c -o build/obj/src/boot/uefi.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/console.c.d -c src/kernel/console.c -o build/obj/src/kernel/console.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/log.c.d -c src/kernel/log.c -o build/obj/src/kernel/log.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/memory.c.d -c src/kernel/memory.c -o build/obj/src/kernel/memory.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/main.c.d -c src/kernel/main.c -o build/obj/src/kernel/main.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/runtime.c.d -c src/kernel/runtime.c -o build/obj/src/kernel/runtime.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/scheduler.c.d -c src/kernel/scheduler.c -o build/obj/src/kernel/scheduler.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/shell.c.d -c src/kernel/shell.c -o build/obj/src/kernel/shell.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/surface.c.d -c src/kernel/surface.c -o build/obj/src/kernel/surface.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/text.c.d -c src/kernel/text.c -o build/obj/src/kernel/text.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang-19 --target=x86_64-pc-win32-coff -Iinclude -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/kernel/tty.c.d -c src/kernel/tty.c -o build/obj/src/kernel/tty.c.obj
+/tmp/meridian-iso-test/root/usr/bin/clang++-19 --target=x86_64-pc-win32-coff -Iinclude -std=c++17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit -MMD -MP -MF build/obj/src/ui/pixel_codec.cpp.d -c src/ui/pixel_codec.cpp -o build/obj/src/ui/pixel_codec.cpp.obj
+rustc --edition=2021 --crate-type=lib --emit=obj -D warnings -C panic=abort -C opt-level=2 -C no-vectorize-loops -C no-vectorize-slp --target x86_64-unknown-uefi -C no-redzone=yes src/kernel/tty_input.rs -o build/obj/src/kernel/tty_input.rs.obj
+/tmp/meridian-iso-test/root/usr/bin/nasm -f bin -Wall -Werror src/boot/bios/mbr.asm -o build/bios-mbr.bin
+c++ -std=c++17 -ffreestanding -fno-exceptions -fno-rtti -Iinclude -Wall -Wextra -Werror -c src/ui/pixel_codec.cpp -o build/host/pixel_codec.o
+rustc --edition=2021 --crate-type=lib --emit=obj -D warnings -C panic=abort -C opt-level=2 -C no-vectorize-loops -C no-vectorize-slp src/kernel/tty_input.rs -o build/host/tty_input.o
+/tmp/meridian-iso-test/root/usr/bin/nasm -DBOOT_CD=1 -f bin -Wall -Werror src/boot/bios/mbr.asm -o build/bios-cd-boot.bin
+/tmp/meridian-iso-test/root/usr/bin/lld-link-19 /subsystem:efi_application /entry:efi_main /machine:x64 /nodefaultlib \
+	/base:0x200000 /export:os_bios_entry /noimplib /dynamicbase /fixed:no /Brepro /timestamp:0 /map:build/kernel.map \
+	/debug /pdb:build/kernel.pdb /pdbaltpath:kernel.pdb /out:build/esp/EFI/BOOT/BOOTX64.EFI build/obj/src/arch/x86_64/interrupt_entry.S.obj build/obj/src/arch/x86_64/interrupts.c.obj build/obj/src/arch/x86_64/paging.c.obj build/obj/src/arch/x86_64/pci.c.obj build/obj/src/arch/x86_64/serial.c.obj build/obj/src/arch/x86_64/thread_context.S.obj build/obj/src/arch/x86_64/virtio_blk.c.obj build/obj/src/boot/bios.c.obj build/obj/src/boot/handoff.S.obj build/obj/src/boot/loader.c.obj build/obj/src/boot/map.c.obj build/obj/src/boot/uefi.c.obj build/obj/src/kernel/console.c.obj build/obj/src/kernel/log.c.obj build/obj/src/kernel/main.c.obj build/obj/src/kernel/memory.c.obj build/obj/src/kernel/runtime.c.obj build/obj/src/kernel/scheduler.c.obj build/obj/src/kernel/shell.c.obj build/obj/src/kernel/surface.c.obj build/obj/src/kernel/text.c.obj build/obj/src/kernel/tty.c.obj build/obj/src/ui/pixel_codec.cpp.obj build/obj/src/kernel/tty_input.rs.obj
+Meridian OS tools: archive-snapshot-1e0f8af @ 1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/bios_image.py layout build/esp/EFI/BOOT/BOOTX64.EFI build/bios-kernel.inc
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/virtio_test_image.py build/virtio-test.img
+cc -std=c17 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/surface.c src/kernel/surface.c build/host/pixel_codec.o -o build/test-surface
+cc -std=c17 -Iinclude -Isrc/boot -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/boot_map.c src/boot/map.c src/kernel/memory.c -o build/test-boot-map
+cc -std=c17 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/tty.c src/kernel/tty.c build/host/tty_input.o -o build/test-tty
+cc -std=c17 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/console.c src/kernel/console.c src/kernel/text.c src/kernel/surface.c src/kernel/tty.c build/host/pixel_codec.o build/host/tty_input.o -o build/test-console
+cc -std=c17 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/shell.c src/kernel/shell.c src/kernel/tty.c build/host/tty_input.o -o build/test-shell
+/tmp/meridian-iso-test/root/usr/bin/nasm -DBOOT_CD=1 -f bin -Wall -Werror -Ibuild/ src/boot/bios/stage2.asm -o build/bios-cd-stage2.bin
+/tmp/meridian-iso-test/root/usr/bin/nasm -f bin -Wall -Werror -Ibuild/ src/boot/bios/stage2.asm -o build/bios-stage2.bin
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/bios_image.py image build/esp/EFI/BOOT/BOOTX64.EFI build/bios-mbr.bin build/bios-stage2.bin build/meridian-bios.img
+mkfs.fat 4.2 (2021-01-31)
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev 'stdio:build/iso.GgyUkh/meridian.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data, 2990m free
+Added to ISO image: directory '/'='/tmp/meridian-iso-test/test-src/build/iso.GgyUkh/root'
+xorriso : UPDATE :       6 files added in 1 seconds
+xorriso : UPDATE :       6 files added in 1 seconds
+xorriso : UPDATE :  0.18% done
+xorriso : UPDATE :  97.93% done
+build/test-surface
+build/test-boot-map
+build/test-tty
+build/test-console
+build/test-shell
+PYTHONPATH="/tmp/meridian-iso-test/test-src/build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda" python3 -B -m unittest discover -s build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests -p 'test_*.py'
+ISO image produced: 8937 sectors
+Written to medium : 8937 sectors at LBA 0
+Writing to 'stdio:build/iso.GgyUkh/meridian.iso' completed successfully.
+
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :       7 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev 'build/iso.GgyUkh/meridian.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 8937 data blocks, 17.5m data, 2972m free
+Volume id    : 'MERIDIANOS'
+El Torito catalog  : 33  1
+El Torito cat path : /boot.catalog
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          34
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00  32768          63
+El Torito img path :   1  /bios-cd.img
+El Torito img opts :   1  boot-info-table
+El Torito img path :   2  /esp.img
+.......QEMU firmware: BIOS
+QEMU accelerator: tcg (test)
+...QEMU firmware: UEFI
+QEMU accelerator: kvm (test)
+......
+----------------------------------------------------------------------
+Ran 16 tests in 0.877s
+
+OK

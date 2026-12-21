@@ -1,0 +1,8 @@
++ python /tmp/meridian-iso-test/test-optical.py /tmp/meridian-iso-test/vm build/MeridianOS-x86_64.iso
+bios qemu-system-x86_64 -machine q35,accel=tcg -m 256 -smp 1 -nic none -boot order=d,strict=on -cdrom /tmp/meridian-iso-test/test-src/build/MeridianOS-x86_64.iso -display none -monitor none -serial file:/tmp/meridian-iso-test/vm/bios/com1.log -serial file:/tmp/meridian-iso-test/vm/bios/com2.log -qmp unix:/tmp/meridian-iso-test/vm/bios/qmp,server=on,wait=off
+Traceback (most recent call last):
+  File "/tmp/meridian-iso-test/test-optical.py", line 30, in <module>
+    wait(lambda:qmp.exists())
+  File "/tmp/meridian-iso-test/test-optical.py", line 27, in wait
+    raise RuntimeError(f'{kind} timeout or exited (code={proc.poll()})')
+RuntimeError: bios timeout or exited (code=1)

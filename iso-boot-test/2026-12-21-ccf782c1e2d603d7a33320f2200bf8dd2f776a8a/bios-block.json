@@ -1,0 +1,40 @@
+[
+  {
+    "io-status": "ok",
+    "device": "ide2-cd0",
+    "locked": false,
+    "removable": true,
+    "inserted": {
+      "iops_rd": 0,
+      "detect_zeroes": "off",
+      "active": true,
+      "image": {
+        "virtual-size": 18302976,
+        "filename": "/tmp/meridian-iso-test/test-src/build/MeridianOS-x86_64.iso",
+        "format": "raw",
+        "actual-size": 18305024,
+        "dirty-flag": false
+      },
+      "iops_wr": 0,
+      "ro": true,
+      "node-name": "#block171",
+      "backing_file_depth": 0,
+      "drv": "raw",
+      "iops": 0,
+      "bps_wr": 0,
+      "write_threshold": 0,
+      "encrypted": false,
+      "bps": 0,
+      "bps_rd": 0,
+      "cache": {
+        "no-flush": false,
+        "direct": false,
+        "writeback": true
+      },
+      "file": "/tmp/meridian-iso-test/test-src/build/MeridianOS-x86_64.iso"
+    },
+    "qdev": "/machine/unattached/device[16]",
+    "tray_open": false,
+    "type": "unknown"
+  }
+]

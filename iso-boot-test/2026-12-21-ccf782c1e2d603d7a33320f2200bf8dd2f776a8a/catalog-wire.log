@@ -1,0 +1,3 @@
+BIOS bootable no-emulation, count512 = 4 image LBA = 34
+UEFI bootable no-emulation, count512 = 32768 image LBA = 63
+Catalog validation checksum, EFI final-section header, BIOS Boot Info Table and FAT16 boot sector: PASS

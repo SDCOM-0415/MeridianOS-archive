@@ -1,0 +1,32 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64809 free_pages=64675 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+VIRTIO-BLK: FAIL expected one legacy virtio-blk device
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+TTY1 OS> help
+help - commands
+mem - physical allocator and page root
+pci - enumerate PCI functions
+ticks - PIT interrupt counter
+threads - show kernel thread states
+sched - run two kernel threads
+disk - test and restore a sector on the marked virtio disk
+tty - terminal settings
+echo on / echo off - input echo
+raw - read one unedited byte and restore terminal settings
+Ctrl+C - cancel input    Ctrl+U - erase line
+fault - halt this VM with a diagnostic exception
+TTY1 OS> 

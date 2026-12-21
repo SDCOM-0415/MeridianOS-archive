@@ -1,0 +1,16 @@
+ .github/workflows/build.yml | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index d67d685..570e280 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -1,8 +1,6 @@
+ name: Build and boot x86-64
++# 仅手动触发（维护者明确要求时在 Actions 运行），不随 push/PR 自动跑，省额度。
+ on:
+-  push:
+-    branches: [main]
+-  pull_request:
+   workflow_dispatch:
+ permissions:
+   contents: read

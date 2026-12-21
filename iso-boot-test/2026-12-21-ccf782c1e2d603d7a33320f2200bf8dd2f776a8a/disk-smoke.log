@@ -1,0 +1,12 @@
++ make smoke
+Meridian OS tools: archive-snapshot-1e0f8af @ 1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/qemu.py --build build smoke
+QEMU firmware: UEFI
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, both TTYs and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/qemu.py --build build --firmware bios smoke
+QEMU firmware: BIOS
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, both TTYs and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic

@@ -1,0 +1,1 @@
+qemu-system-x86_64 -machine q35,accel=tcg -m 256 -smp 1 -nic none -boot order=d,strict=on -cdrom /tmp/meridian-iso-test/test-src/build/MeridianOS-x86_64.iso -display none -monitor none -serial file:/tmp/meridian-iso-test/vm/bios/com1.log -serial file:/tmp/meridian-iso-test/vm/bios/com2.log -qmp stdio

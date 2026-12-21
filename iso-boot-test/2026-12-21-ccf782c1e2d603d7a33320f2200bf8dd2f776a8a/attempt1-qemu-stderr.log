@@ -1,0 +1,1 @@
+qemu-system-x86_64: -qmp unix:/tmp/meridian-iso-test/vm/bios/qmp,server=on,wait=off: Failed to create Unix socket: Operation not permitted
