@@ -1,0 +1,46 @@
+Mon Dec 21 08:13:19 UTC 2026
+git version 2.56.1
+Python 3.12.16
+Linux x86_64
+
+$ python3 test_mirror.py sync-to-cnb.yml
+PASS YAML parse and exact extracted shell match
+PASS first-main: exit=0; push calls=1; remote ref verified
+  已确认远端没有 main，尝试首次创建。
+  To <fixture>/first-main
+   * [new branch]      HEAD -> main
+PASS equal: exit=0; push calls=0; remote ref verified
+  两边一致，无需同步。
+  From <fixture>/equal
+   * branch            main       -> FETCH_HEAD
+PASS fast-forward: exit=0; push calls=1; remote ref verified
+  From <fixture>/fast-forward
+   * branch            main       -> FETCH_HEAD
+  To <fixture>/fast-forward
+     6330db7..b9713d3  HEAD -> main
+PASS diverged: exit=1; push calls=0; remote ref verified
+  ::error::CNB main 不是 GitHub HEAD 的祖先，停止同步。
+  From <fixture>/diverged
+   * branch            main       -> FETCH_HEAD
+PASS remote-ahead: exit=1; push calls=0; remote ref verified
+  ::error::CNB main 不是 GitHub HEAD 的祖先，停止同步。
+  From <fixture>/remote-ahead
+   * branch            main       -> FETCH_HEAD
+PASS probe-failure: exit=128; push calls=0; remote ref verified
+  ::error::无法确认 CNB main 状态（git ls-remote：128），未推送。
+  simulated authentication or transport failure
+PASS fetch-failure: exit=1; push calls=0; remote ref verified
+  ::error::读取 CNB main 失败，未推送。
+  simulated fetch failure
+PASS concurrent-branch-creation: exit=1; push calls=1; remote ref verified
+  已确认远端没有 main，尝试首次创建。
+  To <fixture>/concurrent-branch-creation
+   ! [rejected]        HEAD -> main (non-fast-forward)
+  error: failed to push some refs to '<fixture>/concurrent-branch-creation'
+  hint: Updates were rejected because a pushed branch tip is behind its remote
+  hint: counterpart. If you want to integrate the remote changes, use 'git pull'
+  hint: before pushing again.
+  hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+PASS missing-secret: exit=1; push calls=0; remote ref verified
+  bash: line 2: CNB_GIT_TOKEN: 缺少 GIT_PASSWORD，停止 CNB 同步。
+All 9 cases passed; no real CNB credentials, remote, tags or workflows used.
