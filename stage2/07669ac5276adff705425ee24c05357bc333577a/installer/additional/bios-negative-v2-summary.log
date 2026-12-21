@@ -1,0 +1,2 @@
+Tail dirty sector, readonly and unsupported geometry never written PASS
+More than four detected drives: disable all candidates, no writes PASS

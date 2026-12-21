@@ -1,0 +1,2 @@
+bios-no-disk booted tcg (1024, 768)
+PASS bios disk with no attached virtio: friendly RAMFS status in three languages

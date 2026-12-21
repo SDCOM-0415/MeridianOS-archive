@@ -1,0 +1,4 @@
+e8344607239f079043eced0bd6c03e369a5c0e61befad568e98a286b61feb115  build/MeridianOS-x86_64.iso
+7b66555d70ecd4e904f85403352360569ffce4068c28c56ca1e496aad66ec21a  build/MeridianOS-x86_64-usb.img
+adffb992555aa32c13ce365d0ec36bacc296a2ca02c1d211b8fef2a4b0a7c9c0  build/meridian-bios.img
+5dfcaab55276c321a1a06f2ef12c62a104fdbde2f12de8c8d8c14e4c0d41a342  build/esp/EFI/BOOT/BOOTX64.EFI

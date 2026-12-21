@@ -1,0 +1,105 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x2,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | dev
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=115
+MM: self-test passed
+MEM total_pages=51822 free_pages=51709 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: vd0 installed 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: FAT32 DATA (persistent).
+TTY1 OS> clear
+[2J[HTTY1 OS> version
+Meridian OS dev (TTY ABI v1)
+TTY1 OS> c
+clear  cd  cat  cp
+TTY1 OS> c^C
+Interrupted
+TTY1 OS> touch STONE.TXT
+TTY1 OS> touch STORM.TXT
+TTY1 OS> write ALPHA.TXT walnut-marker
+TTY1 OS> mkdir LAB
+TTY1 OS> write LAB/NOTE.TXT inner-marker
+TTY1 OS> cat ALPHA.TXT
+walnut-marker
+TTY1 OS> cat ST
+STONE.TXT  STORM.TXT
+TTY1 OS> cat ST^C
+Interrupted
+TTY1 OS> cd LAB/
+TTY1 OS> pwd
+/LAB
+TTY1 OS> cat NOTE.TXT
+inner-marker
+TTY1 OS> cd /
+TTY1 OS> cat /LAB/NOTE.TXT
+inner-marker
+TTY1 OS> cat /lab/noNOTE.TXT
+inner-marker
+TTY1 OS> ca /LAB/NOTE.TXTca /LAB/NOTE.TXTt /LAB/NOTE.TXT /LAB/NOTE.TXT
+inner-marker
+TTY1 OS> write WORDS.TXT STO text
+TTY1 OS> cat WORDS.TXT
+STO text
+TTY1 OS> hostname
+meridian
+TTY1 OS> whoami
+kernel-shell
+TTY1 OS> whoamihostname
+meridian
+TTY1 OS> cat APHA.TXTcat Ahostname    whoami  hostnamecat APHA.TXTLPHA.TXTPHA.TXT
+walnut-marker
+TTY1 OS> at ALPHA.TXTcat ALPHA.TXTat ALPHA.TXT
+walnut-marker
+TTY1 OS> cat APHA.TXTLPHA.TXTPHA.TXT
+walnut-marker
+TTY1 OS> cat AALPHA.TXTcat ALPHA.TXT ALPHA.TXT
+walnut-marker
+TTY1 OS> cat AALPHA.TXTcat ALPHA.TXT ALPHA.TXT
+walnut-marker
+TTY1 OS> cat APHA.TXTcat ALPHA.TXT
+[VT2]
+TTY2 OS> echo on
+ECHO on
+TTY2 OS> 
+[VT1]
+TTY1 OS> cat ALPHA.TXTPHA.TXT LPHA.TXTPHA.TXT
+walnut-marker
+TTY1 OS> history
+History (this terminal):
+1  cat /LAB/NOTE.TXT
+2  write WORDS.TXT STO text
+3  cat WORDS.TXT
+4  hostname
+5  whoami
+6  hostname
+7  cat ALPHA.TXT
+8  cat ALPHA.TXT
+9  cat ALPHA.TXT
+10  cat ALPHA.TXT
+11  cat ALPHA.TXT
+12  cat ALPHA.TXT
+TTY1 OS> rite WRAP.TXT xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxwrite WRAP.TXT xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxrite WRAP.TXT xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TTY1 OS> cat WRAP.TXT
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TTY1 OS> whoami
+kernel-shell
+TTY1 OS> whoami
+kernel-shell
+TTY1 OS> version
+Invalid command input.
+TTY1 OS> version
+Meridian OS dev (TTY ABI v1)
+TTY1 OS> raw
+RAW ready: type one byte
+RAW byte=0x1b
+TTY1 OS> 

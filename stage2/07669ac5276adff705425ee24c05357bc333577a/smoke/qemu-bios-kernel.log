@@ -1,0 +1,12 @@
+Meridian OS | kernel log
+MODULE unavailable id=6 status=-7
+MODULE unavailable id=7 status=-7
+TTY: virtual consoles ready count=2
+Meridian OS | kernel log
+MODULE unavailable id=6 status=-7
+MODULE unavailable id=7 status=-7
+TTY: virtual consoles ready count=2
+
+EXCEPTION vector=0x0000000000000006 error=0x0000000000000000 rip=0x00000000002028a0 cs=0x0000000000000008 rflags=0x0000000000010246 rsp=0x0000000000285d98
+
+PANIC: unhandled x86-64 exception

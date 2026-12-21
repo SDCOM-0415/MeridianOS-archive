@@ -1,0 +1,2 @@
+uefi-no-disk booted tcg (1280, 800)
+PASS uefi disk with no attached virtio: friendly RAMFS status in three languages

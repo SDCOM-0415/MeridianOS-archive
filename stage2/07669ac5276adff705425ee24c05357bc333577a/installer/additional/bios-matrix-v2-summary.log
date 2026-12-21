@@ -1,0 +1,2 @@
+bios/iso 64 MiB dual-disk unmarked selection/boot + other/source unchanged PASS
+Tail dirty sector, readonly and unsupported geometry never written PASS

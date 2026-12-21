@@ -1,0 +1,38 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | dev
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=111
+MM: self-test passed
+MEM total_pages=52606 free_pages=52492 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> install
+No disk detected. Connect a supported disk and reboot.
+TTY1 OS> disk
+No disk available for this check. No data was written.
+Files: RAMFS (lost on reboot).
+TTY1 OS> lang zh-CN
+已切换至 zh-CN (简体中文)，未能保存。请检查设置盘。
+TTY1 OS> disk
+没有可检查的磁盘，未写入数据。
+文件: RAMFS（重启丢失）。
+TTY1 OS> install
+未检测到磁盘。请连接受支持的磁盘再重新启动。
+TTY1 OS> lang zh-TW
+已切換至 zh-TW (繁體中文)，無法儲存。請檢查設定磁碟。
+TTY1 OS> disk
+無可檢查的磁碟，未寫入資料。
+檔案: RAMFS（重啟遺失）。
+TTY1 OS> install
+未偵測到磁碟。請連接受支援的磁碟並重新啟動。
+TTY1 OS> 

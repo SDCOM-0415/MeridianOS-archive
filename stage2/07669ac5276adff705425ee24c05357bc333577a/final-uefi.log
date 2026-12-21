@@ -1,0 +1,4 @@
+uefi-ramfs-serial booted tcg (1280, 800)
+PASS uefi-ramfs-serial: commands, path candidates, traversal, history draft/caret, cursor keys, VT isolation, wrapped line
+uefi-ramfs-ps2 booted tcg (1280, 800)
+PASS uefi-ramfs-ps2: commands, path candidates, traversal, history draft/caret, cursor keys, VT isolation, wrapped line

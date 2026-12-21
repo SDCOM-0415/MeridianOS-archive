@@ -1,0 +1,79 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64649 free_pages=64515 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=7
+VIRTIO-BLK: vd0 unmarked candidate 64 MiB
+VIRTIO-BLK: vd1 unmarked candidate 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> install
+1) vd0 - 64 MiB - Virtio block [PCI 00:02.0] - Candidate (must be blank)
+2) vd1 - 128 MiB - Virtio block [PCI 00:03.0] - Candidate (must be blank)
+Select a disk number or press Ctrl+C to cancel.
+TTY1 OS> 2
+Select boot mode: 1 for Legacy BIOS, 2 for UEFI.
+TTY1 OS> 1
+All data on vd1 will be erased. Boot mode: Legacy BIOS
+Type yes to continue or Ctrl+C to cancel.
+TTY1 OS> yes
+Type ERASE vd1 to confirm, or Ctrl+C to cancel.
+TTY1 OS> ERASE vd0
+Installation cancelled.
+TTY1 OS> install
+1) vd0 - 64 MiB - Virtio block [PCI 00:02.0] - Candidate (must be blank)
+2) vd1 - 128 MiB - Virtio block [PCI 00:03.0] - Candidate (must be blank)
+Select a disk number or press Ctrl+C to cancel.
+TTY1 OS> 2
+Select boot mode: 1 for Legacy BIOS, 2 for UEFI.
+TTY1 OS> 1
+All data on vd1 will be erased. Boot mode: Legacy BIOS
+Type yes to continue or Ctrl+C to cancel.
+TTY1 OS> yes
+Type ERASE vd1 to confirm, or Ctrl+C to cancel.
+TTY1 OS> ^C
+Installation cancelled.
+TTY1 OS> install
+1) vd0 - 64 MiB - Virtio block [PCI 00:02.0] - Candidate (must be blank)
+2) vd1 - 128 MiB - Virtio block [PCI 00:03.0] - Candidate (must be blank)
+Select a disk number or press Ctrl+C to cancel.
+TTY1 OS> 2
+Select boot mode: 1 for Legacy BIOS, 2 for UEFI.
+TTY1 OS> 1
+All data on vd1 will be erased. Boot mode: Legacy BIOS
+Type yes to continue or Ctrl+C to cancel.
+TTY1 OS> yes
+Type ERASE vd1 to confirm, or Ctrl+C to cancel.
+TTY1 OS> ERASE vd1^I
+Invalid command input.
+TTY1 OS> install
+1) vd0 - 64 MiB - Virtio block [PCI 00:02.0] - Candidate (must be blank)
+2) vd1 - 128 MiB - Virtio block [PCI 00:03.0] - Candidate (must be blank)
+Select a disk number or press Ctrl+C to cancel.
+TTY1 OS> 2
+Select boot mode: 1 for Legacy BIOS, 2 for UEFI.
+TTY1 OS> 1
+All data on vd1 will be erased. Boot mode: Legacy BIOS
+Type yes to continue or Ctrl+C to cancel.
+TTY1 OS> yes
+Type ERASE vd1 to confirm, or Ctrl+C to cancel.
+TTY1 OS> ERASE vd1
+Install progress: 0%
+Install progress: 10%
+Install progress: 30%
+Install progress: 75%
+Install progress: 95%
+Install progress: 100%
+Installation complete. Remove the live media before booting the target.
+TTY1 OS> 

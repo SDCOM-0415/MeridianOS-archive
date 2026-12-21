@@ -1,0 +1,15 @@
++ export ASAN_OPTIONS=detect_leaks=0
++ ASAN_OPTIONS=detect_leaks=0
++ date -u
+Mon Dec 21 08:41:44 UTC 2026
++ git rev-parse HEAD
+0cf5568f6695b43f26308aa64739f5a1e60977f3
+++ echo build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
++ t=build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
++ cc -std=c17 -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie -DOS_SHELL_HOST_TEST -Iinclude -Ibuild/generated -I. -Ibuild/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda -Wall -Wextra -Werror /tmp/lineedit-check.c src/kernel/text.c src/kernel/surface.c src/kernel/shell.c src/kernel/shell_tools.c src/kernel/shell_files.c src/kernel/tty.c src/kernel/locale.c src/arch/x86_64/platform.c build/host/tty_input.o build/host/ramfs.o build/host/pixel_codec.o -o /tmp/check-lines
++ /tmp/check-lines
+PASS per-console history, draft/caret restore, interrupted/cancelled browse, 12-entry ring
+PASS ANSI + SS3 editing, Enter midline, malformed/incomplete escape rejection, raw, echo off
+PASS installer Tab literal and malformed line bounds
+PASS full-length insertion, overflow non-execution
+PASS wrapped mid-line edits/Enter, VT suffix and caret, interleaved PS/2 + COM1

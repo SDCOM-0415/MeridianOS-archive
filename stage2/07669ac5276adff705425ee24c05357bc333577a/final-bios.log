@@ -1,0 +1,4 @@
+bios-ramfs-serial booted tcg (1024, 768)
+PASS bios-ramfs-serial: commands, path candidates, traversal, history draft/caret, cursor keys, VT isolation, wrapped line
+bios-ramfs-ps2 booted tcg (1024, 768)
+PASS bios-ramfs-ps2: commands, path candidates, traversal, history draft/caret, cursor keys, VT isolation, wrapped line

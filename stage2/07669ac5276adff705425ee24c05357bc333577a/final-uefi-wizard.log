@@ -1,0 +1,4 @@
+uefi-install booted tcg (1280, 800)
+PASS two unmarked disks: wrong disk confirmation, Ctrl+C and a trailing Tab preserved both; selected target only was changed
+uefi-fat32-serial booted tcg (1280, 800)
+PASS uefi-fat32-serial: commands, path candidates, traversal, history draft/caret, cursor keys, VT isolation, wrapped line

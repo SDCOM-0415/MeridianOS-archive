@@ -1,0 +1,4 @@
+bios-install booted tcg (1024, 768)
+PASS two unmarked disks: wrong disk confirmation, Ctrl+C and a trailing Tab preserved both; selected target only was changed
+bios-fat32-serial booted tcg (1024, 768)
+PASS bios-fat32-serial: commands, path candidates, traversal, history draft/caret, cursor keys, VT isolation, wrapped line
