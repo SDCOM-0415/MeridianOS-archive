@@ -1,6 +1,6 @@
 # MeridianOS-archive
 
-Meridian OS 验收证据存档仓库，不影响主仓（GitHub SDCOM-0415/MeridianOS，CNB SDCOM/MeridianOS 镜像）。
+Meridian OS 验收证据存档仓库，不影响主仓（[GitHub KSL-SERVER/MeridianOS](https://github.com/KSL-SERVER/MeridianOS)，[CNB SDCOM/MeridianOS](https://cnb.cool/SDCOM/MeridianOS) 镜像）。
 
 ## 验收制度
 
