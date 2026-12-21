@@ -1,0 +1,51 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64649 free_pages=64515 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=7
+VIRTIO-BLK: vd0 unmarked candidate 128 MiB
+VIRTIO-BLK: vd1 unmarked candidate 64 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> lang zh-CN
+已切换至 zh-CN (简体中文)，未能保存。请检查设置盘。
+TTY1 OS> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=zh-CN
+TTY=TTY1
+TTY1 OS> install
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0] - 候选（必须为空盘）
+2) vd1 - 64 MiB - Virtio block [PCI 00:07.0] - 候选（必须为空盘）
+输入磁盘编号，或按 Ctrl+C 取消。
+TTY1 OS> 
+[VT2]
+TTY2 OS> lang zh-TW
+已切換至 zh-TW (繁體中文)，無法儲存。請檢查設定磁碟。
+TTY2 OS> 
+[VT1]
+TTY1 OS> 2
+選取啟動模式：1 為 Legacy BIOS，2 為 UEFI。
+TTY1 OS> 
+Traceback (most recent call last):
+  File "/tmp/meridian-language-evidence/test_installer_language.py", line 206, in <module>
+    g.cmd("2",boot_prompt)
+  File "/tmp/meridian-language-evidence/test_installer_language.py", line 108, in cmd
+    self.expect(result,timeout)
+  File "/tmp/meridian-language-evidence/test_installer_language.py", line 100, in expect
+    self.index,found=q.expect(self.log,self.proc,pattern,after=self.index,timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/meridian-shell-final/build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/qemu.py", line 126, in expect
+    raise RuntimeError(f"did not see {pattern!r} in guest serial log")
+RuntimeError: did not see '选择启动模式' in guest serial log

@@ -1,0 +1,4 @@
+Cancel used entry language and preserved both disks and the Live medium.
+Target settings LBA 35 verified: language=en, id=1, complement=fe, padding zero
+Target settings LBA 35 verified: language=en, id=1, complement=fe, padding zero
+PASS uefi usb 64 MiB: same wizard language across VT2 switch; two disk-only cold boots retained en.

@@ -1,0 +1,79 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | dev
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=111
+MM: self-test passed
+MEM total_pages=52606 free_pages=52492 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=7
+VIRTIO-BLK: vd0 unmarked candidate 64 MiB
+VIRTIO-BLK: vd1 unmarked candidate 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> lang zh-TW
+已切換至 zh-TW (繁體中文)，無法儲存。請檢查設定磁碟。
+TTY1 OS> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=zh-TW
+TTY=TTY1
+TTY1 OS> install
+1) vd0 - 64 MiB - Virtio block [PCI 00:06.0] - 候選（必須是空白磁碟）
+2) vd1 - 128 MiB - Virtio block [PCI 00:07.0] - 候選（必須是空白磁碟）
+輸入磁碟編號，或按 Ctrl+C 取消。
+TTY1 OS> 
+[VT2]
+TTY2 OS> lang zh-CN
+已切换至 zh-CN (简体中文)，未能保存。请检查设置盘。
+TTY2 OS> 
+[VT1]
+TTY1 OS> 2
+選取啟動模式：1 為 Legacy BIOS，2 為 UEFI。
+TTY1 OS> ^C
+已取消安裝。
+TTY1 OS> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=zh-CN
+TTY=TTY1
+TTY1 OS> lang zh-TW
+已切換至 zh-TW (繁體中文)，無法儲存。請檢查設定磁碟。
+TTY1 OS> install
+1) vd0 - 64 MiB - Virtio block [PCI 00:06.0] - 候選（必須是空白磁碟）
+2) vd1 - 128 MiB - Virtio block [PCI 00:07.0] - 候選（必須是空白磁碟）
+輸入磁碟編號，或按 Ctrl+C 取消。
+TTY1 OS> 
+[VT2]
+TTY2 OS> lang zh-CN
+已切换至 zh-CN (简体中文)，未能保存。请检查设置盘。
+TTY2 OS> 
+[VT1]
+TTY1 OS> 2
+選取啟動模式：1 為 Legacy BIOS，2 為 UEFI。
+TTY1 OS> 2
+將清空 vd1 上的所有資料。啟動模式：UEFI
+輸入 yes 繼續，或按 Ctrl+C 取消。
+TTY1 OS> yes
+輸入 ERASE vd1 確認清空，或按 Ctrl+C 取消。
+TTY1 OS> ERASE vd1
+安裝進度: 0%
+安裝進度: 10%
+安裝進度: 30%
+安裝進度: 75%
+安裝進度: 95%
+安裝進度: 100%
+安裝完成。請先移除 Live 媒體，再從目標磁碟啟動。
+TTY1 OS> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=zh-CN
+TTY=TTY1
+TTY1 OS> 

@@ -1,0 +1,4 @@
+Locale snapshot translates independently of mutable locale, valid/invalid IDs PASS
+Exact snapshot ID propagated for all three languages, normal and automation PASS
+Denied preflight/write/commit and invalid locale do not report success PASS
+Previous ABI prefix, enumeration, and original commits remain compatible PASS
