@@ -9,8 +9,9 @@ import struct
 SECTOR = 512
 STAGE2_SECTORS = 32
 KERNEL_LBA = 1 + STAGE2_SECTORS
-STAGING = 0x10000
-RAW_LIMIT = 0x70000           # 暂存止于 0x80000，避开常用 EBDA/VGA 区域
+STAGING = 0x100000           # BIOS 用低端回弹缓冲区分批填充高端暂存
+USB_ESP_LBA = 2048
+RAW_LIMIT = (USB_ESP_LBA - KERNEL_LBA) * SECTOR
 IMAGE_BASE = 0x200000
 IMAGE_CAP = 32 * 1024 * 1024
 BIOS_EXPORT = b"os_bios_entry\0"
@@ -36,8 +37,10 @@ def describe(pe):
             raise ValueError("truncated PE header")
         return struct.unpack_from(fmt, pe, offset)
 
-    if not pe.startswith(b"MZ") or not 0 < len(pe) <= RAW_LIMIT:
-        raise ValueError("PE does not fit the conventional-memory staging window")
+    if len(pe) > RAW_LIMIT:
+        raise ValueError(f"PE exceeds the BIOS payload limit ({RAW_LIMIT} bytes)")
+    if not pe.startswith(b"MZ"):
+        raise ValueError("missing DOS MZ signature")
     (nt,) = read("<I", 0x3C)
     if pe[nt:nt + 4] != b"PE\0\0":
         raise ValueError("missing PE signature")
@@ -108,6 +111,8 @@ def layout(pe):
         "; 由 scripts/bios_image.py 生成，不手工编辑。",
         f"%define KERNEL_SECTORS {sectors(len(pe))}",
         f"%define KERNEL_LBA {KERNEL_LBA}",
+        f"%define KERNEL_STAGING {STAGING:#x}",
+        f"%define KERNEL_RAW_LIMIT {RAW_LIMIT:#x}",
         f"%define KERNEL_IMAGE_BASE {IMAGE_BASE:#x}",
         f"%define KERNEL_IMAGE_SIZE {image_size:#x}",
         f"%define KERNEL_ENTRY {IMAGE_BASE + entry:#x}",

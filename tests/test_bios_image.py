@@ -37,7 +37,8 @@ class BiosImageTest(unittest.TestCase):
         include = bios.layout(pe)
         self.assertIn("%define KERNEL_LBA 33", include)
         self.assertIn("%define KERNEL_ENTRY 0x201000", include)
-        self.assertIn("mov esi, 0x10200", include)
+        self.assertIn("%define KERNEL_STAGING 0x100000", include)
+        self.assertIn("mov esi, 0x100200", include)
         mbr = b"\0" * 510 + b"\x55\xaa"
         disk = bios.image(pe, mbr, b"stage2")
         self.assertEqual(disk[:512], mbr)
@@ -45,6 +46,20 @@ class BiosImageTest(unittest.TestCase):
         self.assertEqual(disk[33 * 512:33 * 512 + len(pe)], pe)
         self.assertFalse(any(disk[518:33 * 512]))
         self.assertEqual(len(disk) % bios.SECTOR, 0)
+
+    def test_larger_payload_fits_high_staging_and_usb_gap(self):
+        pe = fake_pe().ljust(bios.RAW_LIMIT, b"\0")
+        self.assertGreater(len(pe), 0x70000)
+        include = bios.layout(pe)
+        self.assertIn(f"%define KERNEL_RAW_LIMIT {bios.RAW_LIMIT:#x}", include)
+        self.assertIn(f"%define KERNEL_SECTORS {bios.USB_ESP_LBA - bios.KERNEL_LBA}", include)
+        disk = bios.image(pe, b"\0" * 510 + b"\x55\xaa", b"stage2")
+        self.assertEqual(len(disk), bios.USB_ESP_LBA * bios.SECTOR)
+        self.assertEqual(disk[bios.KERNEL_LBA * bios.SECTOR:], pe)
+        cd_bytes = (len(pe) + 2047) // 2048 * 2048
+        self.assertLessEqual(bios.STAGING + cd_bytes, bios.IMAGE_BASE)
+        with self.assertRaisesRegex(ValueError, "BIOS payload limit"):
+            bios.layout(pe + b"\0")
 
     def test_rejects_outside_bounds_and_wrong_abi(self):
         pe = fake_pe()
