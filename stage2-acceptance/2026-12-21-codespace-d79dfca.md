@@ -15,3 +15,12 @@
 - make iso 成功：build/MeridianOS-x86_64.iso 19142656 bytes，El Torito BIOS+UEFI
 - ISO 冷启动：SeaBIOS 与 OVMF 均到 TTY1 OS> 提示符，截图 /tmp/iso-*.ppm（未导出）
 - Codespace 已停机。结论：ISO 修复有效，smoke QMP 超时待确认是否偶发。
+
+## 复测（2026-12-21 22:35，HEAD 38dea80，QMP 修复后）
+- 构建/check 通过；make smoke 连跑 3 轮双固件均 PASS（kvm），QMP 超时 0 次
+- make iso 成功 19142656 bytes
+- noVNC：图形 TTY1、help 输出、install 方向键菜单正常；无盘友好提示
+- Legacy 完整安装：10GB 空 SATA 向导全流程（选盘→Legacy→简体→两次确认→100%），移除 ISO 硬盘冷启动进 Shell，语言简体保留，write persist.txt 重启后仍在
+- UEFI 完整安装：同上（GPT→繁體），硬盘冷启动、语言繁體保留、文件持久化
+- version 显示 "Meridian OS 0.1.0"（本地构建版本注入待核）
+- Codespace 已停机。结论：全通过。
