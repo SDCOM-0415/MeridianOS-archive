@@ -1,0 +1,86 @@
+[
+  {
+    "io-status": "ok",
+    "device": "liveusb",
+    "locked": false,
+    "removable": true,
+    "inserted": {
+      "iops_rd": 0,
+      "detect_zeroes": "off",
+      "active": true,
+      "image": {
+        "virtual-size": 67108864,
+        "filename": "./verification/integrated.img",
+        "format": "raw",
+        "actual-size": 67108864,
+        "dirty-flag": false
+      },
+      "iops_wr": 0,
+      "ro": true,
+      "node-name": "#block123",
+      "backing_file_depth": 0,
+      "drv": "raw",
+      "iops": 0,
+      "bps_wr": 0,
+      "write_threshold": 0,
+      "encrypted": false,
+      "bps": 0,
+      "bps_rd": 0,
+      "cache": {
+        "no-flush": false,
+        "direct": false,
+        "writeback": true
+      },
+      "file": "./verification/integrated.img"
+    },
+    "qdev": "/machine/peripheral-anon/device[0]/scsi.0/legacy[0]",
+    "tray_open": false,
+    "type": "unknown"
+  },
+  {
+    "io-status": "ok",
+    "device": "targetdisk",
+    "locked": false,
+    "removable": false,
+    "inserted": {
+      "iops_rd": 0,
+      "detect_zeroes": "off",
+      "active": true,
+      "image": {
+        "virtual-size": 134217728,
+        "filename": "/tmp/meridian-usb-k33jnf_c/unmarked.img",
+        "format": "raw",
+        "actual-size": 0,
+        "dirty-flag": false
+      },
+      "iops_wr": 0,
+      "ro": false,
+      "node-name": "#block355",
+      "backing_file_depth": 0,
+      "drv": "raw",
+      "iops": 0,
+      "bps_wr": 0,
+      "write_threshold": 0,
+      "encrypted": false,
+      "bps": 0,
+      "bps_rd": 0,
+      "cache": {
+        "no-flush": false,
+        "direct": false,
+        "writeback": true
+      },
+      "file": "/tmp/meridian-usb-k33jnf_c/unmarked.img"
+    },
+    "qdev": "/machine/peripheral-anon/device[1]/virtio-backend",
+    "type": "unknown"
+  },
+  {
+    "io-status": "ok",
+    "device": "ide2-cd0",
+    "locked": false,
+    "removable": true,
+    "qdev": "/machine/unattached/device[16]",
+    "tray_open": false,
+    "type": "unknown"
+  }
+]

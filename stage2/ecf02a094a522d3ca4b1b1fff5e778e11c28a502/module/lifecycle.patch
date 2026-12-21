@@ -1,0 +1,22 @@
+--- a/src/kernel/main.c
++++ b/src/kernel/main.c
+@@ -66,6 +66,19 @@
+     if (os_module_acquire_v1(OS_MOD_TTY, OS_MODULE_ABI_V1,
+                              sizeof(struct os_terminal_module_v1), &tty) != OS_MODULE_OK)
+         os_panic("required TTY module unavailable");
++    /* Local test injection, not committed: use the real tools provider. */
++    struct os_module_ref_v1 tools;
++    if (os_module_acquire_v1(OS_MOD_TOOLS, OS_MODULE_ABI_V1,
++                             sizeof(struct os_tools_module_v1), &tools) != OS_MODULE_OK ||
++        os_module_stop_v1(OS_MOD_TOOLS) != OS_MODULE_BUSY ||
++        os_module_release_v1(tools.token) != OS_MODULE_OK ||
++        os_module_stop_v1(OS_MOD_TOOLS) != OS_MODULE_OK ||
++        os_module_active_v1(OS_MOD_TOOLS) ||
++        os_module_start_v1(OS_MOD_TOOLS) != OS_MODULE_OK ||
++        !os_module_active_v1(OS_MOD_TOOLS) ||
++        os_module_start_v1(OS_MOD_TOOLS) != OS_MODULE_ALREADY_ACTIVE)
++        os_panic("tools lifecycle test failed");
++    os_log("MODULE tools lifecycle: busy lease, release, stop and restart PASS\n");
+     os_shell_modules_init_v1();
+     os_log("TTY: virtual consoles ready count="); os_log_uint(OS_CONSOLE_COUNT); os_log("\n");
+     run_terminals((const struct os_terminal_module_v1 *)tty.iface);

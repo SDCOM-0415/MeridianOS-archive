@@ -1,0 +1,38 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=114
+MM: self-test passed
+MEM total_pages=52979 free_pages=52864 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=7
+VIRTIO-BLK: vd0 marked target 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> install
+Available target: vd0 (marked 64/128 MiB disposable virtio disk)
+Usage: install vd0 uefi|legacy
+TTY1 OS> install vd0 uefi
+All data on vd0 will be erased. Type ERASE vd0 to continue or Ctrl+C to cancel.
+TTY1 OS> no
+Installation cancelled.
+TTY1 OS> install vd0 uefi
+All data on vd0 will be erased. Type ERASE vd0 to continue or Ctrl+C to cancel.
+TTY1 OS> ERASE vd0
+Install progress: 0%
+Install progress: 10%
+Install progress: 30%
+Install progress: 75%
+Install progress: 95%
+Install progress: 100%
+Installation complete. Remove the live media before booting the target.
+TTY1 OS> shutdown
+Shutting down...

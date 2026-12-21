@@ -1,0 +1,3 @@
+QEMU firmware: UEFI
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg

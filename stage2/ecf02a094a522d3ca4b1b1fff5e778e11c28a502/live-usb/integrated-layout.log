@@ -1,0 +1,19 @@
+-rw-r--r-- 1 agent agent 67108864 Dec 21 13:58 integrated.img
+3bab09bf7b2acf290ed6daf27602cda2bbce78f36ed921af87412db32b1edb60  integrated.img
+dbb926779d2dc69cdfb8dd3a685f098036db6a36db64375644408a8cf669f74f  ./checkout/build/live/BOOTX64.EFI
+MBR status=0x80, ESP type=0xef, first LBA=2048, sector count=129024, bytes=67108864
+BIOS payload LBA33 matches the built Live EFI byte for byte.
+fsck.fat 4.2 (2021-01-31)
+integrated-esp.fat: 3 files, 567/127006 clusters
+ Volume in drive : has no label
+ Volume Serial Number is 1234-ABCD
+Directory for ::/EFI/BOOT
+
+.            <DIR>     2026-12-21  13:58 
+..           <DIR>     2026-12-21  13:58 
+BOOTX64  EFI    288768 2026-12-21  13:58 
+        3 files             288 768 bytes
+                         64 736 768 bytes free
+
+dbb926779d2dc69cdfb8dd3a685f098036db6a36db64375644408a8cf669f74f  integrated-esp-extracted.efi
+MBR/ESP geometry + fsck FAT32 + extracted EFI compare: PASS

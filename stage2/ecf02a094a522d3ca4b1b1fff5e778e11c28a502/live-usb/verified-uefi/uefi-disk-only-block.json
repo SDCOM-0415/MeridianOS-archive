@@ -1,0 +1,120 @@
+[
+  {
+    "device": "pflash0",
+    "locked": false,
+    "removable": false,
+    "inserted": {
+      "iops_rd": 0,
+      "detect_zeroes": "off",
+      "active": true,
+      "image": {
+        "virtual-size": 3653632,
+        "filename": "/tmp/meridian-dev/root/usr/share/OVMF/OVMF_CODE_4M.fd",
+        "format": "raw",
+        "actual-size": 3653632,
+        "dirty-flag": false
+      },
+      "iops_wr": 0,
+      "ro": true,
+      "node-name": "#block122",
+      "backing_file_depth": 0,
+      "drv": "raw",
+      "iops": 0,
+      "bps_wr": 0,
+      "write_threshold": 0,
+      "encrypted": false,
+      "bps": 0,
+      "bps_rd": 0,
+      "cache": {
+        "no-flush": false,
+        "direct": false,
+        "writeback": true
+      },
+      "file": "/tmp/meridian-dev/root/usr/share/OVMF/OVMF_CODE_4M.fd"
+    },
+    "qdev": "/machine/system.flash0",
+    "type": "unknown"
+  },
+  {
+    "device": "pflash1",
+    "locked": false,
+    "removable": false,
+    "inserted": {
+      "iops_rd": 0,
+      "detect_zeroes": "off",
+      "active": true,
+      "image": {
+        "virtual-size": 540672,
+        "filename": "/tmp/meridian-usb-jvfkl6wl/uefi-disk-only-vars.fd",
+        "format": "raw",
+        "actual-size": 540672,
+        "dirty-flag": false
+      },
+      "iops_wr": 0,
+      "ro": false,
+      "node-name": "#block302",
+      "backing_file_depth": 0,
+      "drv": "raw",
+      "iops": 0,
+      "bps_wr": 0,
+      "write_threshold": 0,
+      "encrypted": false,
+      "bps": 0,
+      "bps_rd": 0,
+      "cache": {
+        "no-flush": false,
+        "direct": false,
+        "writeback": true
+      },
+      "file": "/tmp/meridian-usb-jvfkl6wl/uefi-disk-only-vars.fd"
+    },
+    "qdev": "/machine/system.flash1",
+    "type": "unknown"
+  },
+  {
+    "io-status": "ok",
+    "device": "targetdisk",
+    "locked": false,
+    "removable": false,
+    "inserted": {
+      "iops_rd": 0,
+      "detect_zeroes": "off",
+      "active": true,
+      "image": {
+        "virtual-size": 134217728,
+        "filename": "/tmp/meridian-usb-jvfkl6wl/marked.img",
+        "format": "raw",
+        "actual-size": 176128,
+        "dirty-flag": false
+      },
+      "iops_wr": 0,
+      "ro": false,
+      "node-name": "#block542",
+      "backing_file_depth": 0,
+      "drv": "raw",
+      "iops": 0,
+      "bps_wr": 0,
+      "write_threshold": 0,
+      "encrypted": false,
+      "bps": 0,
+      "bps_rd": 0,
+      "cache": {
+        "no-flush": false,
+        "direct": false,
+        "writeback": true
+      },
+      "file": "/tmp/meridian-usb-jvfkl6wl/marked.img"
+    },
+    "qdev": "/machine/peripheral-anon/device[0]/virtio-backend",
+    "type": "unknown"
+  },
+  {
+    "io-status": "ok",
+    "device": "ide2-cd0",
+    "locked": false,
+    "removable": true,
+    "qdev": "/machine/unattached/device[16]",
+    "tray_open": false,
+    "type": "unknown"
+  }
+]

@@ -1,0 +1,4 @@
+bios-minimal-usb modules-absent: QMP screenshot (1024, 768)
+bios: USB boot with all five optional features compiled out; TTY intact
+uefi-minimal-usb modules-absent: QMP screenshot (1280, 800)
+uefi: USB boot with all five optional features compiled out; TTY intact

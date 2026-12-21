@@ -1,0 +1,12 @@
+USB input 67108864 bytes SHA256=3bab09bf7b2acf290ed6daf27602cda2bbce78f36ed921af87412db32b1edb60
+uefi-usb-only tty1: QMP screenshot (1280, 800)
+uefi-usb-only tty2: QMP screenshot (1280, 800)
+uefi: USB-only launch / console input / shutdown PASS
+uefi-unmarked refused: QMP screenshot (1280, 800)
+uefi: unmarked target refused / entire disk unchanged PASS
+uefi-install complete: QMP screenshot (1280, 800)
+uefi: marked target installed / uefi partition table and volumes verified PASS
+uefi-disk-only installed: QMP screenshot (1280, 800)
+uefi: cold boot from only the installed disk / no USB or CD PASS
+uefi-invalid-fallback disk-fallback: QMP screenshot (1280, 800)
+uefi: blank USB ignored; booted marked installed disk without writes PASS

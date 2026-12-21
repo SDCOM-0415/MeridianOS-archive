@@ -1,0 +1,26 @@
+Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64720 free_pages=64586 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=7
+VIRTIO-BLK: FAIL missing target marker or cache flush
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> install
+No eligible install target. Boot live media and attach a marked disposable disk.
+Usage: install vd0 uefi|legacy
+TTY1 OS> install vd0 legacy
+No eligible install target. Boot live media and attach a marked disposable disk.
+TTY1 OS> shutdown
+Shutting down...

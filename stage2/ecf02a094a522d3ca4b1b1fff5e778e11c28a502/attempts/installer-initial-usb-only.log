@@ -1,0 +1,16 @@
+fsck.fat 4.2 (2021-01-31)
+./disposable/esp.fat: 3 files, 527/127006 clusters
+64 MiB MBR/EDD + FAT32 ESP; both loader copies match exact PE (268288 bytes)
+Traceback (most recent call last):
+  File "./verification/usb_live_qemu.py", line 106, in <module>
+    run(opts,mode)
+  File "./verification/usb_live_qemu.py", line 83, in run
+    vm.command("echo USB-LIVE",r"\nUSB-LIVE\n")
+  File "/tmp/meridian-shell-evidence/shell_qemu.py", line 115, in command
+    self.await_text(pattern, timeout)
+  File "/tmp/meridian-shell-evidence/shell_qemu.py", line 108, in await_text
+    self.offset, _ = expect(self.log, self.proc, pattern, after=self.offset, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/meridian-s2-usb/build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/qemu.py", line 126, in expect
+    raise RuntimeError(f"did not see {pattern!r} in guest serial log")
+RuntimeError: did not see '\\nUSB-LIVE\\n' in guest serial log

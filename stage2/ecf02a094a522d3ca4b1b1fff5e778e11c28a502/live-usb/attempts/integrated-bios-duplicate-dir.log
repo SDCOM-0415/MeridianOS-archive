@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "./verification/live_usb_qemu.py", line 326, in <module>
+    main()
+  File "./verification/live_usb_qemu.py", line 318, in main
+    out.mkdir(parents=True, exist_ok=False)
+  File "/opt/cobios-unmarked refused: QMP screenshot (1024, 768)
+bios: unmarked target refused / entire disk unchanged PASS
+bios-install complete: QMP screenshot (1024, 768)
+bios: marked target installed / legacy partition table and volumes verified PASS
+bios-disk-only installed: QMP screenshot (1024, 768)
+bios: cold boot from only the installed disk / no USB or CD PASS

@@ -1,0 +1,7 @@
+PASS: graph, dependency-order startup, held refs, stale ref tokens and restart
+PASS: optional missing dependency, cycles and incompatible ABI preserve required console
+PASS: required partial initialization exhaustion rolls back resources in reverse
+PASS: required missing dependency aborts after reverse cleanup
+PASS: optional initialization failure isolates dependants; retry can recover
+PASS: duplicate, malformed, oversized registration and empty catalog
+PASS: full-depth graph, registry capacity, interface ref limit

@@ -1,0 +1,2 @@
+bios: required TTY failure after partial initialization halts before prompt
+uefi: required TTY failure after partial initialization halts before prompt

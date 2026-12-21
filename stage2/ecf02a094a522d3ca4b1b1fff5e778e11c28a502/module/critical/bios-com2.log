@@ -1,0 +1,4 @@
+Meridian OS | kernel log
+MODULE unavailable id=1 status=-7
+
+PANIC: required module initialization failed; boot stopped

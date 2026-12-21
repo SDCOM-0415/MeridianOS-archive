@@ -1,0 +1,4 @@
+bios-clean-usb tty: QMP screenshot (1024, 768)
+bios: exact clean USB boots without any other storage
+uefi-clean-usb tty: QMP screenshot (1280, 800)
+uefi: exact clean USB boots without any other storage

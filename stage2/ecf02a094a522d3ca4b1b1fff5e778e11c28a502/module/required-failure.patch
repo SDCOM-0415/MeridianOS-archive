@@ -1,0 +1,12 @@
+--- a/src/kernel/module_services.c
++++ b/src/kernel/module_services.c
+@@ -27,7 +27,8 @@
+ 
+ static bool tty_init(void *ctx, const struct os_module_iface_v1 *const *unused, size_t count) {
+     (void)unused; (void)count;
+-    return os_console_init(&((const struct boot_context *)ctx)->framebuffer);
++    (void)os_console_init(&((const struct boot_context *)ctx)->framebuffer);
++    return false; /* Test fixture: simulate failure after acquiring console resources. */
+ }
+ 
+ static void tty_fini(void *ctx) {

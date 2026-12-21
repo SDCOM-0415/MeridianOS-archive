@@ -1,0 +1,48 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=114
+MM: self-test passed
+MEM total_pages=52980 free_pages=52865 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: FAIL expected one legacy virtio-blk device
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> tty
+TTY1 canonical echo=on intr=on
+TTY1 OS> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS> 
+[VT2]
+TTY2 OS> tty
+TTY2 canonical echo=on intr=on
+TTY2 OS> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=en
+TTY=TTY2
+TTY2 OS> 
+[VT1]
+TTY1 OS> df
+RAMFS /  0/32 slots used; 1024 bytes/file; volatile
+TTY1 OS> install
+No eligible install target. Boot live media and attach a marked disposable disk.
+Usage: install vd0 uefi|legacy
+TTY1 OS> shutdown
+Shutting down...

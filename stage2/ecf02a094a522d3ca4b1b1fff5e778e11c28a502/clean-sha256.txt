@@ -1,0 +1,2 @@
+e9a32c6cd52df2fabaa7d2b7f32d39f3739a74b28b7e202fc64c7d28cd8b2d19  build/MeridianOS-x86_64.iso
+0ededac55eef391e5791f08fface5f551d66b06117efed2b15c8562921a8c7d6  build/MeridianOS-x86_64-usb.img

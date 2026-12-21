@@ -1,0 +1,12 @@
+USB input 67108864 bytes SHA256=3bab09bf7b2acf290ed6daf27602cda2bbce78f36ed921af87412db32b1edb60
+bios-usb-only tty1: QMP screenshot (1024, 768)
+bios-usb-only tty2: QMP screenshot (1024, 768)
+bios: USB-only launch / console input / shutdown PASS
+bios-unmarked refused: QMP screenshot (1024, 768)
+bios: unmarked target refused / entire disk unchanged PASS
+bios-install complete: QMP screenshot (1024, 768)
+bios: marked target installed / legacy partition table and volumes verified PASS
+bios-disk-only installed: QMP screenshot (1024, 768)
+bios: cold boot from only the installed disk / no USB or CD PASS
+bios-invalid-fallback firmware-no-boot: QMP screenshot (firmware/unverified)
+bios: blank USB was read but no Shell; inspect firmware screenshot. Both disks remained unchanged. No automatic fallback claimed.

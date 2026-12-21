@@ -1,0 +1,16 @@
+Meridian OS tools: archive-snapshot-1e0f8af @ 1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
+cc -std=c17 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/surface.c src/kernel/surface.c build/host/pixel_codec.o -o build/test-surface
+cc -std=c17 -Iinclude -Isrc/boot -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/boot_map.c src/boot/map.c src/kernel/memory.c -o build/test-boot-map
+cc -std=c17 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/tty.c src/kernel/tty.c build/host/tty_input.o -o build/test-tty
+cc -std=c17 -DOS_SHELL_TOOLS=1 -DOS_SHELL_RAMFS=1 -DOS_SHELL_FAT32=1 -DOS_SHELL_LOCALE=1 -DOS_SHELL_INSTALLER=1 -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/console.c src/kernel/console.c src/kernel/text.c src/kernel/surface.c src/kernel/tty.c build/host/pixel_codec.o build/host/tty_input.o -o build/test-console
+cc -std=c17 -DOS_SHELL_HOST_TEST -Iinclude -Wall -Wextra -Werror build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests/shell.c src/kernel/shell.c src/kernel/shell_tools.c src/kernel/shell_files.c src/kernel/tty.c src/kernel/locale.c src/arch/x86_64/platform.c build/host/tty_input.o build/host/ramfs.o -o build/test-shell
+El Torito catalog  : 33  1
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          34
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00  32768         184
+build/test-surface
+build/test-boot-map
+build/test-tty
+build/test-console
+build/test-shell
+Ran 16 tests in 0.152s
+OK

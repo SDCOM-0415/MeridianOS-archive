@@ -1,0 +1,3 @@
+Firmware=uefi, accelerator=tcg (/dev/kvm is missing), duration>=180s
+PASS: 181.13s, rounds=103, VT switches=412, overlong lines=103, cancelled lines=103, raw reads=103, threads reclaimed=206, disk round-trips=6, total pages=52795, free pages=52680, CR3=0x0000000000100000, elapsed PIT ticks=13790
+PASS: scanout, diagnostic channel and byte-identical disposable disk verified
