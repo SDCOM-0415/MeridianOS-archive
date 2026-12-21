@@ -1,0 +1,16 @@
+Meridian OS tools: archive-snapshot-1e0f8af @ 1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
+/tmp/ahci-no-driver-build/test-surface
+/tmp/ahci-no-driver-build/test-boot-map
+/tmp/ahci-no-driver-build/test-tty
+/tmp/ahci-no-driver-build/test-console
+/tmp/ahci-no-driver-build/test-shell
+PYTHONPATH="/tmp/ahci-no-driver-build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda" python3 -B -m unittest discover -s /tmp/ahci-no-driver-build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests -p 'test_*.py'
+.......QEMU firmware: BIOS
+QEMU accelerator: tcg (test)
+...QEMU firmware: UEFI
+QEMU accelerator: kvm (test)
+......
+----------------------------------------------------------------------
+Ran 16 tests in 0.274s
+
+OK

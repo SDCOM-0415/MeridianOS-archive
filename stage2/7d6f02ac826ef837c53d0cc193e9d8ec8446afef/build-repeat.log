@@ -1,0 +1,18 @@
+Meridian OS tools: archive-snapshot-1e0f8af @ 1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
+build/test-surface
+make: Nothing to be done for 'iso'.
+make: Nothing to be done for 'live-usb'.
+build/test-boot-map
+build/test-tty
+build/test-console
+build/test-shell
+PYTHONPATH="/tmp/meridian-ahci-integrate/build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda" python3 -B -m unittest discover -s build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests -p 'test_*.py'
+.......QEMU firmware: BIOS
+QEMU accelerator: tcg (test)
+...QEMU firmware: UEFI
+QEMU accelerator: kvm (test)
+......
+----------------------------------------------------------------------
+Ran 16 tests in 0.109s
+
+OK

@@ -1,0 +1,36 @@
+From source root. Host-only fixture with fake storage and no guest disks.
+cc (Debian 14.2.0-19) 14.2.0
+Checking Shell syntax: 
+Checking Shell syntax: -DOS_SHELL_INSTALLER=0
+Checking Shell syntax: -DOS_SHELL_LOCALE=0
+src/kernel/locale.c:113:6: error: redefinition of ‘os_locale_init_v1’
+  113 | void os_locale_init_v1(void) {
+      |      ^~~~~~~~~~~~~~~~~
+In file included from src/kernel/locale.c:1:
+include/os/locale.h:25:20: note: previous definition of ‘os_locale_init_v1’ with type ‘void(void)’
+   25 | static inline void os_locale_init_v1(void) {}
+      |                    ^~~~~~~~~~~~~~~~~
+src/kernel/locale.c:123:10: error: redefinition of ‘os_locale_id_v1’
+  123 | unsigned os_locale_id_v1(void) { return current; }
+      |          ^~~~~~~~~~~~~~~
+include/os/locale.h:26:24: note: previous definition of ‘os_locale_id_v1’ with type ‘unsigned int(void)’
+   26 | static inline unsigned os_locale_id_v1(void) { return OS_LANG_EN; }
+      |                        ^~~~~~~~~~~~~~~
+src/kernel/locale.c:124:13: error: redefinition of ‘os_locale_name_v1’
+  124 | const char *os_locale_name_v1(void) { return codes[current]; }
+      |             ^~~~~~~~~~~~~~~~~
+include/os/locale.h:27:27: note: previous definition of ‘os_locale_name_v1’ with type ‘const char *(void)’
+   27 | static inline const char *os_locale_name_v1(void) { return "en"; }
+      |                           ^~~~~~~~~~~~~~~~~
+src/kernel/locale.c:126:13: error: redefinition of ‘os_tr_language_v1’
+  126 | const char *os_tr_language_v1(unsigned language, const char *english) {
+      |             ^~~~~~~~~~~~~~~~~
+include/os/locale.h:29:27: note: previous definition of ‘os_tr_language_v1’ with type ‘const char *(unsigned int,  const char *)’
+   29 | static inline const char *os_tr_language_v1(unsigned language, const char *english) {
+      |                           ^~~~~~~~~~~~~~~~~
+src/kernel/locale.c:136:13: error: redefinition of ‘os_tr_v1’
+  136 | const char *os_tr_v1(const char *english) {
+      |             ^~~~~~~~
+include/os/locale.h:28:27: note: previous definition of ‘os_tr_v1’ with type ‘const char *(const char *)’
+   28 | static inline const char *os_tr_v1(const char *english) { return english; }
+      |                           ^~~~~~~~

@@ -1,0 +1,30 @@
+Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64174 free_pages=64040 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+AHCI: SATA port=0 model=Meridian Test SATA sectors=20971520 flush
+AHCI: sd0 installed 10240 MiB
+
+[VT1]
+Meridian OS | TTY1
+切换终端: Alt+F1/F2 或串口 Ctrl+] 后按 1/2。
+输入 help 查看命令。
+文件: FAT32 DATA（重启保留）。
+TTY1 OS> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=zh-CN
+TTY=TTY1
+TTY1 OS> df
+FAT32 DATA /  2 个已用簇（最多 256），每文件 1024 字节
+TTY1 OS> cat persist.txt
+SATA-persistent-verification
+TTY1 OS> 

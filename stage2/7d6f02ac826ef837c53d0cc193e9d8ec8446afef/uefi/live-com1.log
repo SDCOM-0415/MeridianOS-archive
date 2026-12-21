@@ -1,0 +1,67 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | dev
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=115
+MM: self-test passed
+MEM total_pages=52081 free_pages=51967 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+AHCI: SATA port=0 model=Meridian Test SATA sectors=262144 flush
+AHCI: SATA port=1 model=Meridian Test SATA sectors=20971520 flush
+AHCI: sd0 protected 128 MiB
+AHCI: sd1 unmarked candidate 10240 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> disk
+1) sd0 - 128 MiB - SATA (AHCI) p0 Meridian Test SATA [PCI 00:1f.2]
+2) sd1 - 10240 MiB - SATA (AHCI) p1 Meridian Test SATA [PCI 00:1f.2]
+No data was written.
+Files: RAMFS (lost on reboot).
+TTY1 OS> lang zh-TW
+已切換至 zh-TW (繁體中文)，無法儲存。請檢查設定磁碟。
+TTY1 OS> install
+1) sd0 - 128 MiB - SATA (AHCI) p0 Meridian Test SATA [PCI 00:1f.2] - 受保護或已有資料
+2) sd1 - 10240 MiB - SATA (AHCI) p1 Meridian Test SATA [PCI 00:1f.2] - 候選（必須是空白磁碟）
+輸入磁碟編號，或按 Ctrl+C 取消。
+TTY1 OS> 2
+選取啟動模式：1 為 Legacy BIOS，2 為 UEFI。
+TTY1 OS> 2
+2) sd1 - 10240 MiB - SATA (AHCI) p1 Meridian Test SATA [PCI 00:1f.2] - 候選（必須是空白磁碟）
+啟動區 62 MiB，DATA 62 MiB，其餘容量不使用。
+將清空 sd1 上的所有資料。啟動模式：UEFI
+輸入 yes 繼續，或按 Ctrl+C 取消。
+TTY1 OS> yes
+輸入 ERASE sd1 確認清空，或按 Ctrl+C 取消。
+TTY1 OS> ERASE vd1
+已取消安裝。
+TTY1 OS> install
+1) sd0 - 128 MiB - SATA (AHCI) p0 Meridian Test SATA [PCI 00:1f.2] - 受保護或已有資料
+2) sd1 - 10240 MiB - SATA (AHCI) p1 Meridian Test SATA [PCI 00:1f.2] - 候選（必須是空白磁碟）
+輸入磁碟編號，或按 Ctrl+C 取消。
+TTY1 OS> 2
+選取啟動模式：1 為 Legacy BIOS，2 為 UEFI。
+TTY1 OS> 2
+2) sd1 - 10240 MiB - SATA (AHCI) p1 Meridian Test SATA [PCI 00:1f.2] - 候選（必須是空白磁碟）
+啟動區 62 MiB，DATA 62 MiB，其餘容量不使用。
+將清空 sd1 上的所有資料。啟動模式：UEFI
+輸入 yes 繼續，或按 Ctrl+C 取消。
+TTY1 OS> yes
+輸入 ERASE sd1 確認清空，或按 Ctrl+C 取消。
+TTY1 OS> ERASE sd1
+正在檢查磁碟是否空白，大容量磁碟需要更多時間。
+安裝進度: 0%
+安裝進度: 10%
+安裝進度: 30%
+安裝進度: 75%
+安裝進度: 95%
+安裝進度: 100%
+安裝完成。請先移除 Live 媒體，再從目標磁碟啟動。
+TTY1 OS> 

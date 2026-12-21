@@ -1,0 +1,5 @@
+LBA28: IDENTIFY, capacity, model, DMA round trip, FLUSH, non-aligned full scan, last LBA protection and range rejection PASS
+LBA48: IDENTIFY, capacity, model, DMA round trip, FLUSH, non-aligned full scan, last LBA protection and range rejection PASS
+4Kn, missing FLUSH, zero capacity and non-DMA rejection PASS
+ATA serial mismatch, changed PCI BAR and PHY change quarantine PASS
+Timeout, short completion, last chunk fault and post-failure write rejection PASS

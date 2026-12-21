@@ -1,0 +1,3 @@
+Install issued success after 10.45s
+Target settings LBA 35 verified: language=en, id=1, complement=fe, padding zero
+PASS bios virtio 128 MiB: installed disk-only under fresh firmware twice, file and locale persisted.

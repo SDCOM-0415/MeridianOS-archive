@@ -1,0 +1,67 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64124 free_pages=63990 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+AHCI: SATA port=0 model=Meridian Test SATA sectors=262144 flush
+AHCI: SATA port=1 model=Meridian Test SATA sectors=20971520 flush
+AHCI: sd0 protected 128 MiB
+AHCI: sd1 unmarked candidate 10240 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> disk
+1) sd0 - 128 MiB - SATA (AHCI) p0 Meridian Test SATA [PCI 00:1f.2]
+2) sd1 - 10240 MiB - SATA (AHCI) p1 Meridian Test SATA [PCI 00:1f.2]
+No data was written.
+Files: RAMFS (lost on reboot).
+TTY1 OS> lang zh-CN
+已切换至 zh-CN (简体中文)，未能保存。请检查设置盘。
+TTY1 OS> install
+1) sd0 - 128 MiB - SATA (AHCI) p0 Meridian Test SATA [PCI 00:1f.2] - 受保护或已有数据
+2) sd1 - 10240 MiB - SATA (AHCI) p1 Meridian Test SATA [PCI 00:1f.2] - 候选（必须为空盘）
+输入磁盘编号，或按 Ctrl+C 取消。
+TTY1 OS> 2
+选择启动模式：1 为 Legacy BIOS，2 为 UEFI。
+TTY1 OS> 1
+2) sd1 - 10240 MiB - SATA (AHCI) p1 Meridian Test SATA [PCI 00:1f.2] - 候选（必须为空盘）
+启动区 62 MiB，DATA 62 MiB，其余容量不使用。
+将清空 sd1 上的所有数据。启动模式：Legacy BIOS
+输入 yes 继续，或按 Ctrl+C 取消。
+TTY1 OS> yes
+输入 ERASE sd1 确认清空，或按 Ctrl+C 取消。
+TTY1 OS> ERASE vd1
+已取消安装。
+TTY1 OS> install
+1) sd0 - 128 MiB - SATA (AHCI) p0 Meridian Test SATA [PCI 00:1f.2] - 受保护或已有数据
+2) sd1 - 10240 MiB - SATA (AHCI) p1 Meridian Test SATA [PCI 00:1f.2] - 候选（必须为空盘）
+输入磁盘编号，或按 Ctrl+C 取消。
+TTY1 OS> 2
+选择启动模式：1 为 Legacy BIOS，2 为 UEFI。
+TTY1 OS> 1
+2) sd1 - 10240 MiB - SATA (AHCI) p1 Meridian Test SATA [PCI 00:1f.2] - 候选（必须为空盘）
+启动区 62 MiB，DATA 62 MiB，其余容量不使用。
+将清空 sd1 上的所有数据。启动模式：Legacy BIOS
+输入 yes 继续，或按 Ctrl+C 取消。
+TTY1 OS> yes
+输入 ERASE sd1 确认清空，或按 Ctrl+C 取消。
+TTY1 OS> ERASE sd1
+正在检查磁盘是否为空，大容量磁盘需要更多时间。
+安装进度: 0%
+安装进度: 10%
+安装进度: 30%
+安装进度: 75%
+安装进度: 95%
+安装进度: 100%
+安装完成。请先移除 Live 介质，再从目标盘启动。
+TTY1 OS> 

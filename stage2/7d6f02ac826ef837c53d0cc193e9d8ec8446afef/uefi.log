@@ -1,0 +1,3 @@
+Install issued success after 25.86s
+Target settings LBA 35 verified: language=zh-TW, id=3, complement=fc, padding zero
+PASS uefi sata 10240 MiB: installed disk-only under fresh firmware twice, file and locale persisted.

@@ -1,0 +1,11 @@
+From source root. Host-only fixture with fake storage and no guest disks.
+cc (Debian 14.2.0-19) 14.2.0
+Checking Shell syntax: 
+Checking Shell syntax: -DOS_SHELL_INSTALLER=0
+Checking Shell syntax: -DOS_SHELL_LOCALE=0
+Checking Shell syntax: -DOS_SHELL_TOOLS=0
+Checking Shell syntax: -DOS_SHELL_HOST_TEST
+PASS: no missing CJK glyphs
+PASS: mixed inventory and sanitized model
+PASS: confirmation binds both disk type and ordinal; wizard preserves current language
+PASS: read-only rejection, Virtio prompt and wrong-bus cancellation

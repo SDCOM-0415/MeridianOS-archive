@@ -1,0 +1,7 @@
+clang --target=x86_64-pc-win32-coff -Iinclude -Ibuild/generated -DOS_SHELL_TOOLS=1 -DOS_SHELL_RAMFS=1 -DOS_SHELL_FAT32=1 -DOS_SHELL_LOCALE=1 -DOS_SHELL_INSTALLER=1 -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/ahci.c.d -c src/arch/x86_64/ahci.c -o build/obj/src/arch/x86_64/ahci.c.obj
+Late ATA signature accepted, optical and no signature rejected without issuing commands PASS
+LBA28: IDENTIFY, capacity, model, DMA round trip, FLUSH, non-aligned full scan, last LBA protection and range rejection PASS
+LBA48: IDENTIFY, capacity, model, DMA round trip, FLUSH, non-aligned full scan, last LBA protection and range rejection PASS
+4Kn, missing FLUSH, zero capacity and non-DMA rejection PASS
+ATA serial mismatch, changed PCI BAR and PHY change quarantine PASS
+Timeout, short completion, last chunk fault and post-failure write rejection PASS

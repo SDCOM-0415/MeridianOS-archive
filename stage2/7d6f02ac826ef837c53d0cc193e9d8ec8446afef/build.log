@@ -1,0 +1,66 @@
+Meridian OS tools: archive-snapshot-1e0f8af @ 1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
+clang --target=x86_64-pc-win32-coff -Iinclude -Ibuild/generated -DOS_SHELL_TOOLS=1 -DOS_SHELL_RAMFS=1 -DOS_SHELL_FAT32=1 -DOS_SHELL_LOCALE=1 -DOS_SHELL_INSTALLER=1 -DOS_AHCI=1 -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/obj/src/arch/x86_64/ahci.c.d -c src/arch/x86_64/ahci.c -o build/obj/src/arch/x86_64/ahci.c.obj
+build/test-surface
+build/test-boot-map
+build/test-tty
+build/test-console
+build/test-shell
+PYTHONPATH="/tmp/meridian-ahci-integrate/build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda" python3 -B -m unittest discover -s build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/tests -p 'test_*.py'
+.......QEMU firmware: BIOS
+QEMU accelerator: tcg (test)
+...QEMU firmware: UEFI
+QEMU accelerator: kvm (test)
+......
+----------------------------------------------------------------------
+Ran 16 tests in 0.114s
+
+OK
+lld-link /subsystem:efi_application /entry:efi_main /machine:x64 /nodefaultlib \
+	/base:0x200000 /export:os_bios_entry /noimplib /dynamicbase /fixed:no /Brepro /timestamp:0 /map:build/kernel.map \
+	/debug /pdb:build/kernel.pdb /pdbaltpath:kernel.pdb /out:build/esp/EFI/BOOT/BOOTX64.EFI build/obj/src/arch/x86_64/ahci.c.obj build/obj/src/arch/x86_64/interrupt_entry.S.obj build/obj/src/arch/x86_64/interrupts.c.obj build/obj/src/arch/x86_64/paging.c.obj build/obj/src/arch/x86_64/pci.c.obj build/obj/src/arch/x86_64/platform.c.obj build/obj/src/arch/x86_64/serial.c.obj build/obj/src/arch/x86_64/thread_context.S.obj build/obj/src/arch/x86_64/virtio_blk.c.obj build/obj/src/boot/bios.c.obj build/obj/src/boot/handoff.S.obj build/obj/src/boot/install.c.obj build/obj/src/boot/loader.c.obj build/obj/src/boot/map.c.obj build/obj/src/boot/uefi.c.obj build/obj/src/kernel/console.c.obj build/obj/src/kernel/locale.c.obj build/obj/src/kernel/log.c.obj build/obj/src/kernel/main.c.obj build/obj/src/kernel/memory.c.obj build/obj/src/kernel/module_services.c.obj build/obj/src/kernel/runtime.c.obj build/obj/src/kernel/scheduler.c.obj build/obj/src/kernel/shell.c.obj build/obj/src/kernel/shell_files.c.obj build/obj/src/kernel/shell_tools.c.obj build/obj/src/kernel/surface.c.obj build/obj/src/kernel/text.c.obj build/obj/src/kernel/tty.c.obj build/obj/src/ui/pixel_codec.cpp.obj build/obj/src/kernel/tty_input.rs.obj build/obj/src/kernel/module.rs.obj build/obj/src/kernel/ramfs.rs.obj build/obj/src/kernel/fat32.rs.obj
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/bios_image.py layout build/esp/EFI/BOOT/BOOTX64.EFI build/bios-kernel.inc
+nasm -f bin -Wall -Werror -Ibuild/ src/boot/bios/stage2.asm -o build/bios-stage2.bin
+nasm -DINSTALL_LBA=4131 -f bin -Wall -Werror -Ibuild/ src/boot/bios/stage2.asm -o build/live/stage2.bin
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/bios_image.py image build/esp/EFI/BOOT/BOOTX64.EFI build/bios-mbr.bin build/bios-stage2.bin build/meridian-bios.img
+nasm -f win64 -Wall -Werror -DPE_FILE='"build/esp/EFI/BOOT/BOOTX64.EFI"' -DMBR_FILE='"build/bios-mbr.bin"' \
+	-DSTAGE2_FILE='"build/live/stage2.bin"' src/boot/bios/payload.asm -o build/live/payload.obj
+lld-link /subsystem:efi_application /entry:efi_main /machine:x64 /nodefaultlib \
+	/base:0x200000 /export:os_bios_entry /noimplib /dynamicbase /fixed:no /Brepro /timestamp:0 /map:build/live/kernel.map \
+	/debug /pdb:build/live/kernel.pdb /pdbaltpath:kernel.pdb /out:build/live/BOOTX64.EFI build/obj/src/arch/x86_64/ahci.c.obj build/obj/src/arch/x86_64/interrupt_entry.S.obj build/obj/src/arch/x86_64/interrupts.c.obj build/obj/src/arch/x86_64/paging.c.obj build/obj/src/arch/x86_64/pci.c.obj build/obj/src/arch/x86_64/platform.c.obj build/obj/src/arch/x86_64/serial.c.obj build/obj/src/arch/x86_64/thread_context.S.obj build/obj/src/arch/x86_64/virtio_blk.c.obj build/obj/src/boot/bios.c.obj build/obj/src/boot/handoff.S.obj build/obj/src/boot/loader.c.obj build/obj/src/boot/map.c.obj build/obj/src/boot/uefi.c.obj build/obj/src/kernel/console.c.obj build/obj/src/kernel/locale.c.obj build/obj/src/kernel/log.c.obj build/obj/src/kernel/main.c.obj build/obj/src/kernel/memory.c.obj build/obj/src/kernel/module_services.c.obj build/obj/src/kernel/runtime.c.obj build/obj/src/kernel/scheduler.c.obj build/obj/src/kernel/shell.c.obj build/obj/src/kernel/shell_files.c.obj build/obj/src/kernel/shell_tools.c.obj build/obj/src/kernel/surface.c.obj build/obj/src/kernel/text.c.obj build/obj/src/kernel/tty.c.obj build/obj/src/ui/pixel_codec.cpp.obj build/obj/src/kernel/tty_input.rs.obj build/obj/src/kernel/module.rs.obj build/obj/src/kernel/ramfs.rs.obj build/obj/src/kernel/fat32.rs.obj build/live/install.obj build/live/payload.obj
+python3 -B build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/bios_image.py layout build/live/BOOTX64.EFI build/live/bios-kernel.inc
+nasm -DBOOT_CD=1 -f bin -Wall -Werror -Ibuild/live/ src/boot/bios/stage2.asm -o build/bios-cd-stage2.bin
+nasm -f bin -Wall -Werror -Ibuild/live/ src/boot/bios/stage2.asm -o build/bios-usb-stage2.bin
+mkfs.fat 4.2 (2021-01-31)
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev 'stdio:build/iso.u4CNKp/meridian.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data, 2860m free
+Added to ISO image: directory '/'='/tmp/meridian-ahci-integrate/build/iso.u4CNKp/root'
+xorriso : UPDATE :       6 files added in 1 seconds
+xorriso : UPDATE :       6 files added in 1 seconds
+ISO image produced: 9273 sectors
+Written to medium : 9273 sectors at LBA 0
+mkfs.fat 4.2 (2021-01-31)
+Writing to 'stdio:build/iso.u4CNKp/meridian.iso' completed successfully.
+
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :       7 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev 'build/iso.u4CNKp/meridian.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 9273 data blocks, 18.1m data, 2839m free
+Volume id    : 'MERIDIANOS'
+El Torito catalog  : 33  1
+El Torito cat path : /boot.catalog
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          34
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00  32768         231
+El Torito img path :   1  /bios-cd.img
+El Torito img opts :   1  boot-info-table
+El Torito img path :   2  /esp.img
