@@ -1,5 +1,6 @@
 import errno
 import io
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -50,6 +51,96 @@ class AcceleratorTests(unittest.TestCase):
                     patch.object(qemu.os, "close") as closing:
                 self.assertEqual(qemu.choose_accelerator()[0], "tcg")
                 closing.assert_called_once_with(42)
+
+
+class QMPTests(unittest.TestCase):
+    def setUp(self):
+        self.process = Mock(stdin=io.BytesIO())
+        self.process.stdout.fileno.return_value = 7
+        self.process.poll.return_value = None
+        self.trace = io.StringIO()
+        self.stream = qemu.QMP(self.process, self.trace)
+
+    def respond(self, *chunks):
+        # Script the host clock and pipe readiness, without sleeping in CI.
+        pending = iter(chunks)
+        now = 0
+
+        def ready(readers, writers, errors, timeout):
+            nonlocal now
+            delay, data = next(pending)
+            now += min(delay, timeout)
+            if delay > timeout:
+                return [], [], []
+            read.return_value = data
+            return readers, [], []
+
+        read = Mock()
+        for patcher in (patch.object(qemu.time, "monotonic", lambda: now),
+                        patch.object(qemu.select, "select", ready),
+                        patch.object(qemu.os, "read", read)):
+            self.addCleanup(patcher.stop)
+            patcher.start()
+
+    def test_slow_start_and_fragmented_replies_with_async_events(self):
+        self.respond((6, b'{"QMP":{}}\r\n'),
+                     (6, b'{"id":1,"ret'),
+                     (1, b'urn":{}}\r\n{"event":"RESUME"}\r\n'),
+                     (6, b'{"id":2,"return":{"enabled":true}}\r\n'))
+        self.assertIn("QMP", self.stream.read())
+        self.assertEqual(qemu.qmp_command(self.stream, "qmp_capabilities"), {})
+        self.assertEqual(qemu.qmp_command(self.stream, "query-kvm"), {"enabled": True})
+        sent = self.process.stdin.getvalue().splitlines()
+        self.assertEqual([json.loads(line)["id"] for line in sent], [1, 2])
+        self.assertIn("query-kvm id=2 elapsed=6.000s", self.trace.getvalue())
+        self.assertIn("events=1 last=RESUME", self.trace.getvalue())
+
+    def test_events_and_fragments_do_not_extend_the_deadline_or_replay_keys(self):
+        self.respond((10, b'{"event":"STOP"}\r\n'), (4, b'{"id":'),
+                     (2, b'1,"return":{}}\r\n'))
+        with self.assertRaisesRegex(RuntimeError, "timed out: send-key id=1") as error:
+            qemu.qmp_command(self.stream, "send-key", {"keys": []})
+        self.assertIn("elapsed=15.000s", str(error.exception))
+        self.assertIn("events=1 last=STOP buffered=6", self.trace.getvalue())
+        self.assertEqual(len(self.process.stdin.getvalue().splitlines()), 1)
+
+    def test_missing_greeting_times_out_before_commands(self):
+        self.respond((31, b'{"QMP":{}}\r\n'))
+        with self.assertRaisesRegex(RuntimeError, "timed out: greeting/event"):
+            self.stream.read()
+        self.assertEqual(self.process.stdin.getvalue(), b"")
+
+    def test_closed_monitor_and_malformed_frames_fail_immediately(self):
+        self.respond((0, b''))
+        self.process.poll.return_value = 1
+        with self.assertRaisesRegex(RuntimeError, "connection closed: system_reset .*exit=1"):
+            qemu.qmp_command(self.stream, "system_reset")
+        for data, reason in ((b'[]\n', "expected a JSON object"),
+                             (b'bad\n', "Expecting value"),
+                             (b'x' * (qemu.QMP_MAX_LINE + 1), "oversized message")):
+            with self.subTest(reason=reason), self.assertRaisesRegex(RuntimeError, reason):
+                self.stream.buffer[:] = data
+                self.stream.read()
+
+    def test_unknown_ids_are_dropped_without_extending_the_deadline(self):
+        self.respond((3, b'{"id":0,"return":{}}\n{"id":false,"error":{}}\n'),
+                     (3, b'{"id":1,"return":{"enabled":true}}\n'),
+                     (12, b'{"id":1,"return":{}}\n'), (4, b'{"id":2,"return":{}}\n'))
+        self.assertEqual(qemu.qmp_command(self.stream, "query-kvm"), {"enabled": True})
+        self.assertIn("dropped=2", self.trace.getvalue())
+        with self.assertRaisesRegex(RuntimeError, "timed out: query-blockstats .*dropped=1"):
+            qemu.qmp_command(self.stream, "query-blockstats")
+
+    def test_protocol_errors_with_or_without_id_and_write_failure(self):
+        self.respond((0, b'{"id":1,"error":{"desc":"failed"}}\n{"error":{"desc":"parse"}}\n'))
+        with self.assertRaisesRegex(RuntimeError, "failed.*query-blockstats id=1"):
+            qemu.qmp_command(self.stream, "query-blockstats")
+        with self.assertRaisesRegex(RuntimeError, "parse.*screendump id=2"):
+            qemu.qmp_command(self.stream, "screendump")
+        self.process.stdin = Mock()
+        self.process.stdin.flush.side_effect = BrokenPipeError
+        with self.assertRaisesRegex(RuntimeError, "write failed: cont id=3"):
+            qemu.qmp_command(self.stream, "cont")
 
 
 class FirmwareTests(unittest.TestCase):

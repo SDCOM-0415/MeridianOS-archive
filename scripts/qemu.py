@@ -126,41 +126,103 @@ def expect(serial, process, pattern, *, after=0, timeout=12):
     raise RuntimeError(f"did not see {pattern!r} in guest serial log")
 
 
-class QMP:
-    def __init__(self, process):
-        self.process = process
-        self.buffer = bytearray()
+# QMP is the host control channel. Keep its deadlines independent of the
+# guest serial checks: KVM setup, VGA readback and reset can stall the monitor.
+QMP_TIMEOUT = 15
+QMP_SLOW_TIMEOUT = 30
+QMP_SLOW_COMMANDS = {"qmp_capabilities", "query-kvm", "cont", "screendump", "system_reset"}
+QMP_MAX_LINE = 1024 * 1024
 
-    def read(self):
-        deadline = time.monotonic() + 5
+
+class QMP:
+    def __init__(self, process, trace=None):
+        self.process = process
+        self.trace = trace
+        self.buffer = bytearray()
+        self.sequence = 0
+
+    def _message(self, deadline):
         fd = self.process.stdout.fileno()
-        while b"\n" not in self.buffer:
-            wait = max(0, deadline - time.monotonic())
+        while True:
+            wait = deadline - time.monotonic()
+            if wait <= 0:
+                raise TimeoutError
+            end = self.buffer.find(b"\n")
+            if end > QMP_MAX_LINE or (end < 0 and len(self.buffer) > QMP_MAX_LINE):
+                raise RuntimeError("oversized message")
+            if end >= 0:
+                line = self.buffer[:end]
+                del self.buffer[:end + 1]
+                message = json.loads(line)
+                if not isinstance(message, dict):
+                    raise RuntimeError("expected a JSON object")
+                return message
             if not select.select([fd], [], [], wait)[0]:
-                raise RuntimeError("QMP response timed out")
+                raise TimeoutError
             data = os.read(fd, 4096)
             if not data:
-                raise RuntimeError("QMP connection closed")
+                raise RuntimeError("connection closed")
             self.buffer.extend(data)
-        line, _, self.buffer = self.buffer.partition(b"\n")
-        return json.loads(line)
+
+    def read(self, *, command=None, request_id=None, timeout=QMP_SLOW_TIMEOUT):
+        # One deadline per response, including all partial lines and events.
+        # There is one in-flight request; never replay a key or reset on timeout.
+        start = time.monotonic()
+        label = f"{command} id={request_id}" if command else "greeting/event"
+        events, last_event, dropped = 0, "-", 0
+        try:
+            while True:
+                result = self._message(start + timeout)
+                if request_id is None:
+                    break
+                if "event" in result:
+                    events += 1
+                    last_event = result["event"]
+                    continue
+                # QMP requires dropping unknown IDs. Protocol errors can
+                # precede ID parsing and must still fail immediately.
+                if "id" in result and (type(result["id"]) is not int or result["id"] != request_id):
+                    dropped += 1
+                    continue
+                if "error" in result:
+                    raise RuntimeError(str(result["error"]))
+                if "id" not in result or "return" not in result:
+                    raise RuntimeError("missing reply id or return value")
+                break
+        except (TimeoutError, RuntimeError, ValueError, OSError) as error:
+            reason = "response timed out" if isinstance(error, TimeoutError) else str(error)
+            detail = (f"QMP {reason}: {label} elapsed={time.monotonic() - start:.3f}s "
+                      f"limit={timeout}s events={events} last={last_event} "
+                      f"buffered={len(self.buffer)} dropped={dropped} exit={self.process.poll()}")
+            if self.trace is not None:
+                print(detail, file=self.trace, flush=True)
+            raise RuntimeError(detail) from error
+        if self.trace is not None:
+            print(f"QMP {label} elapsed={time.monotonic() - start:.3f}s "
+                  f"limit={timeout}s events={events} last={last_event} dropped={dropped}",
+                  file=self.trace, flush=True)
+        return result
 
     def write(self, payload):
-        self.process.stdin.write(json.dumps(payload).encode() + b"\n")
-        self.process.stdin.flush()
+        try:
+            self.process.stdin.write(json.dumps(payload).encode() + b"\n")
+            self.process.stdin.flush()
+        except OSError as error:
+            detail = (f"QMP write failed: {payload.get('execute')} id={payload.get('id')} "
+                      f"exit={self.process.poll()}: {error}")
+            if self.trace is not None:
+                print(detail, file=self.trace, flush=True)
+            raise RuntimeError(detail) from error
 
 
 def qmp_command(stream, name, values=None):
-    req = {"execute": name}
+    stream.sequence += 1
+    req = {"execute": name, "id": stream.sequence}
     if values:
         req["arguments"] = values
     stream.write(req)
-    while True:
-        result = stream.read()
-        if "error" in result:
-            raise RuntimeError(result["error"])
-        if "return" in result:
-            return result["return"]
+    timeout = QMP_SLOW_TIMEOUT if name in QMP_SLOW_COMMANDS else QMP_TIMEOUT
+    return stream.read(command=name, request_id=stream.sequence, timeout=timeout)["return"]
 
 
 def press(stream, *keys):
@@ -329,6 +391,7 @@ def smoke(cmd, build, accelerator, launch_message, firmware, test_disk):
     stderr = build / f"{prefix}-stderr.log"
     kernel = build / f"{prefix}-kernel.log"
     screen = build / f"{prefix}-screen.ppm"
+    qmp_log = build / f"{prefix}-qmp.log"
     launch_log = build / f"{prefix}-launch.log"
     launch_log.write_text(launch_message + "\n")
     serial.write_text("")
@@ -342,14 +405,16 @@ def smoke(cmd, build, accelerator, launch_message, firmware, test_disk):
     # QEMU connects. COM2 is reserved for kernel diagnostics after boot.
     fifo = test_disk.parent / "serial-in"
     os.mkfifo(fifo, 0o600)
+    # Negotiate QMP while paused, before firmware can contend with the monitor.
     cmd = cmd + [
-        "-display", "none", "-chardev", f"file,id=tty,path={serial},input-path={fifo}",
+        "-S", "-display", "none", "-chardev", f"file,id=tty,path={serial},input-path={fifo}",
         "-serial", "chardev:tty", "-serial", f"file:{kernel}", "-qmp", "stdio",
     ]
-    with fifo.open("r+b", buffering=0) as uart, stderr.open("wb") as err, subprocess.Popen(
-            cmd, stderr=err, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
+    with fifo.open("r+b", buffering=0) as uart, stderr.open("wb") as err, \
+            qmp_log.open("w") as trace, subprocess.Popen(
+                cmd, stderr=err, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
         try:
-            stream = QMP(process)
+            stream = QMP(process, trace)
             if "QMP" not in stream.read():
                 raise RuntimeError("Missing QMP greeting")
             qmp_command(stream, "qmp_capabilities")
@@ -359,8 +424,22 @@ def smoke(cmd, build, accelerator, launch_message, firmware, test_disk):
             verified = f"QEMU accelerator (verified): {actual}"
             print(verified, flush=True)
             launch_log.write_text(f"{launch_message}\n{verified}\n")
-            offset, boot_size, _ = expect_boot(serial, process, firmware)
-            diag_start, _ = expect(kernel, process, KERNEL_READY)
+
+            def guest_ready(phase, after=0, kernel_after=0):
+                started = time.monotonic()
+                try:
+                    offset, size, base = expect_boot(serial, process, firmware, after=after)
+                    diag, _ = expect(kernel, process, KERNEL_READY, after=kernel_after)
+                except RuntimeError as error:
+                    print(f"Guest {phase} failed elapsed={time.monotonic() - started:.3f}s: {error}",
+                          file=trace, flush=True)
+                    raise
+                print(f"Guest {phase} ready elapsed={time.monotonic() - started:.3f}s",
+                      file=trace, flush=True)
+                return offset, size, base, diag
+
+            qmp_command(stream, "cont")
+            offset, boot_size, _, diag_start = guest_ready("cold")
             offset = exercise_console(stream, serial, process, offset)
             qmp_command(stream, "screendump", {"filename": str(screen)})
             width, height = check_screen(screen)
@@ -376,8 +455,7 @@ def smoke(cmd, build, accelerator, launch_message, firmware, test_disk):
             offset, _ = expect(serial, process, "TTY1 OS> ", after=offset)
             offset = exercise_terminals(stream, serial, process, offset, uart, screen)
             qmp_command(stream, "system_reset")
-            offset, _, load_address = expect_boot(serial, process, firmware, after=offset)
-            diag_start, _ = expect(kernel, process, KERNEL_READY, after=diag_start)
+            offset, _, load_address, diag_start = guest_ready("reset", offset, diag_start)
             type_keys(stream, "fault\n")
             offset, (rip,) = expect(kernel, process,
                                     r"EXCEPTION vector=0x0*6 error=0x0+ rip=(0x[0-9a-f]+)\s",
