@@ -1,0 +1,575 @@
+Meridian OS tools: archive-snapshot-1e0f8af @ 1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda
+[en] help help
+Usage: help [command]
+Arguments: Optional command name, e.g. mkdir.
+Description: List available commands or show one command's help.
+TTY1 OS> 
+[en] help version
+Usage: version
+Arguments: none
+Description: Show the image version and TTY ABI.
+TTY1 OS> 
+[en] help clear
+Usage: clear
+Arguments: none
+Description: Clear this terminal's screen without erasing its history.
+TTY1 OS> 
+[en] help uptime
+Usage: uptime
+Arguments: none
+Description: Show time since boot as hours:minutes:seconds.
+TTY1 OS> 
+[en] help date
+Usage: date
+Arguments: none
+Description: Read the hardware clock without time zone conversion.
+TTY1 OS> 
+[en] help uname
+Usage: uname
+Arguments: none
+Description: Show the system name and architecture.
+TTY1 OS> 
+[en] help whoami
+Usage: whoami
+Arguments: none
+Description: Show the fixed shell identity, not a login account.
+TTY1 OS> 
+[en] help hostname
+Usage: hostname
+Arguments: none
+Description: Show the built-in host name.
+TTY1 OS> 
+[en] help env
+Usage: env
+Arguments: none
+Description: Show the host, user, language and terminal.
+TTY1 OS> 
+[en] help history
+Usage: history
+Arguments: none
+Description: List up to 12 recent commands on this terminal.
+TTY1 OS> 
+[en] help ps
+Usage: ps
+Arguments: none
+Description: List kernel threads and their states, like threads.
+TTY1 OS> 
+[en] help free
+Usage: free
+Arguments: none
+Description: Show total, used and free physical memory in KiB.
+TTY1 OS> 
+[en] help mem
+Usage: mem
+Arguments: none
+Description: Show page counts and the page table root address.
+TTY1 OS> 
+[en] help pci
+Usage: pci
+Arguments: none
+Description: List PCI functions with device, vendor and class IDs.
+TTY1 OS> 
+[en] help ticks
+Usage: ticks
+Arguments: none
+Description: Show PIT ticks since boot.
+TTY1 OS> 
+[en] help threads
+Usage: threads
+Arguments: none
+Description: Show kernel thread states, dispatch counts and reclamation.
+TTY1 OS> 
+[en] help sched
+Usage: sched
+Arguments: none
+Description: Run the cooperative scheduling and thread cleanup test.
+TTY1 OS> 
+[en] help disk
+Usage: disk
+Arguments: none
+Description: Test write, read and restore on the marked virtio test disk.
+TTY1 OS> 
+[en] help reboot
+Usage: reboot
+Arguments: none
+Description: Restart QEMU q35 immediately. RAMFS data will be lost.
+TTY1 OS> 
+[en] help shutdown
+Usage: shutdown
+Arguments: none
+Description: Power off QEMU q35 immediately. RAMFS data will be lost.
+TTY1 OS> 
+[en] help fault
+Usage: fault
+Arguments: none
+Description: Warning: trigger a test exception and halt the system.
+TTY1 OS> 
+[en] help ls
+Usage: ls [path]
+Arguments: File or directory; defaults to the current directory.
+Description: List a file or the contents of a directory.
+TTY1 OS> 
+[en] help cd
+Usage: cd [directory]
+Arguments: Directory; .. goes up, no argument selects /.
+Description: Change this terminal's working directory.
+TTY1 OS> 
+[en] help pwd
+Usage: pwd
+Arguments: none
+Description: Show the absolute path of the working directory.
+TTY1 OS> 
+[en] help cat
+Usage: cat <file>
+Arguments: Path to a text file.
+Description: Print the file contents.
+TTY1 OS> 
+[en] help write
+Usage: write <file> <text>
+Arguments: File path and one line of nonempty ASCII text.
+Description: Create or overwrite the file, adding a final newline.
+TTY1 OS> 
+[en] help mkdir
+Usage: mkdir <directory>
+Arguments: New directory path; the parent must exist.
+Description: Create a directory. Example: mkdir docs
+TTY1 OS> 
+[en] help rm
+Usage: rm <path>
+Arguments: Path to a file or an empty directory.
+Description: Remove the item immediately without recursive deletion.
+TTY1 OS> 
+[en] help cp
+Usage: cp <file> <destination>
+Arguments: Source file and a new path or existing directory.
+Description: Copy one file without overwriting.
+TTY1 OS> 
+[en] help mv
+Usage: mv <source> <destination>
+Arguments: Source path and a new path or existing directory.
+Description: Move or rename without overwrite. FAT32: rename dirs in place only.
+TTY1 OS> 
+[en] help touch
+Usage: touch <file>
+Arguments: File path.
+Description: Create an empty file if missing. Does not update timestamps.
+TTY1 OS> 
+[en] help edit
+Usage: edit <file>
+Arguments: New or existing text file.
+Description: Add lines: :p view, :d drop last, :clear erase, :wq save, :q cancel.
+TTY1 OS> 
+[en] help df
+Usage: df
+Arguments: none
+Description: Show the current file system, usage and limits.
+TTY1 OS> 
+[en] help lang
+Usage: lang [en|zh-CN|zh-TW]
+Arguments: English, Simplified Chinese or Traditional Chinese; omit to query.
+Description: Set all terminals' language. Save if a settings disk is present.
+TTY1 OS> 
+[en] help install
+Usage: install [vd0 uefi|legacy]
+Arguments: Marked test disk vd0 and one boot mode; omit both to check.
+Description: Install from Live media. Confirmation erases vd0. Ctrl+C cancels.
+TTY1 OS> 
+[en] help tty
+Usage: tty
+Arguments: none
+Description: Show terminal number, input mode, echo and interrupt settings.
+TTY1 OS> 
+[en] help echo
+Usage: echo on|off
+Arguments: on shows typed input; off hides it.
+Description: Set input echo on this terminal.
+TTY1 OS> 
+[en] help raw
+Usage: raw
+Arguments: none
+Description: Read a raw byte, print its hex value and restore input mode.
+TTY1 OS> 
+PASS: grouped list, 38 topics, current locale, whitespace, unknown, prefix, extra arguments, no effects
+[zh-CN] help help
+用法: help [命令]
+参数: 可选命令名，例如 mkdir。
+说明: 列出可用命令或查看指定命令的帮助。
+TTY1 OS> 
+[zh-CN] help version
+用法: version
+参数: 无
+说明: 显示镜像版本和 TTY ABI。
+TTY1 OS> 
+[zh-CN] help clear
+用法: clear
+参数: 无
+说明: 清空当前终端的屏幕，保留命令历史。
+TTY1 OS> 
+[zh-CN] help uptime
+用法: uptime
+参数: 无
+说明: 显示开机时长（时:分:秒）。
+TTY1 OS> 
+[zh-CN] help date
+用法: date
+参数: 无
+说明: 读取硬件时钟，不转换时区。
+TTY1 OS> 
+[zh-CN] help uname
+用法: uname
+参数: 无
+说明: 显示系统名称和架构。
+TTY1 OS> 
+[zh-CN] help whoami
+用法: whoami
+参数: 无
+说明: 显示固定的 Shell 身份，不代表登录账号。
+TTY1 OS> 
+[zh-CN] help hostname
+用法: hostname
+参数: 无
+说明: 显示内置主机名。
+TTY1 OS> 
+[zh-CN] help env
+用法: env
+参数: 无
+说明: 显示主机、用户、语言和终端。
+TTY1 OS> 
+[zh-CN] help history
+用法: history
+参数: 无
+说明: 列出当前终端最近的 12 条命令。
+TTY1 OS> 
+[zh-CN] help ps
+用法: ps
+参数: 无
+说明: 列出内核线程及其状态，与 threads 相同。
+TTY1 OS> 
+[zh-CN] help free
+用法: free
+参数: 无
+说明: 显示物理内存的总量、已用量和可用量（KiB）。
+TTY1 OS> 
+[zh-CN] help mem
+用法: mem
+参数: 无
+说明: 显示内存页数和页表根地址。
+TTY1 OS> 
+[zh-CN] help pci
+用法: pci
+参数: 无
+说明: 列出 PCI 设备的功能、厂商和类别编号。
+TTY1 OS> 
+[zh-CN] help ticks
+用法: ticks
+参数: 无
+说明: 显示开机以来的 PIT 计时次数。
+TTY1 OS> 
+[zh-CN] help threads
+用法: threads
+参数: 无
+说明: 显示内核线程状态、调度次数和回收情况。
+TTY1 OS> 
+[zh-CN] help sched
+用法: sched
+参数: 无
+说明: 测试协作调度和线程回收。
+TTY1 OS> 
+[zh-CN] help disk
+用法: disk
+参数: 无
+说明: 在指定的 virtio 测试盘上测试写入、读取和还原。
+TTY1 OS> 
+[zh-CN] help reboot
+用法: reboot
+参数: 无
+说明: 立即重启 QEMU q35，RAMFS 数据将丢失。
+TTY1 OS> 
+[zh-CN] help shutdown
+用法: shutdown
+参数: 无
+说明: 立即关闭 QEMU q35，RAMFS 数据将丢失。
+TTY1 OS> 
+[zh-CN] help fault
+用法: fault
+参数: 无
+说明: 警告: 触发测试异常，系统将停止运行。
+TTY1 OS> 
+[zh-CN] help ls
+用法: ls [路径]
+参数: 文件或目录，默认使用当前目录。
+说明: 列出文件名或目录内容。
+TTY1 OS> 
+[zh-CN] help cd
+用法: cd [目录]
+参数: 目录路径，.. 返回上级，省略时进入 /。
+说明: 切换当前终端的工作目录。
+TTY1 OS> 
+[zh-CN] help pwd
+用法: pwd
+参数: 无
+说明: 显示工作目录的绝对路径。
+TTY1 OS> 
+[zh-CN] help cat
+用法: cat <文件>
+参数: 文本文件路径。
+说明: 显示文件内容。
+TTY1 OS> 
+[zh-CN] help write
+用法: write <文件> <文本>
+参数: 文件路径和一行非空 ASCII 文本。
+说明: 创建或覆盖文件，在末尾加入换行。
+TTY1 OS> 
+[zh-CN] help mkdir
+用法: mkdir <目录>
+参数: 新目录的路径，上级目录必须已存在。
+说明: 创建目录。示例: mkdir docs
+TTY1 OS> 
+[zh-CN] help rm
+用法: rm <路径>
+参数: 文件或空目录的路径。
+说明: 立即删除指定项，不递归删除。
+TTY1 OS> 
+[zh-CN] help cp
+用法: cp <文件> <目标>
+参数: 源文件和新路径或已有目录。
+说明: 复制文件，不覆盖已有文件。
+TTY1 OS> 
+[zh-CN] help mv
+用法: mv <源> <目标>
+参数: 源路径和新路径或已有目录。
+说明: 移动或改名，不覆盖。FAT32 目录仅能在原位置改名。
+TTY1 OS> 
+[zh-CN] help touch
+用法: touch <文件>
+参数: 文件路径。
+说明: 文件不存在时创建空文件，不更新时间戳。
+TTY1 OS> 
+[zh-CN] help edit
+用法: edit <文件>
+参数: 新建或已有的文本文件。
+说明: 追加行。:p 预览 :d 删除末行 :clear 清空 :wq 保存退出 :q 放弃退出
+TTY1 OS> 
+[zh-CN] help df
+用法: df
+参数: 无
+说明: 显示当前文件系统的用量和限制。
+TTY1 OS> 
+[zh-CN] help lang
+用法: lang [en|zh-CN|zh-TW]
+参数: 英文、简体中文或繁体中文，省略时查看当前语言。
+说明: 切换所有终端的语言。有可用的设置盘时保存。
+TTY1 OS> 
+[zh-CN] help install
+用法: install [vd0 uefi|legacy]
+参数: 指定测试盘 vd0 和一种启动模式，省略两者时查看目标。
+说明: 从 Live 介质安装。确认后会清除 vd0，按 Ctrl+C 取消。
+TTY1 OS> 
+[zh-CN] help tty
+用法: tty
+参数: 无
+说明: 显示终端编号、输入模式、回显和中断设置。
+TTY1 OS> 
+[zh-CN] help echo
+用法: echo on|off
+参数: on 显示输入，off 隐藏输入。
+说明: 设置当前终端的输入回显。
+TTY1 OS> 
+[zh-CN] help raw
+用法: raw
+参数: 无
+说明: 读取一个原始字节，显示十六进制值后恢复输入模式。
+TTY1 OS> 
+PASS: grouped list, 38 topics, current locale, whitespace, unknown, prefix, extra arguments, no effects
+[zh-TW] help help
+用法: help [指令]
+參數: 可選指令名稱，例如 mkdir。
+說明: 列出可用指令或查看指定指令的說明。
+TTY1 OS> 
+[zh-TW] help version
+用法: version
+參數: 無
+說明: 顯示映像版本與 TTY ABI。
+TTY1 OS> 
+[zh-TW] help clear
+用法: clear
+參數: 無
+說明: 清除目前終端的畫面，保留指令歷史。
+TTY1 OS> 
+[zh-TW] help uptime
+用法: uptime
+參數: 無
+說明: 顯示開機時間長度（時:分:秒）。
+TTY1 OS> 
+[zh-TW] help date
+用法: date
+參數: 無
+說明: 讀取硬體時鐘，不轉換時區。
+TTY1 OS> 
+[zh-TW] help uname
+用法: uname
+參數: 無
+說明: 顯示系統名稱與架構。
+TTY1 OS> 
+[zh-TW] help whoami
+用法: whoami
+參數: 無
+說明: 顯示固定的 Shell 身分，不代表登入帳號。
+TTY1 OS> 
+[zh-TW] help hostname
+用法: hostname
+參數: 無
+說明: 顯示內建主機名稱。
+TTY1 OS> 
+[zh-TW] help env
+用法: env
+參數: 無
+說明: 顯示主機、使用者、語言與終端。
+TTY1 OS> 
+[zh-TW] help history
+用法: history
+參數: 無
+說明: 列出目前終端最近的 12 筆指令。
+TTY1 OS> 
+[zh-TW] help ps
+用法: ps
+參數: 無
+說明: 列出核心執行緒及狀態，與 threads 相同。
+TTY1 OS> 
+[zh-TW] help free
+用法: free
+參數: 無
+說明: 顯示實體記憶體總量、已用量與可用量（KiB）。
+TTY1 OS> 
+[zh-TW] help mem
+用法: mem
+參數: 無
+說明: 顯示記憶體頁數與頁表根位址。
+TTY1 OS> 
+[zh-TW] help pci
+用法: pci
+參數: 無
+說明: 列出 PCI 裝置的功能、廠商與類別編號。
+TTY1 OS> 
+[zh-TW] help ticks
+用法: ticks
+參數: 無
+說明: 顯示開機以來的 PIT 計時次數。
+TTY1 OS> 
+[zh-TW] help threads
+用法: threads
+參數: 無
+說明: 顯示核心執行緒狀態、排程次數與回收情形。
+TTY1 OS> 
+[zh-TW] help sched
+用法: sched
+參數: 無
+說明: 測試協作排程與執行緒回收。
+TTY1 OS> 
+[zh-TW] help disk
+用法: disk
+參數: 無
+說明: 在指定的 virtio 測試磁碟上測試寫入、讀取與還原。
+TTY1 OS> 
+[zh-TW] help reboot
+用法: reboot
+參數: 無
+說明: 立即重新啟動 QEMU q35，RAMFS 資料將遺失。
+TTY1 OS> 
+[zh-TW] help shutdown
+用法: shutdown
+參數: 無
+說明: 立即關閉 QEMU q35，RAMFS 資料將遺失。
+TTY1 OS> 
+[zh-TW] help fault
+用法: fault
+參數: 無
+說明: 警告: 觸發測試例外，系統將停止運作。
+TTY1 OS> 
+[zh-TW] help ls
+用法: ls [路徑]
+參數: 檔案或目錄，預設使用目前目錄。
+說明: 列出檔名或目錄內容。
+TTY1 OS> 
+[zh-TW] help cd
+用法: cd [目錄]
+參數: 目錄路徑，.. 回到上層，省略時進入 /。
+說明: 切換目前終端的工作目錄。
+TTY1 OS> 
+[zh-TW] help pwd
+用法: pwd
+參數: 無
+說明: 顯示工作目錄的絕對路徑。
+TTY1 OS> 
+[zh-TW] help cat
+用法: cat <檔案>
+參數: 文字檔案路徑。
+說明: 顯示檔案內容。
+TTY1 OS> 
+[zh-TW] help write
+用法: write <檔案> <文字>
+參數: 檔案路徑與一行非空 ASCII 文字。
+說明: 建立或覆寫檔案，在結尾加入換行。
+TTY1 OS> 
+[zh-TW] help mkdir
+用法: mkdir <目錄>
+參數: 新目錄的路徑，上層目錄必須已存在。
+說明: 建立目錄。範例: mkdir docs
+TTY1 OS> 
+[zh-TW] help rm
+用法: rm <路徑>
+參數: 檔案或空目錄的路徑。
+說明: 立即刪除指定項目，不遞迴刪除。
+TTY1 OS> 
+[zh-TW] help cp
+用法: cp <檔案> <目標>
+參數: 來源檔案與新路徑或現有目錄。
+說明: 複製檔案，不覆寫現有檔案。
+TTY1 OS> 
+[zh-TW] help mv
+用法: mv <來源> <目標>
+參數: 來源路徑與新路徑或現有目錄。
+說明: 移動或改名，不覆寫。FAT32 目錄僅能在原位置改名。
+TTY1 OS> 
+[zh-TW] help touch
+用法: touch <檔案>
+參數: 檔案路徑。
+說明: 檔案不存在時建立空檔，不更新時間戳記。
+TTY1 OS> 
+[zh-TW] help edit
+用法: edit <檔案>
+參數: 新建或現有的文字檔案。
+說明: 追加行。:p 預覽 :d 刪除末行 :clear 清空 :wq 儲存離開 :q 放棄離開
+TTY1 OS> 
+[zh-TW] help df
+用法: df
+參數: 無
+說明: 顯示目前檔案系統的用量與限制。
+TTY1 OS> 
+[zh-TW] help lang
+用法: lang [en|zh-CN|zh-TW]
+參數: 英文、簡體中文或繁體中文，省略時查看目前語言。
+說明: 切換所有終端的語言。有可用的設定磁碟時儲存。
+TTY1 OS> 
+[zh-TW] help install
+用法: install [vd0 uefi|legacy]
+參數: 指定測試磁碟 vd0 與一種啟動模式，省略兩者時查看目標。
+說明: 從 Live 媒體安裝。確認後會清除 vd0，按 Ctrl+C 取消。
+TTY1 OS> 
+[zh-TW] help tty
+用法: tty
+參數: 無
+說明: 顯示終端編號、輸入模式、回顯與中斷設定。
+TTY1 OS> 
+[zh-TW] help echo
+用法: echo on|off
+參數: on 顯示輸入，off 隱藏輸入。
+說明: 設定目前終端的輸入回顯。
+TTY1 OS> 
+[zh-TW] help raw
+用法: raw
+參數: 無
+說明: 讀取一個原始位元組，顯示十六進位值後恢復輸入模式。
+TTY1 OS> 
+PASS: grouped list, 38 topics, current locale, whitespace, unknown, prefix, extra arguments, no effects
+PASS: complete help bitmap coverage 362 characters; 441 sorted unique glyphs

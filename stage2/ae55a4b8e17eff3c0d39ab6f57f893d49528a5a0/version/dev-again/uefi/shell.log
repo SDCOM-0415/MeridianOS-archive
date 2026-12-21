@@ -1,0 +1,22 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | dev
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=111
+MM: self-test passed
+MEM total_pages=52668 free_pages=52554 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+VIRTIO-BLK: FAIL expected one legacy virtio-blk device
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> version
+Meridian OS dev (TTY ABI v1)
+TTY1 OS> 

@@ -1,0 +1,10 @@
+bios tcg (1024, 768)
+bios en PASS 38 topics + tty + unknown + prefix + extra
+bios zh-CN PASS 38 topics + tty + unknown + prefix + extra
+bios zh-TW PASS 38 topics + tty + unknown + prefix + extra
+qemu-system-x86_64: terminating on signal 15 from pid 8 (python3)
+uefi tcg (1280, 800)
+uefi en PASS 38 topics + tty + unknown + prefix + extra
+uefi zh-CN PASS 38 topics + tty + unknown + prefix + extra
+uefi zh-TW PASS 38 topics + tty + unknown + prefix + extra
+qemu-system-x86_64: terminating on signal 15 from pid 8 (python3)

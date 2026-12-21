@@ -1,0 +1,2 @@
+/dev/kvm is missing
+qemu-system-x86_64 -machine q35,accel=tcg -m 256M -smp 1 -display none -nic none -monitor none -qmp stdio -serial file:/tmp/meridian-ver-evidence/explicit/bios/shell.log -serial file:/tmp/meridian-ver-evidence/explicit/bios/kernel.log -drive if=none,id=cd,format=raw,media=cdrom,readonly=on,file=/tmp/meridian-version-final/build/MeridianOS-x86_64.iso -device ide-cd,bus=ide.0,drive=cd,bootindex=1 -boot strict=on

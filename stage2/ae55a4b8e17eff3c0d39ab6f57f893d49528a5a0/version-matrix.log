@@ -1,0 +1,11 @@
+#define OS_BUILD_VERSION "dev"
+uefi: PASS tcg GOP 1280x800; version: Meridian OS dev (TTY ABI v1)
+bios: PASS tcg VBE 1024x768; version: Meridian OS dev (TTY ABI v1)
+#define OS_BUILD_VERSION "v9.8.7"
+uefi: PASS tcg GOP 1280x800; version: Meridian OS v9.8.7 (TTY ABI v1)
+bios: PASS tcg VBE 1024x768; version: Meridian OS v9.8.7 (TTY ABI v1)
+#define OS_BUILD_VERSION "dev"
+uefi: PASS tcg GOP 1280x800; version: Meridian OS dev (TTY ABI v1)
+bios: PASS tcg VBE 1024x768; version: Meridian OS dev (TTY ABI v1)
+Expected VERSION=dev or vMAJOR.MINOR.PATCH (48 characters maximum)
+PASS: both ISO boot modes on all three builds; no stale revision, rebuild-on-change only.

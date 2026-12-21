@@ -1,0 +1,4 @@
+PASS scale=1 locale=0: 94 printable non-space ASCII; 0 CJK glyphs; last-column cursor, wrap, scroll and redraw
+PASS scale=2 locale=0: 94 printable non-space ASCII; 0 CJK glyphs; last-column cursor, wrap, scroll and redraw
+PASS scale=1 locale=1: 94 printable non-space ASCII; 441 CJK glyphs; last-column cursor, wrap, scroll and redraw
+PASS scale=2 locale=1: 94 printable non-space ASCII; 441 CJK glyphs; last-column cursor, wrap, scroll and redraw

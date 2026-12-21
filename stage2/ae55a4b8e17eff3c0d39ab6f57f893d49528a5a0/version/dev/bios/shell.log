@@ -1,0 +1,22 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=64711 free_pages=64577 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+VIRTIO-BLK: FAIL expected one legacy virtio-blk device
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS> version
+Meridian OS dev (TTY ABI v1)
+TTY1 OS> 

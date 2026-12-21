@@ -1,0 +1,4 @@
+before bios tcg /dev/kvm is missing
+PASS bios (1024, 768) real QMP scanout + exact pixels on VT restore: before-bios-tty.png sha256=5237337fd005b7deacba5097ec5887836a2b478854e771069f9ae9d746179f6a
+before uefi tcg /dev/kvm is missing
+PASS uefi (1280, 800) real QMP scanout + exact pixels on VT restore: before-uefi-tty.png sha256=9c28d755e626660e085e98cbcd2513057e6ff9c0471267a8126a877844dbc163

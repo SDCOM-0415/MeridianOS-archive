@@ -1,0 +1,6 @@
+'v9.8.7' accepted
+'dev' rejected
+'v1.2.3\nMORE=evil' rejected
+'v1.2.3;' rejected
+'' rejected
+PASS parsed YAML, verified all three build invocations use validated value, and no release action executed.
