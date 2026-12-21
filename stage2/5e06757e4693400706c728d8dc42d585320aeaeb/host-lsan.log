@@ -1,0 +1,7 @@
++ cd /tmp/meridian-power
++ d=/tmp/meridian-power-evidence
++ cc -std=c17 -Wall -Wextra -Werror -g -ffunction-sections -fdata-sections -Wl,--gc-sections -fsanitize=address,undefined -no-pie -DOS_SHELL_TOOLS=1 -Iinclude -Isrc/boot /tmp/meridian-power-evidence/test_firmware_power.c src/arch/x86_64/acpi_power.c -o /tmp/power_fixture
++ /tmp/power_fixture
+==15==LeakSanitizer has encountered a fatal error.
+==15==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==15==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)

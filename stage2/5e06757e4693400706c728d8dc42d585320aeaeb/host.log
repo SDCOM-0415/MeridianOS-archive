@@ -1,0 +1,7 @@
++ export ASAN_OPTIONS=detect_leaks=0
++ ASAN_OPTIONS=detect_leaks=0
++ d=/tmp/meridian-power-evidence
++ cc -std=c17 -Wall -Wextra -Werror -g -ffunction-sections -fdata-sections -Wl,--gc-sections -fsanitize=address,undefined -no-pie -DOS_SHELL_TOOLS=1 -Iinclude -Isrc/boot /tmp/meridian-power-evidence/test_firmware_power.c src/arch/x86_64/acpi_power.c -o /tmp/power_fixture
++ /tmp/power_fixture
+PASS: 29 ACPI checks (RSDT, XSDT, PM1b, table corruption, truncated AML, invalid ports).
+PASS: 39 total checks including UEFI code/data bounds, mapping failure, invalid entry, XP, overflow, CRC and signature.
