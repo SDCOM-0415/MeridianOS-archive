@@ -9,3 +9,9 @@
 - 未覆盖：安装器选择式菜单、disk 磁盘管理器交互、关机、非空盘确认清盘安装（无自动化入口）
 - 日志/截图：Codespace /tmp/accept/*.log、build/qemu-*.log、build/qemu-*.ppm（未导出）
 - 结论：核心通过，ISO 构建失败，未推 v0.1.7 tag，已派 Dots 修复。Codespace 已停机未删除。
+
+## 复测（2026-12-21 22:16，HEAD 2e3a9b8）
+- make all/check 通过（17 tests OK）；make smoke 失败：smoke-uefi QMP response timed out（kvm）
+- make iso 成功：build/MeridianOS-x86_64.iso 19142656 bytes，El Torito BIOS+UEFI
+- ISO 冷启动：SeaBIOS 与 OVMF 均到 TTY1 OS> 提示符，截图 /tmp/iso-*.ppm（未导出）
+- Codespace 已停机。结论：ISO 修复有效，smoke QMP 超时待确认是否偶发。
