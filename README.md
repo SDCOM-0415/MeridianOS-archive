@@ -2,6 +2,10 @@
 
 Meridian OS 验收证据存档仓库，不影响主仓（GitHub SDCOM-0415/MeridianOS，CNB SDCOM/MeridianOS 镜像）。
 
+## 验收制度
+
+- [ACCEPTANCE.md](ACCEPTANCE.md)：验收策略、判定标准、证据组织规则与历史验收摘要。
+
 ## 存什么
 
 - [构建工具](scripts/README.md)（`scripts/`）和配套单元测试（`tests/`）。主仓通过 GitHub raw 按完整提交 SHA 取用，并逐文件校验 SHA-256。
@@ -14,4 +18,4 @@ Meridian OS 验收证据存档仓库，不影响主仓（GitHub SDCOM-0415/Merid
 - Token、私钥、真实磁盘数据或其他敏感内容
 - 主仓的内核/引导器源码（在主仓维护）
 
-主仓路线图 `docs/roadmap.md` 跨阶段验收制度第 6 项引用本仓库。
+[验收政策与历史记录](ACCEPTANCE.md) 是跨阶段验收制度的唯一权威来源。主仓路线图仅列进度并链接此文件，测试记录仍按阶段/主仓 SHA 保存。
