@@ -1,0 +1,2 @@
+bios: out-of-contract partition geometry refuses DATA mount; RAMFS fallback leaves disk untouched
+uefi: out-of-contract partition geometry refuses DATA mount; RAMFS fallback leaves disk untouched

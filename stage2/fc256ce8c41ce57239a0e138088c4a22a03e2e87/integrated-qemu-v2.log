@@ -1,0 +1,55 @@
+ Volume in drive : has no label
+ Volume Serial Number is 4E44-524D
+Directory for ::/
+
+KERNEL   BIN    123392 1980-01-01   0:00 
+        1 file              123 392 bytes
+                         63 822 848 bytes free
+
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary uninitialized (should be 124892)
+./installer-evidence/integrated-qemu-v2/bios-check.fat: 3 files, 4/124896 clusters
+bios: DATA writes and cold boot persistence verified by guest and mtools; reserved, boot and outside-Data SHA-256 unchanged
+bios: MBR overlap/GPT CRC tampering refuses DATA mount; RAMFS fallback leaves disk untouched
+ Volume in drive : has no label
+ Volume Serial Number is 4E44-524D
+Directory for ::/
+
+EFI          <DIR>     1980-01-01   0:00 
+        1 file                    0 bytes
+
+Directory for ::/EFI
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+BOOT         <DIR>     1980-01-01   0:00 
+        3 files                   0 bytes
+
+Directory for ::/EFI/BOOT
+
+.            <DIR>     1980-01-01   0:00 
+..           <DIR>     1980-01-01   0:00 
+BOOTX64  EFI    123392 1980-01-01   0:00 
+        3 files             123 392 bytes
+
+Total files listed:
+        7 files             123 392 bytes
+                         63 821 824 bytes free
+
+fsck.fat 4.2 (2021-01-31)
+Free cluster summary uninitialized (should be 124892)
+./installer-evidence/integrated-qemu-v2/uefi-check.fat: 3 files, 4/124896 clusters
+uefi: DATA writes and cold boot persistence verified by guest and mtools; reserved, boot and outside-Data SHA-256 unchanged
+Traceback (most recent call last):
+  File "./installer-evidence/data-persistence-qemu.py", line 92, in <module>
+    run(iso,out,mode)
+  File "./installer-evidence/data-persistence-qemu.py", line 77, in run
+    g.command("df",r"ramfs|RAMFS")
+  File "./initial-evidence/shell_qemu.py", line 115, in command
+    self.await_text(pattern, timeout)
+  File "./initial-evidence/shell_qemu.py", line 108, in await_text
+    self.offset, _ = expect(self.log, self.proc, pattern, after=self.offset, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./checkout/build/meridian-tools/1e0f8af18dbf9bf11da62aa5f7c1f7ce18d38eda/scripts/qemu.py", line 126, in expect
+    raise RuntimeError(f"did not see {pattern!r} in guest serial log")
+RuntimeError: did not see 'ramfs|RAMFS' in guest serial log
