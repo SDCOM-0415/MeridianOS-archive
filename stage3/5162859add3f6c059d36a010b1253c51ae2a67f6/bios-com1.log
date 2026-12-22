@@ -1,0 +1,23 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=6967296 stack_bytes=65536 descriptor_bytes=24
+BIOS memory map entries=9
+MM: self-test passed
+MEM total_pages=63546 free_pages=63412 cr3=0x0000000000100000
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+PS/2 keyboard ready
+PCI functions=5
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> mem
+MEM total_pages=63546 free_pages=63411 cr3=0x0000000000100000
+TTY1 OS:/> 
