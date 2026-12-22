@@ -1,0 +1,4 @@
+Memory check boundary transcript
+physical holes, overlap, split, exhaustion/reuse, bootstrap no-high
+mapped high-frame canary and low heap integrity
+malformed descriptor rejected before any allocator mutation
