@@ -59,7 +59,7 @@ static void capture(void *context, char ch) {
 static void init(struct session *s, unsigned index) {
     assert(os_tty_init(&s->tty, capture, s));
     assert(os_shell_init(&s->shell, &s->tty, index));
-    assert(strstr(s->output, index ? "TTY2 OS> " : "TTY1 OS> "));
+    assert(strstr(s->output, index ? "TTY2 OS:/> " : "TTY1 OS:/> "));
 }
 
 static void input(struct session *s, const char *bytes, size_t size) {
@@ -84,25 +84,25 @@ int main(void) {
     assert(strstr(b.output, "help - commands\n"));
     assert(!strcmp(a.output, "me"));
     send(a, "m\n");
-    assert(strstr(a.output, "MEM total_pages=77 free_pages=42 cr3=0x00000000deadbeef\nTTY1 OS> "));
+    assert(strstr(a.output, "MEM total_pages=77 free_pages=42 cr3=0x00000000deadbeef\nTTY1 OS:/> "));
 
     send(a, "echo off\n");
     send(a, "fault\003");
-    assert(!strcmp(a.output, "\nInterrupted\nTTY1 OS> "));
+    assert(!strcmp(a.output, "\nInterrupted\nTTY1 OS:/> "));
     send(a, "raw\n");
     assert(!strcmp(a.output, "\nRAW ready: type one byte\n"));
     send(b, "fault\003");
-    assert(!strcmp(b.output, "fault^C\nInterrupted\nTTY2 OS> "));
+    assert(!strcmp(b.output, "fault^C\nInterrupted\nTTY2 OS:/> "));
     send(a, "\003");
-    assert(!strcmp(a.output, "RAW byte=0x03\nTTY1 OS> "));
+    assert(!strcmp(a.output, "RAW byte=0x03\nTTY1 OS:/> "));
     send(a, "tty\n");
-    assert(!strcmp(a.output, "\nTTY1 canonical echo=off intr=on\nTTY1 OS> "));
+    assert(!strcmp(a.output, "\nTTY1 canonical echo=off intr=on\nTTY1 OS:/> "));
     send(a, "echo on\n");
-    assert(!strcmp(a.output, "\nECHO on\nTTY1 OS> "));
+    assert(!strcmp(a.output, "\nECHO on\nTTY1 OS:/> "));
     send(a, "raw\n\xff");
-    assert(strstr(a.output, "RAW byte=0xff\nTTY1 OS> "));
+    assert(strstr(a.output, "RAW byte=0xff\nTTY1 OS:/> "));
     send(a, "raw\n\0");
-    assert(strstr(a.output, "RAW byte=0x00\nTTY1 OS> "));
+    assert(strstr(a.output, "RAW byte=0x00\nTTY1 OS:/> "));
 
     // Neither embedded NULs, unsupported bytes, nor overflow can turn
     // malformed input into an executable prefix.
@@ -116,7 +116,7 @@ int main(void) {
     memset(huge, 'x', sizeof huge);
     huge[sizeof huge - 1] = '\n';
     input(&a, huge, sizeof huge);
-    assert(strstr(a.output, "Input too long. Line discarded.\nTTY1 OS> "));
+    assert(strstr(a.output, "Input too long. Line discarded.\nTTY1 OS:/> "));
 
     // A producer can queue multiple raw bytes before returning to Shell.
     // These must all stay raw, even if they look like a complete command.
@@ -136,5 +136,15 @@ int main(void) {
     assert(strstr(a.output, "THREAD worker id=3 state=sleeping runs=4\nSCHED cooperative reclaimed=33\n"));
     send(a, "sched\n");
     assert(strstr(a.output, "SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2\nSCHED demo PASS\n"));
+    /* Shared RAMFS, but a per-Shell working directory. */
+    send(a, "mkdir /WIN\n");
+    send(a, "cd /WIN\n");
+    assert(strstr(a.output, "\nTTY1 OS:/WIN> "));
+    send(b, "pwd\n");
+    assert(strstr(b.output, "\n/\nTTY2 OS:/> "));
+    send(a, "cd /missing\n");
+    assert(strstr(a.output, "\nTTY1 OS:/WIN> "));
+    send(a, "cd ..\n");
+    assert(strstr(a.output, "\nTTY1 OS:/> "));
     return 0;
 }

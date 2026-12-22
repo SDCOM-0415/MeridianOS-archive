@@ -239,12 +239,12 @@ class FirmwareTests(unittest.TestCase):
         serial = self.build / "serial.log"
         process = Mock()
         process.poll.return_value = 0
-        transcript = ("MEM total_pages=40\nOS> 00:02.0 1af4:1001 class=010000\nOS> "
-                      "SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2\nSCHED demo PASS\nOS> "
-                      "SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2\nSCHED demo PASS\nOS> "
+        transcript = ("MEM total_pages=40\nTTY1 OS:/> 00:02.0 1af4:1001 class=010000\nTTY1 OS:/> "
+                      "SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2\nSCHED demo PASS\nTTY1 OS:/> "
+                      "SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2\nSCHED demo PASS\nTTY1 OS:/> "
                       "THREAD console state=running\nTHREAD idle state=ready\n"
-                      "SCHED cooperative reclaimed=4\nOS> "
-                      "VIRTIO-BLK: PASS lba=2 bytes=512 write/read/compare/restore\nOS> ")
+                      "SCHED cooperative reclaimed=4\nTTY1 OS:/> "
+                      "VIRTIO-BLK: PASS lba=2 bytes=512 write/read/compare/restore\nTTY1 OS:/> ")
         with patch.object(qemu, "type_keys"), patch.object(qemu, "disk_stats") as counters:
             serial.write_text(transcript)
             counters.side_effect = [(512, 0), (2560, 1024)]
@@ -260,14 +260,14 @@ class FirmwareTests(unittest.TestCase):
         serial = self.build / "serial.log"
         process = Mock()
         process.poll.return_value = 0
-        transcript = ("raw\nRAW ready: type one byte\nRAW byte=0x03\nTTY1 OS> "
-                      "tty\nTTY1 canonical echo=on intr=on\nTTY1 OS> me\n"
-                      "[VT2]\nTTY2 OS> cancel^C\nInterrupted\nTTY2 OS> "
+        transcript = ("raw\nRAW ready: type one byte\nRAW byte=0x03\nTTY1 OS:/> "
+                      "tty\nTTY1 canonical echo=on intr=on\nTTY1 OS:/> me\n"
+                      "[VT2]\nTTY2 OS:/> cancel^C\nInterrupted\nTTY2 OS:/> "
                       "echo off\nECHO off\nType echo on to restore input echo.\n"
-                      "TTY2 OS> \nTTY2 canonical echo=off intr=on\n"
-                      "TTY2 OS> \nECHO on\nTTY2 OS> tix\b \bc\n"
-                      "[VT1]\nTTY1 OS> mem\nMEM total_pages=40 free_pages=12 cr3=0x1000\n"
-                      "TTY1 OS> \n[VT2]\nTTY2 OS> ticks\nTICKS 45\nTTY2 OS> \n[VT1]\nTTY1 OS> ")
+                      "TTY2 OS:/> \nTTY2 canonical echo=off intr=on\n"
+                      "TTY2 OS:/> \nECHO on\nTTY2 OS:/> tix\b \bc\n"
+                      "[VT1]\nTTY1 OS:/> mem\nMEM total_pages=40 free_pages=12 cr3=0x1000\n"
+                      "TTY1 OS:/> \n[VT2]\nTTY2 OS:/> ticks\nTICKS 45\nTTY2 OS:/> \n[VT1]\nTTY1 OS:/> ")
 
         def replay(data, frames):
             serial.write_text(data)
@@ -294,7 +294,7 @@ class FirmwareTests(unittest.TestCase):
 
     def test_diagnostics_do_not_share_the_shell_channel(self):
         serial, kernel = self.build / "serial.log", self.build / "kernel.log"
-        serial.write_text("TTY1 OS> tty\nTTY1 canonical echo=on intr=on\n")
+        serial.write_text("TTY1 OS:/> tty\nTTY1 canonical echo=on intr=on\n")
         kernel.write_text(qemu.KERNEL_READY + "\nEXCEPTION vector=0x6\nPANIC: test")
         qemu.verify_channels(serial, kernel)
         with self.assertRaisesRegex(RuntimeError, "Kernel diagnostics"):
@@ -323,7 +323,7 @@ class FirmwareTests(unittest.TestCase):
                         f"{mode.upper()} memory map entries=8\n"
                         "MM: self-test passed\nMEM total_pages=40 free_pages=12 cr3=0x1000\n"
                         "PS/2 keyboard ready\nPCI functions=5\n"
-                        "VIRTIO-BLK: ready sectors=4096 queue=128\nOS> ")
+                        "VIRTIO-BLK: ready sectors=4096 queue=128\nTTY1 OS:/> ")
                 serial.write_text(boot.replace("queue=128", "queue=127"))
                 with self.assertRaises(RuntimeError):
                     qemu.expect_boot(serial, process, mode)

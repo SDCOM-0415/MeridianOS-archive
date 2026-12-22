@@ -270,7 +270,7 @@ def expect_boot(serial, process, firmware, *, after=0):
         r"MEM total_pages=[1-9]\d* free_pages=[1-9]\d* cr3=0x0*[1-9a-f][0-9a-f]*",
         "PS/2 keyboard ready", r"PCI functions=[1-9]\d*",
         rf"VIRTIO-BLK: ready sectors={virtio_test_image.SECTOR_COUNT} "
-        r"queue=(?:4|8|16|32|64|128|256|512|1024)\n", "OS> ",
+        r"queue=(?:4|8|16|32|64|128|256|512|1024)\n", "TTY1 OS:/> ",
     ):
         offset, _ = expect(serial, process, pattern, after=offset)
     return offset, tuple(map(int, size)), int(base, 16)
@@ -288,7 +288,7 @@ def exercise_console(stream, serial, process, offset):
     def command(keys, *patterns):
         nonlocal offset
         type_keys(stream, keys + "\n")
-        for pattern in (*patterns, "OS> "):
+        for pattern in (*patterns, "TTY1 OS:/> "):
             offset, _ = expect(serial, process, pattern, after=offset)
 
     command("meq\bm", r"MEM total_pages=[1-9]\d*")
@@ -330,25 +330,25 @@ def exercise_terminals(stream, serial, process, offset, uart, screen):
     uart.write(b"raw\r\n")
     receive("raw\nRAW ready: type one byte\n")
     press(stream, "ctrl", "c")
-    receive("RAW byte=0x03\nTTY1 OS> ")
+    receive("RAW byte=0x03\nTTY1 OS:/> ")
     type_keys(stream, "tty\n")
-    receive("tty\nTTY1 canonical echo=on intr=on\nTTY1 OS> ")
+    receive("tty\nTTY1 canonical echo=on intr=on\nTTY1 OS:/> ")
     type_keys(stream, "me")
     receive("me")
     first = capture("vt1")
 
     press(stream, "alt", "f2")
-    receive(r"\[VT2\]\nTTY2 OS> ")
+    receive(r"\[VT2\]\nTTY2 OS:/> ")
     type_keys(stream, "cancel")
     press(stream, "ctrl", "c")
-    receive(r"cancel\^C\nInterrupted\nTTY2 OS> ")
+    receive(r"cancel\^C\nInterrupted\nTTY2 OS:/> ")
     uart.write(b"echo off\r")
-    receive(r"echo off\nECHO off\nType echo on to restore input echo\.\nTTY2 OS> ")
+    receive(r"echo off\nECHO off\nType echo on to restore input echo\.\nTTY2 OS:/> ")
     # Require contiguous output: e.g. a leaked 'tty' before the reply fails.
     uart.write(b"tty\r")
-    receive(r"\A\nTTY2 canonical echo=off intr=on\nTTY2 OS> ")
+    receive(r"\A\nTTY2 canonical echo=off intr=on\nTTY2 OS:/> ")
     uart.write(b"echo on\r")
-    receive(r"\A\nECHO on\nTTY2 OS> ")
+    receive(r"\A\nECHO on\nTTY2 OS:/> ")
     uart.write(b"tix\x7fc")
     receive("tix\b \bc")
     second = capture("vt2")
@@ -358,21 +358,60 @@ def exercise_terminals(stream, serial, process, offset, uart, screen):
     # Compare the entire scanout including each unfinished command. Finishing
     # both commands then checks the line state, not just the saved pixels.
     uart.write(b"\x1d1")
-    receive(r"\[VT1\]\nTTY1 OS> me")
+    receive(r"\[VT1\]\nTTY1 OS:/> me")
     if capture("vt1-restored") != first:
         raise RuntimeError("TTY1 did not restore the original screen")
     uart.write(b"m\r")
-    receive(r"m\nMEM total_pages=[1-9]\d* [^\n]+\nTTY1 OS> ")
+    receive(r"m\nMEM total_pages=[1-9]\d* [^\n]+\nTTY1 OS:/> ")
     press(stream, "alt", "f2")
-    receive(r"\[VT2\]\nTTY2 OS> tic")
+    receive(r"\[VT2\]\nTTY2 OS:/> tic")
     if capture("vt2-restored") != second:
         raise RuntimeError("TTY2 did not restore the original screen")
     type_keys(stream, "ks\n")
-    receive(r"ks\nTICKS [1-9]\d*\nTTY2 OS> ")
+    receive(r"ks\nTICKS [1-9]\d*\nTTY2 OS:/> ")
     press(stream, "alt", "f1")
-    receive(r"\[VT1\]\nTTY1 OS> ")
+    receive(r"\[VT1\]\nTTY1 OS:/> ")
     return offset
 
+
+
+def exercise_working_directories(stream, serial, process, offset, uart, screen):
+    """Check directory prompts across real keyboard and serial VT switches."""
+    def receive(pattern):
+        nonlocal offset
+        offset, _ = expect(serial, process, pattern, after=offset)
+
+    def command(text, output):
+        uart.write(text.encode("ascii") + b"\r")
+        receive(output)
+
+    def capture(suffix):
+        path = screen.with_name(screen.name.replace("-screen.", f"-{suffix}-screen."))
+        qmp_command(stream, "screendump", {"filename": str(path)})
+        if check_screen(path) != check_screen(screen):
+            raise RuntimeError("Directory prompt screenshot dimensions changed")
+
+    command("mkdir /WIN", r"mkdir /WIN\nTTY1 OS:/> ")
+    command("mkdir /TMP", r"mkdir /TMP\nTTY1 OS:/> ")
+    command("cd /WIN", r"cd /WIN\nTTY1 OS:/WIN> ")
+    command("cd /missing", r"cd /missing\n[^\n]+\nTTY1 OS:/WIN> ")
+    capture("cwd-vt1")
+
+    press(stream, "alt", "f2")
+    receive(r"\[VT2\]\nTTY2 OS:/> ")
+    command("cd /TMP", r"cd /TMP\nTTY2 OS:/TMP> ")
+    command("pwd", r"pwd\n/TMP\nTTY2 OS:/TMP> ")
+    capture("cwd-vt2")
+
+    uart.write(b"\x1d1")
+    receive(r"\[VT1\]\nTTY1 OS:/WIN> ")
+    command("pwd", r"pwd\n/WIN\nTTY1 OS:/WIN> ")
+    command("cd ..", r"cd \.\.\nTTY1 OS:/> ")
+    press(stream, "alt", "f2")
+    receive(r"\[VT2\]\nTTY2 OS:/TMP> ")
+    uart.write(b"\x1d1")
+    receive(r"\[VT1\]\nTTY1 OS:/> ")
+    return offset
 
 KERNEL_READY = "TTY: virtual consoles ready count=2"
 
@@ -381,7 +420,7 @@ def verify_channels(serial, kernel):
     shell_output = serial.read_text(errors="replace")
     if KERNEL_READY in shell_output or re.search(r"EXCEPTION vector=|PANIC:", shell_output):
         raise RuntimeError("Kernel diagnostics leaked into TTY output")
-    if re.search(r"OS> |RAW byte=|Interrupted\n", kernel.read_text(errors="replace")):
+    if re.search(r"TTY[12] OS:/[^>\n]*> |RAW byte=|Interrupted\n", kernel.read_text(errors="replace")):
         raise RuntimeError("TTY output leaked into kernel diagnostics")
 
 
@@ -397,7 +436,7 @@ def smoke(cmd, build, accelerator, launch_message, firmware, test_disk):
     serial.write_text("")
     kernel.write_text("")
     screen.unlink(missing_ok=True)
-    for name in ("vt1", "vt2", "vt1-restored", "vt2-restored"):
+    for name in ("vt1", "vt2", "vt1-restored", "vt2-restored", "cwd-vt1", "cwd-vt2"):
         (build / f"{prefix}-{name}-screen.ppm").unlink(missing_ok=True)
 
     # Separate UART input (a private FIFO, not a host terminal or listener)
@@ -452,8 +491,9 @@ def smoke(cmd, build, accelerator, launch_message, firmware, test_disk):
                 tick_values.append(int(groups[0]))
             if tick_values[1] <= tick_values[0]:
                 raise RuntimeError("PIT interrupt counter is not advancing")
-            offset, _ = expect(serial, process, "TTY1 OS> ", after=offset)
+            offset, _ = expect(serial, process, "TTY1 OS:/> ", after=offset)
             offset = exercise_terminals(stream, serial, process, offset, uart, screen)
+            offset = exercise_working_directories(stream, serial, process, offset, uart, screen)
             qmp_command(stream, "system_reset")
             offset, _, load_address, diag_start = guest_ready("reset", offset, diag_start)
             type_keys(stream, "fault\n")
@@ -486,7 +526,7 @@ def smoke(cmd, build, accelerator, launch_message, firmware, test_disk):
     display = BOOT_PATHS[firmware][1]
     print(f"PASS: {firmware.upper()}/cold boot/reset, {width}x{height} {display} console, "
           "page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, "
-          "virtio read/write/restore, both TTYs and exact screen restoration, "
+          "virtio read/write/restore, TTY directory isolation and exact screen restoration, "
           "serial I/O, echo, Ctrl+C, raw, isolated #UD panic")
 
 
