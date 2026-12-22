@@ -1,0 +1,34 @@
+diff --git a/src/kernel/shell.c b/src/kernel/shell.c
+index 2af3f4a..30b5525 100644
+--- a/src/kernel/shell.c
++++ b/src/kernel/shell.c
+@@ -720,6 +720,8 @@ static void install_event(struct os_shell *s, int event) {
+                 ++i;
+             }
+         } while (s->install_mode == INSTALL_DISK && i < last && !eligible(s, i));
++        extern bool evidence_pause_after_install_erase;
++        evidence_pause_after_install_erase = true;
+         s->install_cursor = i;
+         install_draw(s);
+     } else if (event == OS_TTY_INTR) {
+diff --git a/src/kernel/text.c b/src/kernel/text.c
+index 2d8b87f..7b69247 100644
+--- a/src/kernel/text.c
++++ b/src/kernel/text.c
+@@ -183,10 +183,16 @@ bool os_text_init(struct os_text *text, const struct os_framebuffer *fb, bool sh
+     return true;
+ }
+ 
++bool evidence_pause_after_install_erase;
++
+ void os_text_show(struct os_text *text) {
+     if (!text->rows) return;
+     text->visible = true;
+     os_surface_fill(&text->surface, 0, 0, text->surface.width, text->surface.height, bg);
++    if (evidence_pause_after_install_erase) {
++        __asm__ volatile("outb %%al, $0xe9; cli" : : "a"(0x21));
++        for (;;) __asm__ volatile("hlt");
++    }
+     for (unsigned y = 0; y < text->rows; ++y) {
+         const uint16_t *line = text->lines[slot(text, y)].cells;
+         for (unsigned x = 0; x < text->cols; ++x)
