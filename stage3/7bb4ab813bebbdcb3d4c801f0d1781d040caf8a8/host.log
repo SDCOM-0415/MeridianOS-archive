@@ -1,0 +1,72 @@
+PASS 1: null inputs
+PASS 2: BIOS exact extent; raw padding and zero-filled BSS
+PASS 3: UEFI relocated allocation plus tail
+PASS 4: UEFI highest admitted last byte
+PASS 5: BIOS highest admitted last byte
+PASS 6: entry at final code byte
+PASS 7: header bound exactly at section table end
+PASS 8: empty raw BSS
+PASS 9: UEFI exact 32 MiB extent cap
+PASS 10: unknown firmware
+PASS 11: zero base
+PASS 12: base unaligned
+PASS 13: BIOS exceeds 4 GiB
+PASS 14: UEFI exceeds low canonical half
+PASS 15: UEFI extent cap plus one
+PASS 16: extent arithmetic overflow
+PASS 17: reported extent less than one page
+PASS 18: BIOS padded extent
+PASS 19: UEFI truncated span
+PASS 20: MZ signature
+PASS 21: PE signature
+PASS 22: DOS offsets overlap
+PASS 23: COFF ends outside page
+PASS 24: COFF beyond extent
+PASS 25: optional header outside first page
+PASS 26: architecture
+PASS 27: no sections
+PASS 28: section count cap
+PASS 29: short optional header
+PASS 30: oversize optional header
+PASS 31: not PE32+
+PASS 32: not EFI application
+PASS 33: wrong section alignment
+PASS 34: span zero
+PASS 35: span not page-aligned
+PASS 36: headers overflow first page
+PASS 37: section table truncated
+PASS 38: entry equals end of text
+PASS 39: entry points to data
+PASS 40: entry in headers
+PASS 41: multiple executable segments
+PASS 42: multiple writable segments
+PASS 43: writable executable section
+PASS 44: no read permission
+PASS 45: uncached image section
+PASS 46: missing executable section
+PASS 47: missing writable section
+PASS 48: unexpected executable name
+PASS 49: unexpected writable name
+PASS 50: empty section
+PASS 51: oversize section
+PASS 52: text zero-fill rejected
+PASS 53: raw pad crosses page
+PASS 54: raw size overflow
+PASS 55: header overlap
+PASS 56: section overlap
+PASS 57: additional gap
+PASS 58: section not page-aligned
+PASS 59: section wraps
+PASS 60: uncovered image tail
+PASS 61: all 4096 possible first-page DOS offsets
+PASS 62: all PE pages: WP-only, 2 absent, NX bit never set
+PASS 63: repeat map, firmware and MMIO overlap fail without changing PE or guards
+PASS 64: independent runtime code/data/MMIO flags
+PASS 65: all PE pages: WP+NX, 2 absent, UEFI extent tail RO/NX
+PASS 66: repeat map, firmware and MMIO overlap fail without changing PE or guards
+PASS 67: independent runtime code/data/MMIO flags
+PASS 68: table exhaustion at each non-leaf level blocks publication
+PASS 69: no unvalidated layout
+PASS 70: stack must fit data plus both guards, page alignment and nonzero extent
+PASS 71: guards occupy exact writable section boundaries
+PASS all 71 groups

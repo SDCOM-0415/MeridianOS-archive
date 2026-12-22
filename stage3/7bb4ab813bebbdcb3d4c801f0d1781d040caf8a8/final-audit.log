@@ -1,0 +1,18 @@
+PASS tree 03e48cff53dc9420a8ec1b03ea609e243e570a6e
+PASS documentation scope: README.md
+PASS documentation scope: docs/roadmap.md
+PASS documentation scope: docs/design.md
+PASS documentation scope: docs/decisions.md
+PASS documentation scope: docs/bringup.md
+PASS build, host, minimal, media, smoke and final matrix exits
+PASS bios-normal PTEs 66020 read-only PE pages 73 firmware code 0
+PASS bios-no-nx PTEs 66020 read-only PE pages 73 firmware code 0
+PASS bios-live PTEs 1180132 read-only PE pages 166 firmware code 0
+PASS bios-minimal PTEs 66019 read-only PE pages 32 firmware code 0
+PASS uefi-normal PTEs 56149 read-only PE pages 73 firmware code 256
+PASS uefi-no-nx PTEs 56149 read-only PE pages 73 firmware code 256
+PASS uefi-live PTEs 1170181 read-only PE pages 166 firmware code 256
+PASS uefi-minimal PTEs 54287 read-only PE pages 32 firmware code 0
+PASS uefi-reloc PTEs 56149 read-only PE pages 73 firmware code 256
+PASS preserved negative record: both old minimal prompt expectations failed; corrected runs passed.
+PASS 36 PNG captures verified

@@ -1,0 +1,27 @@
+Checking bios-normal q35 TCG, 1 CPU 256M
+  Full walk: 66020 PTEs, 155 table frames, kernel image 1311 mapped (73 protected) + 2 guards; 0 aliases to PE; idle stack 4 + 2 guards; UEFI code exceptions 0; high WB 0.
+PASS bios-normal: (1024, 768), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-normal q35 TCG, 1 CPU 256M
+  Full walk: 56149 PTEs, 142 table frames, kernel image 1311 mapped (73 protected) + 2 guards; 0 aliases to PE; idle stack 4 + 2 guards; UEFI code exceptions 256; high WB 0.
+PASS uefi-normal: (1280, 800), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking bios-no-nx q35 TCG, 1 CPU 256M
+  Full walk: 66020 PTEs, 155 table frames, kernel image 1311 mapped (73 protected) + 2 guards; 0 aliases to PE; idle stack 4 + 2 guards; UEFI code exceptions 0; high WB 0.
+PASS bios-no-nx: (1024, 768), WP=1 NX=0, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-no-nx q35 TCG, 1 CPU 256M
+  Full walk: 56149 PTEs, 142 table frames, kernel image 1311 mapped (73 protected) + 2 guards; 0 aliases to PE; idle stack 4 + 2 guards; UEFI code exceptions 256; high WB 0.
+PASS uefi-no-nx: (1280, 800), WP=1 NX=0, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-reloc q35 TCG, 1 CPU 256M
+  Full walk: 56149 PTEs, 142 table frames, kernel image 1311 mapped (73 protected) + 2 guards; 0 aliases to PE; idle stack 4 + 2 guards; UEFI code exceptions 256; high WB 0.
+PASS uefi-reloc: (1280, 800), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking bios-live q35 TCG, 1 CPU 4608M
+  Full walk: 1180132 PTEs, 2335 table frames, kernel image 1659 mapped (166 protected) + 2 guards; 0 aliases to PE; idle stack 4 + 2 guards; UEFI code exceptions 0; high WB 655360.
+PASS bios-live: (1024, 768), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-live q35 TCG, 1 CPU 4608M
+  Full walk: 1170181 PTEs, 2321 table frames, kernel image 1659 mapped (166 protected) + 2 guards; 0 aliases to PE; idle stack 4 + 2 guards; UEFI code exceptions 256; high WB 655360.
+PASS uefi-live: (1280, 800), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking bios-minimal q35 TCG, 1 CPU 256M
+  Full walk: 66019 PTEs, 154 table frames, kernel image 729 mapped (32 protected) + 2 guards; 0 aliases to PE; idle stack 4 + 2 guards; UEFI code exceptions 0; high WB 0.
+PASS bios-minimal: (1024, 768), WP=1 NX=1, minimal TTY help, no firmware code, no guest power module.
+Checking uefi-minimal q35 TCG, 1 CPU 256M
+  Full walk: 54287 PTEs, 136 table frames, kernel image 729 mapped (32 protected) + 2 guards; 0 aliases to PE; idle stack 4 + 2 guards; UEFI code exceptions 0; high WB 0.
+PASS uefi-minimal: (1280, 800), WP=1 NX=1, minimal TTY help, no firmware code, no guest power module.
