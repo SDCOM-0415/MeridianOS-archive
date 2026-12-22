@@ -154,10 +154,10 @@ int main(void) {
     send(a, "write /TREE/A/Y.TXT two * ?\n");
     send(a, "cat /TREE/A/?.TXT\n");
     assert(strstr(a.output, "\none\ntwo * ?\nTTY1 OS:/> "));
+    // GNU rm: root protection applies to /, not shell-expanded /*.
     send(a, "rm -f /NO*\n");
-    assert(strstr(a.output, "No wildcard match; keeping literal: /NO*"));
     send(a, "rm -rf /TREE/..\n");
-    assert(strstr(a.output, "Protected root:"));
+    assert(strstr(a.output, "refusing to remove '.' or '..'"));
     send(a, "cd /TREE\n");
     send(a, "rm -r A\n");
     send(a, "ls\n");
@@ -165,17 +165,18 @@ int main(void) {
     send(a, "cd /\n");
     send(a, "mkdir /SYSTEM\n");
     send(a, "write /SYSTEM/S.TXT safe\n");
+    send(a, "rm -rf /\n");
+    assert(strstr(a.output, "--no-preserve-root"));
+    send(b, "cd /\n");
     send(a, "rm -rf /*\n");
-    assert(a.shell.remove.phase == 1 && strstr(a.output, "> Cancel"));
-    assert(os_tty_keyboard_v1(&a.tty, OS_TTY_KEY_DOWN));
-    assert(os_shell_poll(&a.shell));
-    send(a, "\r");
-    assert(a.shell.remove.phase == 2 && strstr(a.output, "> Cancel"));
-    send(b, "cd /WIN\n");
-    assert(strstr(b.output, "\nTTY2 OS:/WIN> "));
-    send(a, "\r");
-    assert(a.shell.remove.phase == 0 && strstr(a.output, "Deletion canceled."));
-    send(a, "cat /SYSTEM/S.TXT\n");
-    assert(strstr(a.output, "\nsafe\n"));
+    send(a, "ls /\n");
+    assert(strstr(a.output, "(empty)"));
+    send(a, "touch /ASK\n");
+    send(a, "rm -i /ASK\n");
+    assert(a.shell.remove.phase == 2);
+    send(a, "y\r");
+    assert(a.shell.remove.phase == 0);
+    send(a, "ls /\n");
+    assert(strstr(a.output, "(empty)"));
     return 0;
 }
