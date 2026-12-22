@@ -6,6 +6,7 @@
 #include <os/pci.h>
 #include <os/scheduler.h>
 #include <os/shell.h>
+#include <os/tty_input.h>
 #include <os/virtio_blk.h>
 
 /* Only the kernel services are test doubles. The Shell, character device
@@ -146,5 +147,35 @@ int main(void) {
     assert(strstr(a.output, "\nTTY1 OS:/WIN> "));
     send(a, "cd ..\n");
     assert(strstr(a.output, "\nTTY1 OS:/> "));
+
+    send(a, "mkdir /TREE\n");
+    send(a, "mkdir /TREE/A\n");
+    send(a, "write /TREE/A/X.TXT one\n");
+    send(a, "write /TREE/A/Y.TXT two * ?\n");
+    send(a, "cat /TREE/A/?.TXT\n");
+    assert(strstr(a.output, "\none\ntwo * ?\nTTY1 OS:/> "));
+    send(a, "rm -f /NO*\n");
+    assert(strstr(a.output, "No wildcard match; keeping literal: /NO*"));
+    send(a, "rm -rf /TREE/..\n");
+    assert(strstr(a.output, "Protected root:"));
+    send(a, "cd /TREE\n");
+    send(a, "rm -r A\n");
+    send(a, "ls\n");
+    assert(strstr(a.output, "(empty)"));
+    send(a, "cd /\n");
+    send(a, "mkdir /SYSTEM\n");
+    send(a, "write /SYSTEM/S.TXT safe\n");
+    send(a, "rm -rf /*\n");
+    assert(a.shell.remove.phase == 1 && strstr(a.output, "> Cancel"));
+    assert(os_tty_keyboard_v1(&a.tty, OS_TTY_KEY_DOWN));
+    assert(os_shell_poll(&a.shell));
+    send(a, "\r");
+    assert(a.shell.remove.phase == 2 && strstr(a.output, "> Cancel"));
+    send(b, "cd /WIN\n");
+    assert(strstr(b.output, "\nTTY2 OS:/WIN> "));
+    send(a, "\r");
+    assert(a.shell.remove.phase == 0 && strstr(a.output, "Deletion canceled."));
+    send(a, "cat /SYSTEM/S.TXT\n");
+    assert(strstr(a.output, "\nsafe\n"));
     return 0;
 }
