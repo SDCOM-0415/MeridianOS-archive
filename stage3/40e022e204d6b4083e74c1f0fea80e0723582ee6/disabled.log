@@ -1,0 +1,2 @@
+PASS bios disabled TCG (1024, 768): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS uefi disabled TCG (1280, 800): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown

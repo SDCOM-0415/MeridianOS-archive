@@ -1,0 +1,32 @@
+Mode: regular
+PASS 22 RSDT/XSDT profiles: FADT valid, missing, small, old, MSI forbidden, bad checksum, duplicate, DMAR, IVRS, VIOT, unrelated table; ECAM independently admitted, conflicts/chipset revocation block MSI
+PASS admission: TCG, Q35, APIC, BDF, ID, command, MSI layout and enable state, BAR range/alignment, ownership, DMA busy, stale source, context
+PASS shared pool: no fixed fallback, stale/duplicate/IF-on rejected, local IRR and ISR retain token; message first then ISA avoids collision
+PASS each of five setup writes rejected, rollback to SeaBIOS/OVMF initial config, same-boot retry delivered
+PASS 100000 rebind/dispatch/ack/drain/release cycles with live ISA owner; pending, in-service and in-handler release refused on every cycle
+PASS fail-closed mode=6: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=7: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=8: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=9: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=10: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=11: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=12: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=13: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=14: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=15: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+Mode: sanitizers
+PASS 22 RSDT/XSDT profiles: FADT valid, missing, small, old, MSI forbidden, bad checksum, duplicate, DMAR, IVRS, VIOT, unrelated table; ECAM independently admitted, conflicts/chipset revocation block MSI
+PASS admission: TCG, Q35, APIC, BDF, ID, command, MSI layout and enable state, BAR range/alignment, ownership, DMA busy, stale source, context
+PASS shared pool: no fixed fallback, stale/duplicate/IF-on rejected, local IRR and ISR retain token; message first then ISA avoids collision
+PASS each of five setup writes rejected, rollback to SeaBIOS/OVMF initial config, same-boot retry delivered
+PASS 100000 rebind/dispatch/ack/drain/release cycles with live ISA owner; pending, in-service and in-handler release refused on every cycle
+PASS fail-closed mode=6: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=7: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=8: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=9: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=10: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=11: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=12: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=13: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=14: lease pinned, no retry, late entry never touches BAR, ISA skips vector
+PASS fail-closed mode=15: lease pinned, no retry, late entry never touches BAR, ISA skips vector

@@ -1,0 +1,2 @@
+PASS bios fixture TCG (1024, 768): 3 genuine EDU->MSI->APIC(65)->ACK->EOI and release cycles; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS uefi fixture TCG (1280, 800): 3 genuine EDU->MSI->APIC(65)->ACK->EOI and release cycles; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown

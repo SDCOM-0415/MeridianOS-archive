@@ -1,0 +1,18 @@
+PASS bios edu TCG (1024, 768): 3 genuine EDU->MSI->APIC(65)->ACK->EOI and release cycles; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS uefi edu TCG (1280, 800): 3 genuine EDU->MSI->APIC(65)->ACK->EOI and release cycles; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS bios repeat TCG (1024, 768): 32 genuine EDU->MSI->APIC(65)->ACK->EOI and release cycles; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS uefi repeat TCG (1280, 800): 32 genuine EDU->MSI->APIC(65)->ACK->EOI and release cycles; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS bios no-ps2 TCG (1024, 768): 3 genuine EDU->MSI->APIC(64)->ACK->EOI and release cycles; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS uefi no-ps2 TCG (1280, 800): 3 genuine EDU->MSI->APIC(64)->ACK->EOI and release cycles; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS bios absent TCG (1024, 768): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS uefi absent TCG (1280, 800): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS bios wrong-slot TCG (1024, 768): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS uefi wrong-slot TCG (1280, 800): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS bios pic TCG (1024, 768): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS uefi pic TCG (1280, 800): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS bios no-ecam TCG (1024, 768): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS uefi no-ecam TCG (1280, 800): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS bios iommu TCG (1024, 768): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS uefi iommu TCG (1280, 800): 3 refused/absent, no EDU writes or MSI, no BAR mapping; QMP PCI snapshot restored, IRQ routes stable, scheduler, disposable Virtio disk, shutdown
+PASS bios iso TCG (1024, 768): 3 genuine EDU->MSI->APIC(65)->ACK->EOI and release cycles; QMP PCI snapshot restored, IRQ routes stable, scheduler, Live ISO Chinese help, shutdown
+PASS uefi iso TCG (1280, 800): 3 genuine EDU->MSI->APIC(65)->ACK->EOI and release cycles; QMP PCI snapshot restored, IRQ routes stable, scheduler, Live ISO Chinese help, shutdown
