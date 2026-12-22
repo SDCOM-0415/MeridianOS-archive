@@ -1,0 +1,12 @@
+Checking bios-probe q35 TCG, 1 CPU 256M
+  123 PDEs (high 0), 3044 PTEs, 32 table frames; 2 PE splits, 1312 image pages + 2 guards, 0 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 63933 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS bios-probe: (1024, 768), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-probe q35 TCG, 1 CPU 256M
+  99 PDEs (high 0), 5461 PTEs, 43 table frames; 2 PE splits, 1312 image pages + 2 guards, 256 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 51969 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS uefi-probe: (1280, 800), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking bios-probe-small q35 TCG, 1 CPU 256M
+  0 PDEs (high 0), 66020 PTEs, 155 table frames; 0 PE splits, 1312 image pages + 2 guards, 0 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 63933 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS bios-probe-small: (1024, 768), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-probe-small q35 TCG, 1 CPU 256M
+  0 PDEs (high 0), 56149 PTEs, 142 table frames; 0 PE splits, 1312 image pages + 2 guards, 256 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 51969 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS uefi-probe-small: (1280, 800), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.

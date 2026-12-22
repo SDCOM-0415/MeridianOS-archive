@@ -1,0 +1,34 @@
+python3 -B audit.py guest/matrix bios-normal uefi-normal bios-live uefi-live bios-no-nx uefi-no-nx uefi-reloc bios-minimal uefi-minimal bios-ports uefi-ports
+Checking bios-normal q35 TCG, 1 CPU 256M
+  123 PDEs (high 0), 3044 PTEs, 32 table frames; 2 PE splits, 1312 image pages + 2 guards, 0 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 63933 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS bios-normal: (1024, 768), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-normal q35 TCG, 1 CPU 256M
+  99 PDEs (high 0), 5461 PTEs, 43 table frames; 2 PE splits, 1312 image pages + 2 guards, 256 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 51969 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS uefi-normal: (1280, 800), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking bios-live q35 TCG, 1 CPU 4608M
+  2299 PDEs (high 1280), 3044 PTEs, 36 table frames; 2 PE splits, 1660 image pages + 2 guards, 0 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 1177697 exact RAM pages incl 655360 high; no holes filled/permission mismatches.
+PASS bios-live: (1024, 768), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-live q35 TCG, 1 CPU 4608M
+  2275 PDEs (high 1280), 5381 PTEs, 46 table frames; 1 PE splits, 1660 image pages + 2 guards, 256 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 1165653 exact RAM pages incl 655360 high; no holes filled/permission mismatches.
+PASS uefi-live: (1280, 800), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking bios-no-nx q35 TCG, 1 CPU 256M
+  123 PDEs (high 0), 3044 PTEs, 32 table frames; 2 PE splits, 1312 image pages + 2 guards, 0 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 63933 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS bios-no-nx: (1024, 768), WP=1 NX=0, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-no-nx q35 TCG, 1 CPU 256M
+  99 PDEs (high 0), 5461 PTEs, 43 table frames; 2 PE splits, 1312 image pages + 2 guards, 256 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 51969 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS uefi-no-nx: (1280, 800), WP=1 NX=0, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-reloc q35 TCG, 1 CPU 256M
+  99 PDEs (high 0), 5461 PTEs, 43 table frames; 1 PE splits, 1312 image pages + 2 guards, 256 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 51969 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS uefi-reloc: (1280, 800), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking bios-minimal q35 TCG, 1 CPU 256M
+  124 PDEs (high 0), 2531 PTEs, 30 table frames; 1 PE splits, 730 image pages + 2 guards, 0 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 64515 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS bios-minimal: (1024, 768), WP=1 NX=1, minimal TTY help, no firmware code, no guest power module.
+Checking uefi-minimal q35 TCG, 1 CPU 256M
+  100 PDEs (high 0), 3087 PTEs, 36 table frames; 1 PE splits, 730 image pages + 2 guards, 0 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 52551 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS uefi-minimal: (1280, 800), WP=1 NX=1, minimal TTY help, no firmware code, no guest power module.
+Checking bios-ports q35 TCG, 1 CPU 256M
+  123 PDEs (high 0), 3047 PTEs, 34 table frames; 2 PE splits, 1312 image pages + 2 guards, 0 firmware code pages, 3 ECAM, idle stack 4 + 2 guards. 63933 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS bios-ports: (1024, 768), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-ports q35 TCG, 1 CPU 256M
+  99 PDEs (high 0), 5422 PTEs, 43 table frames; 2 PE splits, 1312 image pages + 2 guards, 256 firmware code pages, 3 ECAM, idle stack 4 + 2 guards. 51927 exact RAM pages incl 0 high; no holes filled/permission mismatches.
+PASS uefi-ports: (1280, 800), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.

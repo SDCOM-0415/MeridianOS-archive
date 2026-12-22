@@ -1,0 +1,6 @@
+Checking bios-live q35 TCG, 1 CPU 4608M
+  0 PDEs (high 0), 1180132 PTEs, 2335 table frames; 0 PE splits, 1660 image pages + 2 guards, 0 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 1177697 exact RAM pages incl 655360 high; no holes filled/permission mismatches.
+PASS bios-live: (1024, 768), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
+Checking uefi-live q35 TCG, 1 CPU 4608M
+  0 PDEs (high 0), 1170181 PTEs, 2321 table frames; 0 PE splits, 1660 image pages + 2 guards, 256 firmware code pages, 0 ECAM, idle stack 4 + 2 guards. 1165653 exact RAM pages incl 655360 high; no holes filled/permission mismatches.
+PASS uefi-live: (1280, 800), WP=1 NX=1, sched/reclaim, guest reboot/shutdown, fixture unchanged.
