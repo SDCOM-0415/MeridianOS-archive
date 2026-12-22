@@ -1,0 +1,11 @@
+Meridian OS tools: tools-20261222-gnu-rm @ f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da
+python3 -B /tmp/m3proof/combined-build/meridian-tools/f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da/scripts/qemu.py --build /tmp/m3proof/combined-build smoke
+QEMU firmware: UEFI
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+python3 -B /tmp/m3proof/combined-build/meridian-tools/f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da/scripts/qemu.py --build /tmp/m3proof/combined-build --firmware bios smoke
+QEMU firmware: BIOS
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
