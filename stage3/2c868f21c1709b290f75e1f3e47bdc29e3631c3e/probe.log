@@ -1,0 +1,21 @@
+Meridian OS tools: tools-20261222-gnu-rm @ f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da
+bios: q35 TCG verified, 256 MiB, 1 CPU
+PASS slab: 17 classes x 3 pages, slots=1986; middle unlink, refill, reclaim
+PASS OOM: 0 free, spare slot usable; 4064 limit; stack rollback; restored=63779
+PASS PIT IRQ: allocate, free, query refused; nested guards balanced
+PASS 30 service threads: 120 yields, exit ownership, 30 joins, no drift
+PASS 3 CPU workers: timer preemptions=8; descriptors reclaimed
+SLAB PROBE PASS: pages 63779 -> 63779
+slab 1024x768
+tty 1024x768
+PASS bios resumed console, scheduler demo, pages 63761 -> 63761
+uefi: q35 TCG verified, 256 MiB, 1 CPU
+PASS slab: 17 classes x 3 pages, slots=1986; middle unlink, refill, reclaim
+PASS OOM: 0 free, spare slot usable; 4064 limit; stack rollback; restored=51828
+PASS PIT IRQ: allocate, free, query refused; nested guards balanced
+PASS 30 service threads: 120 yields, exit ownership, 30 joins, no drift
+PASS 3 CPU workers: timer preemptions=8; descriptors reclaimed
+SLAB PROBE PASS: pages 51828 -> 51828
+slab 1280x800
+tty 1280x800
+PASS uefi resumed console, scheduler demo, pages 51810 -> 51810

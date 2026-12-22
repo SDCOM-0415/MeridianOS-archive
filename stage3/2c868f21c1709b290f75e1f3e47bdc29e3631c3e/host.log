@@ -1,0 +1,6 @@
+PASS all 4064 lengths; every non-live byte offset across 17 single-live slabs; zero, SIZE_MAX, NULL, noncanonical and wrong-owner rejection
+PASS boot/guard split, IRQ refusal, nesting and overflow, private scheduler path, release rollback, PROT_NONE foreign frames, reuse by ordinary page owner
+PASS 17 classes x four frames: full/partial, middle unlink, same-class refill without growth, stable payloads, complete reclamation
+PASS OOM: 511/511 physical frames consumed, partial cache serves same class, other class fails, last-object return permits growth
+PASS seed 0x20261223: 240000 mixed steps; 120189 payloads verified; 0 OOM; peak sampled frames=215; no overlapping slots or drift; 622265 balanced guards
+PASS UBSan high-only map: no early access, >4 GiB live heap, OOM, 3/3 frames reclaimed
