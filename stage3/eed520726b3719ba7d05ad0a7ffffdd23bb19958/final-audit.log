@@ -1,0 +1,18 @@
+2026-12-22T22:57:13Z
+## HEAD (no branch)
+4d4fc5555522ced1f62e92a1923cd2ae2b49eddc
+9d370bb9e3d058bbebd6055d61609db27fe7f028
+build/esp/EFI/BOOT/BOOTX64.EFI: OK
+build/meridian-bios.img: OK
+build/live/BOOTX64.EFI: OK
+build/MeridianOS-x86_64.iso: OK
+build/MeridianOS-x86_64-usb.img: OK
+build/virtio-test.img: OK
+PASS pci help CJK glyph coverage
+PASS bios/q35 (1024, 768) PNG
+PASS bios/i440fx (1024, 768) PNG
+PASS bios configuration before=after
+PASS uefi/q35 (1280, 800) PNG
+PASS uefi/i440fx (1280, 800) PNG
+PASS uefi configuration before=after
+PASS artifacts, build, smoke, host and guest matrix receipts

@@ -1,0 +1,14 @@
+mode=regular
+PASS invalid arguments, stale identity before/after, no-list, unsupported layout and bridge
+PASS every initial/next byte, Null, unknown ID, self/multi-cycles and forward/reverse 48 header limit
+PASS vendor lengths both directions, singleton IDs, PCIe truncated and version-zero records
+PASS all 65536 MSI control words for MMC/MME and four MSI layout end positions
+PASS MSI-X all table counts, PBA rounding, BIR ranges, wrapped offsets and conflicting enables
+PASS 76340 requests, maximum 55 configuration dword reads, CF8 restored, zero writes to CFC
+mode=sanitizers
+PASS invalid arguments, stale identity before/after, no-list, unsupported layout and bridge
+PASS every initial/next byte, Null, unknown ID, self/multi-cycles and forward/reverse 48 header limit
+PASS vendor lengths both directions, singleton IDs, PCIe truncated and version-zero records
+PASS all 65536 MSI control words for MMC/MME and four MSI layout end positions
+PASS MSI-X all table counts, PBA rounding, BIR ranges, wrapped offsets and conflicting enables
+PASS 76340 requests, maximum 55 configuration dword reads, CF8 restored, zero writes to CFC

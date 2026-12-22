@@ -1,0 +1,4 @@
+PASS bios q35 TCG (1024, 768): 10 functions across bridge match query-pci, PS/2+COM1 match, old pci stable; QMP physical 256-byte captures agree, unchanged; sched, marked disk read/write/restore and shutdown
+PASS uefi q35 TCG (1280, 800): 10 functions across bridge match query-pci, PS/2+COM1 match, old pci stable; QMP physical 256-byte captures agree, unchanged; sched, marked disk read/write/restore and shutdown
+PASS bios i440fx TCG (1024, 768): 9 functions across bridge match query-pci, PS/2+COM1 match, old pci stable; no ECAM; sched, marked disk read/write/restore and shutdown
+PASS uefi i440fx TCG (1280, 800): 9 functions across bridge match query-pci, PS/2+COM1 match, old pci stable; no ECAM; sched, marked disk read/write/restore and shutdown
