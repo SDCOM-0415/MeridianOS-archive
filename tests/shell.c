@@ -154,8 +154,9 @@ int main(void) {
     send(a, "write /TREE/A/Y.TXT two * ?\n");
     send(a, "cat /TREE/A/?.TXT\n");
     assert(strstr(a.output, "\none\ntwo * ?\nTTY1 OS:/> "));
-    // GNU rm: root protection applies to /, not shell-expanded /*.
+    // A missing match under -f leaves only the command echo and prompt.
     send(a, "rm -f /NO*\n");
+    assert(!strcmp(a.output, "rm -f /NO*\nTTY1 OS:/> "));
     send(a, "rm -rf /TREE/..\n");
     assert(strstr(a.output, "refusing to remove '.' or '..'"));
     send(a, "cd /TREE\n");
@@ -165,10 +166,14 @@ int main(void) {
     send(a, "cd /\n");
     send(a, "mkdir /SYSTEM\n");
     send(a, "write /SYSTEM/S.TXT safe\n");
+    // A literal root is protected. Its expanded children are ordinary operands.
     send(a, "rm -rf /\n");
     assert(strstr(a.output, "--no-preserve-root"));
+    send(a, "cat /SYSTEM/S.TXT\n");
+    assert(strstr(a.output, "\nsafe\n"));
     send(b, "cd /\n");
     send(a, "rm -rf /*\n");
+    assert(!a.tty.menu && !a.shell.remove.phase);
     send(a, "ls /\n");
     assert(strstr(a.output, "(empty)"));
     send(a, "touch /ASK\n");
