@@ -1,0 +1,30 @@
+diff --git a/src/kernel/text.c b/src/kernel/text.c
+index f5d23e6..00f657e 100644
+--- a/src/kernel/text.c
++++ b/src/kernel/text.c
+@@ -163,10 +163,16 @@ bool os_text_init(struct os_text *text, const struct os_framebuffer *fb, bool sh
+     return true;
+ }
+ 
++static bool evidence_scroll;
++
+ void os_text_show(struct os_text *text) {
+     if (!text->rows) return;
+     text->visible = true;
+     os_surface_fill(&text->surface, 0, 0, text->surface.width, text->surface.height, bg);
++    if (evidence_scroll) {
++        __asm__ volatile("outb %%al, $0xe9; cli" : : "a"(0x21));
++        for (;;) __asm__ volatile("hlt");
++    }
+     for (unsigned y = 0; y < text->rows; ++y) {
+         const uint16_t *line = text->lines[slot(text, y)].cells;
+         for (unsigned x = 0; x < text->cols; ++x)
+@@ -205,7 +211,7 @@ static void next_line(struct os_text *text, bool wrapped) {
+     text->lines[i].continued = wrapped;
+     for (unsigned x = 0; x < text->cols; ++x) text->lines[i].cells[x] = 0;
+     if (!text->visible) return;
+-    if (scroll) os_text_show(text);
++    if (scroll) { evidence_scroll = true; os_text_show(text); }
+     else os_surface_fill(&text->surface, PAD, PAD + text->row * CH * text->scale,
+                          text->cols * CW * text->scale, CH * text->scale, bg);
+ }

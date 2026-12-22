@@ -1,0 +1,165 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | dev
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=115
+MM: self-test passed
+MEM total_pages=51775 free_pages=51655 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=5
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> lang en
+Language: en (English). Live session only.
+TTY1 OS:/> clear
+[2J[HTTY1 OS:/> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Install: install upgrade (Live media)
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS:/> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Install: install upgrade (Live media)
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS:/> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Install: install upgrade (Live media)
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS:/> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Install: install upgrade (Live media)
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS:/> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Install: install upgrade (Live media)
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS:/> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Install: install upgrade (Live media)
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS:/> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Install: install upgrade (Live media)
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS:/> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Install: install upgrade (Live media)
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS:/> write /SCROLL ScrollLine00 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine00 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine01 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine01 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine02 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine02 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine03 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine03 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine04 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine04 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine05 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine05 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine06 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine06 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine07 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine07 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine08 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine08 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine09 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine09 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine10 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine10 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine11 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine11 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine12 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine12 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine13 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine13 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> write /SCROLL ScrollLine14 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> cat /SCROLL
+ScrollLine14 pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-pgypgy-
+TTY1 OS:/> help mkdir
+Usage: mkdir <directory>
+Arguments: New directory path; the parent must exist.
+Description: Create a directory. Example: mkdir docs
+TTY1 OS:/> 
+[VT2]
+TTY2 OS:/> clear
+[2J[HTTY2 OS:/> help date
+Usage: date
+Arguments: none
+Description: Read the hardware clock without time zone conversion.
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> 
+[VT2]
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> clear
+[2J[HTTY1 OS:/> 

@@ -1,0 +1,4 @@
+QEMU: ['qemu-system-x86_64', '-machine', 'q35,accel=tcg', '-m', '256', '-display', 'none', '-no-reboot', '-boot', 'd', '-cdrom', '/tmp/meridian-scroll-base/build/MeridianOS-x86_64.iso', '-qmp', 'stdio', '-monitor', 'none', '-nic', 'none', '-chardev', 'pipe,id=tty,path=/tmp/mscroll-ld55v5eb/tty', '-serial', 'chardev:tty', '-debugcon', 'file:/tmp/mscroll-ld55v5eb/probe', '-S']
+Resolution and cleared text pixels: (1024, 768) 384
+After 8 help calls and 15 wide lines; text pixels: 101412
+PASS: 15 numbered/wrapped outputs complete, both VT replays and clear are pixel-exact.

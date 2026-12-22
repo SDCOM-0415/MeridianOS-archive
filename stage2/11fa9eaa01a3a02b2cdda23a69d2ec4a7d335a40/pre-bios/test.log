@@ -1,0 +1,3 @@
+QEMU: ['qemu-system-x86_64', '-machine', 'q35,accel=tcg', '-m', '256', '-display', 'none', '-no-reboot', '-boot', 'd', '-cdrom', '/tmp/meridian-scroll-probe/build/MeridianOS-x86_64.iso', '-qmp', 'stdio', '-monitor', 'none', '-nic', 'none', '-chardev', 'pipe,id=tty,path=/tmp/mscroll-k2era6xr/tty', '-serial', 'chardev:tty', '-debugcon', 'file:/tmp/mscroll-k2era6xr/probe', '-S']
+Resolution and cleared text pixels: (1024, 768) 384
+Baseline intermediate foreground pixels: 0

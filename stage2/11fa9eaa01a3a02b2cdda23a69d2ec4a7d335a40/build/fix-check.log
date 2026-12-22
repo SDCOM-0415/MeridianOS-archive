@@ -1,0 +1,13 @@
+Meridian OS tools: archive-snapshot-0d06084 @ 0d06084e6aa7020f2326897006c4d8359c4ba1a0
+cc -std=c17 -Iinclude -Isrc/boot -Wall -Wextra -Werror /tmp/meridian-scroll-build/meridian-tools/0d06084e6aa7020f2326897006c4d8359c4ba1a0/tests/boot_map.c src/boot/map.c src/kernel/memory.c -o /tmp/meridian-scroll-build/test-boot-map
+cc -std=c17 -Iinclude -Wall -Wextra -Werror /tmp/meridian-scroll-build/meridian-tools/0d06084e6aa7020f2326897006c4d8359c4ba1a0/tests/surface.c src/kernel/surface.c /tmp/meridian-scroll-build/host/pixel_codec.o -o /tmp/meridian-scroll-build/test-surface
+cc -std=c17 -Iinclude -Wall -Wextra -Werror /tmp/meridian-scroll-build/meridian-tools/0d06084e6aa7020f2326897006c4d8359c4ba1a0/tests/tty.c src/kernel/tty.c /tmp/meridian-scroll-build/host/tty_input.o -o /tmp/meridian-scroll-build/test-tty
+cc -std=c17 -DOS_SHELL_TOOLS=1 -DOS_SHELL_RAMFS=1 -DOS_SHELL_FAT32=1 -DOS_SHELL_LOCALE=1 -DOS_SHELL_INSTALLER=1 -DOS_AHCI=1 -Iinclude -Wall -Wextra -Werror /tmp/meridian-scroll-build/meridian-tools/0d06084e6aa7020f2326897006c4d8359c4ba1a0/tests/console.c src/kernel/console.c src/kernel/text.c src/kernel/surface.c src/kernel/tty.c /tmp/meridian-scroll-build/host/pixel_codec.o /tmp/meridian-scroll-build/host/tty_input.o -o /tmp/meridian-scroll-build/test-console
+cc -std=c17 -DOS_SHELL_HOST_TEST -Iinclude -I/tmp/meridian-scroll-build/generated -Wall -Wextra -Werror /tmp/meridian-scroll-build/meridian-tools/0d06084e6aa7020f2326897006c4d8359c4ba1a0/tests/shell.c src/kernel/shell.c src/kernel/shell_tools.c src/kernel/shell_files.c src/kernel/shell_glob.c src/kernel/shell_file_commands.c src/kernel/tty.c src/kernel/locale.c src/arch/x86_64/platform.c /tmp/meridian-scroll-build/host/tty_input.o /tmp/meridian-scroll-build/host/ramfs.o -o /tmp/meridian-scroll-build/test-shell
+/tmp/meridian-scroll-build/test-surface
+/tmp/meridian-scroll-build/test-boot-map
+/tmp/meridian-scroll-build/test-tty
+/tmp/meridian-scroll-build/test-console
+/tmp/meridian-scroll-build/test-shell
+test-shell: /tmp/meridian-scroll-build/meridian-tools/0d06084e6aa7020f2326897006c4d8359c4ba1a0/tests/shell.c:158: main: Assertion `strstr(a.output, "No wildcard match; keeping literal: /NO*")' failed.
+make: *** [Makefile:364: check] Aborted

@@ -1,0 +1,37 @@
+Meridian OS tools: archive-snapshot-0d06084 @ 0d06084e6aa7020f2326897006c4d8359c4ba1a0
+python3 -B build/meridian-tools/0d06084e6aa7020f2326897006c4d8359c4ba1a0/scripts/bios_image.py layout build/live/BOOTX64.EFI build/live/bios-kernel.inc
+nasm -DBOOT_CD=1 -f bin -Wall -Werror -Ibuild/live/ src/boot/bios/stage2.asm -o build/bios-cd-stage2.bin
+mkfs.fat 4.2 (2021-01-31)
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev 'stdio:build/iso.BjpmM8/meridian.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data, 3284m free
+Added to ISO image: directory '/'='/tmp/meridian-scroll-base/build/iso.BjpmM8/root'
+xorriso : UPDATE :       6 files added in 1 seconds
+xorriso : UPDATE :       6 files added in 1 seconds
+xorriso : UPDATE :  76.44% done
+ISO image produced: 9461 sectors
+Written to medium : 9461 sectors at LBA 0
+Writing to 'stdio:build/iso.BjpmM8/meridian.iso' completed successfully.
+
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :       7 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev 'build/iso.BjpmM8/meridian.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 9461 data blocks, 18.5m data, 3265m free
+Volume id    : 'MERIDIANOS'
+El Torito catalog  : 33  1
+El Torito cat path : /boot.catalog
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          34
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00  32768         325
+El Torito img path :   1  /bios-cd.img
+El Torito img opts :   1  boot-info-table
+El Torito img path :   2  /esp.img

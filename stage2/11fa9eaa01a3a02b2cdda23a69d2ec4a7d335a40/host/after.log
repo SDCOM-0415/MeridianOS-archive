@@ -1,0 +1,11 @@
+cc (Debian 14.2.0-19) 14.2.0
+1024x768, 84x37 grid, single bottom LF: full clears 0; writes touching unchanged rows 0; total pixels written 20200
+1024x768, single bottom soft wrap: full clears 0; writes touching unchanged rows 0; total pixels written 20440
+1280x800, 105x39 grid, single bottom LF: full clears 0; writes touching unchanged rows 0; total pixels written 25240
+1280x800, single bottom soft wrap: full clears 0; writes touching unchanged rows 0; total pixels written 25480
+PASS: locale=1, 31829 pixel+state comparisons vs 73235d2 full-repaint reference
+1024x768, 84x37 grid, single bottom LF: full clears 0; writes touching unchanged rows 0; total pixels written 20200
+1024x768, single bottom soft wrap: full clears 0; writes touching unchanged rows 0; total pixels written 20440
+1280x800, 105x39 grid, single bottom LF: full clears 0; writes touching unchanged rows 0; total pixels written 25240
+1280x800, single bottom soft wrap: full clears 0; writes touching unchanged rows 0; total pixels written 25480
+PASS: locale=0, 31829 pixel+state comparisons vs 73235d2 full-repaint reference

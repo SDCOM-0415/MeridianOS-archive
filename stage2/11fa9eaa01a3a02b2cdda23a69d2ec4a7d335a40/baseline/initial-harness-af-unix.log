@@ -1,0 +1,11 @@
+QEMU: ['qemu-system-x86_64', '-machine', 'q35,accel=tcg', '-m', '256', '-display', 'none', '-no-reboot', '-boot', 'd', '-cdrom', '/tmp/meridian-scroll-probe/build/MeridianOS-x86_64.iso', '-qmp', 'unix:/tmp/mscroll-q22qnnoh/q,server=on,wait=off', '-serial', 'unix:/tmp/mscroll-q22qnnoh/s,server=on,wait=off', '-debugcon', 'file:/tmp/mscroll-q22qnnoh/probe', '-S']
+Traceback (most recent call last):
+  File "/tmp/scrolltool/tty-scroll-qemu.py", line 67, in <module>
+    q=open_unix(tmp/'q'); serial=open_unix(tmp/'s')
+      ^^^^^^^^^^^^^^^^^^
+  File "/tmp/scrolltool/tty-scroll-qemu.py", line 41, in open_unix
+    c=socket.socket(socket.AF_UNIX)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted

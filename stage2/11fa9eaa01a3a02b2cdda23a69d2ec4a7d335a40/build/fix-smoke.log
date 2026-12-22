@@ -1,0 +1,11 @@
+Meridian OS tools: archive-snapshot-0d06084 @ 0d06084e6aa7020f2326897006c4d8359c4ba1a0
+python3 -B /tmp/meridian-scroll-build/meridian-tools/0d06084e6aa7020f2326897006c4d8359c4ba1a0/scripts/qemu.py --build /tmp/meridian-scroll-build smoke
+python3 -B /tmp/meridian-scroll-build/meridian-tools/0d06084e6aa7020f2326897006c4d8359c4ba1a0/scripts/qemu.py --build /tmp/meridian-scroll-build --firmware bios smoke
+QEMU firmware: BIOS
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+QEMU firmware: UEFI
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic

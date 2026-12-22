@@ -1,0 +1,4 @@
+QEMU: ['qemu-system-x86_64', '-machine', 'q35,accel=tcg', '-m', '256', '-display', 'none', '-no-reboot', '-boot', 'd', '-cdrom', '/tmp/meridian-scroll-build/MeridianOS-x86_64.iso', '-qmp', 'stdio', '-monitor', 'none', '-nic', 'none', '-chardev', 'pipe,id=tty,path=/tmp/mscroll-xqillfuu/tty', '-serial', 'chardev:tty', '-debugcon', 'file:/tmp/mscroll-xqillfuu/probe', '-S', '-drive', 'if=pflash,format=raw,readonly=on,file=/tmp/scrolltool/root/usr/share/OVMF/OVMF_CODE_4M.fd', '-drive', 'if=pflash,format=raw,file=/tmp/mscroll-xqillfuu/vars.fd']
+Resolution and cleared text pixels: (1280, 800) 384
+After 8 help calls and 15 wide lines; text pixels: 104124
+PASS: 15 numbered/wrapped outputs complete, both VT replays and clear are pixel-exact.

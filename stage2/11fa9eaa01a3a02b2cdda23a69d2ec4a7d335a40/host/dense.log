@@ -1,0 +1,10 @@
+Before:
+64x46 dense LF: pixel writes=4208, overdraw=1264, missed=0, outside grid=1504, matches previous scanout shifted 1 row
+1024x768 dense LF: pixel writes=1681536, overdraw=895104, missed=0, outside grid=40512, matches previous scanout shifted 1 row
+1280x800 dense LF: pixel writes=2205648, overdraw=1181648, missed=0, outside grid=41200, matches previous scanout shifted 1 row
+1941x1301 dense LF: pixel writes=5506361, overdraw=2981120, missed=0, outside grid=67641, matches previous scanout shifted 1 row
+After:
+64x46 dense LF: pixel writes=1440, overdraw=0, missed=0, outside grid=0, matches previous scanout shifted 1 row
+1024x768 dense LF: pixel writes=745920, overdraw=0, missed=0, outside grid=0, matches previous scanout shifted 1 row
+1280x800 dense LF: pixel writes=982800, overdraw=0, missed=0, outside grid=0, matches previous scanout shifted 1 row
+1941x1301 dense LF: pixel writes=2457600, overdraw=0, missed=0, outside grid=0, matches previous scanout shifted 1 row

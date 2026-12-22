@@ -1,0 +1,9 @@
+........QEMU firmware: BIOS
+QEMU accelerator: tcg (test)
+...QEMU firmware: UEFI
+QEMU accelerator: kvm (test)
+............
+----------------------------------------------------------------------
+Ran 23 tests in 0.114s
+
+OK
