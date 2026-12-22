@@ -1,0 +1,629 @@
+Live ISO sha256 82b0ee63d7d1cc794bef604648770c0012a2b443a40cbd897d7cdad32787e105
+install: firmware=uefi tcg /dev/kvm is missing virtio writable HDDs=1
+installed: firmware=uefi tcg /dev/kvm is missing virtio writable HDDs=1
+live: firmware=uefi tcg /dev/kvm is missing virtio writable HDDs=2
+live d0 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+live d1 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+live d0 {'rd_operations': 15, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+live d1 {'rd_operations': 6, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+installed.img (134217728 B), before=ab2efe938862996dba2df83351a18930065f8a4b58ba5527f7d41f8a44d9d11e, after=ab2efe938862996dba2df83351a18930065f8a4b58ba5527f7d41f8a44d9d11e
+PASS: identical writable disk after Live shutdown
+spare.img (134217728 B), before=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917, after=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917
+PASS: identical writable disk after Live shutdown
+INSTALLER=0 ISO sha256 86de7a8f14eafa23915bb118893a24117d12cc89c52bf1569a4c52edef785853
+minimal: firmware=uefi tcg /dev/kvm is missing virtio writable HDDs=2
+minimal d0 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+minimal d1 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+minimal d0 {'rd_operations': 15, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+minimal d1 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+installed.img (134217728 B), before=ab2efe938862996dba2df83351a18930065f8a4b58ba5527f7d41f8a44d9d11e, after=ab2efe938862996dba2df83351a18930065f8a4b58ba5527f7d41f8a44d9d11e
+PASS: identical writable disk after Live shutdown
+spare.img (134217728 B), before=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917, after=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917
+PASS: identical writable disk after Live shutdown
+mount: firmware=uefi tcg /dev/kvm is missing virtio writable HDDs=1
+mount d0 {'rd_operations': 50, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+PASS: explicit mount allowed file write and returned to RAMFS on unmount
+cold: firmware=uefi tcg /dev/kvm is missing virtio writable HDDs=1
+PASS: installed language and original file survived the Live session
+
+=== COM1 / COM2 / QMP logs (ANSI display control sequences and CRs removed) ===
+
+=== install-com1.log ===
+BdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | v0.1.9
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=115
+MM: self-test passed
+MEM total_pages=51777 free_pages=51657 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: vd0 unmarked candidate 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> install
+Meridian OS | install [1/5]
+
+Select a target disk
+
+> 1) vd0 - 128 MiB - Virtio block
+     [PCI 00:06.0] - Available for installation
+  Cancel
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | install [2/5]
+
+Select boot mode
+
+> Legacy BIOS (MBR)
+  UEFI (GPT)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | install [2/5]
+
+Select boot mode
+
+  Legacy BIOS (MBR)
+> UEFI (GPT)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | install [3/5]
+
+Select the installed system language
+
+> English (en)
+  简体中文 (zh-CN)
+  繁體中文 (zh-TW)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | install [4/5]
+
+Confirm disk replacement
+
+1) vd0 - 128 MiB - Virtio block
+     [PCI 00:06.0] - Available for installation
+Warning: vd0 will be repartitioned. All data will be lost!
+Boot mode: UEFI
+Language: English (en)
+This is not a secure erase. Some data may be recoverable.
+
+> Back
+  Confirm data loss on vd0
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | install [4/5]
+
+Confirm disk replacement
+
+1) vd0 - 128 MiB - Virtio block
+     [PCI 00:06.0] - Available for installation
+Warning: vd0 will be repartitioned. All data will be lost!
+Boot mode: UEFI
+Language: English (en)
+This is not a secure erase. Some data may be recoverable.
+
+  Back
+> Confirm data loss on vd0
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | install [5/5]
+
+Confirm installation
+
+1) vd0 - 128 MiB - Virtio block
+     [PCI 00:06.0] - Available for installation
+Warning: vd0 will be repartitioned. All data will be lost!
+Boot mode: UEFI
+Language: English (en)
+This is not a secure erase. Some data may be recoverable.
+
+> Back
+  Repartition and install on vd0
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | install [5/5]
+
+Confirm installation
+
+1) vd0 - 128 MiB - Virtio block
+     [PCI 00:06.0] - Available for installation
+Warning: vd0 will be repartitioned. All data will be lost!
+Boot mode: UEFI
+Language: English (en)
+This is not a secure erase. Some data may be recoverable.
+
+  Back
+> Repartition and install on vd0
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+1) vd0 - 128 MiB - Virtio block
+     [PCI 00:06.0] - Available for installation
+Warning: vd0 will be repartitioned. All data will be lost!
+Boot mode: UEFI
+Language: English (en)
+This is not a secure erase. Some data may be recoverable.
+
+Checking the target disk.
+Install progress: 0%
+Install progress: 10%
+Install progress: 30%
+Install progress: 75%
+Install progress: 95%
+Install progress: 100%
+Installation complete. Remove the live media before booting the target.
+TTY1 OS:/> shutdown
+Shutting down...
+
+=== install-com2.log ===
+BdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+Meridian OS | kernel log
+MODULE unavailable id=6 status=-7
+TTY: virtual consoles ready count=2
+INSTALL: selected disk revalidated; replacing layout, no blank scan
+Power: UEFI ResetSystem shutdown
+
+=== install-qmp.log ===
+QMP greeting/event elapsed=0.058s limit=30s events=0 last=- dropped=0
+QMP qmp_capabilities id=1 elapsed=0.042s limit=30s events=0 last=- dropped=0
+QMP query-kvm id=2 elapsed=0.000s limit=30s events=0 last=- dropped=0
+QMP cont id=3 elapsed=0.001s limit=30s events=1 last=RESUME dropped=0
+
+=== installed-com1.log ===
+BdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x6,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x6,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | v0.1.9
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=115
+MM: self-test passed
+MEM total_pages=51278 free_pages=51159 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: vd0 installed 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: FAT32 DATA (persistent).
+TTY1 OS:/> df
+FAT32 DATA /  1 reachable clusters (256 max), 1024 bytes/file
+TTY1 OS:/> mkdir WIN
+TTY1 OS:/> write /WIN/STATE.TXT preserved
+TTY1 OS:/> cat /WIN/STATE.TXT
+preserved
+TTY1 OS:/> lang zh-CN
+已保存语言: zh-CN (简体中文)。
+TTY1 OS:/> shutdown
+正在关机...
+
+=== installed-com2.log ===
+BdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x6,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x6,0x0)
+Meridian OS | kernel log
+MODULE unavailable id=7 status=-7
+TTY: virtual consoles ready count=2
+Power: UEFI ResetSystem shutdown
+
+=== installed-qmp.log ===
+QMP greeting/event elapsed=0.156s limit=30s events=0 last=- dropped=0
+QMP qmp_capabilities id=1 elapsed=0.181s limit=30s events=0 last=- dropped=0
+QMP query-kvm id=2 elapsed=0.003s limit=30s events=0 last=- dropped=0
+QMP cont id=3 elapsed=0.009s limit=30s events=1 last=RESUME dropped=0
+
+=== live-com1.log ===
+BdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | v0.1.9
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=111
+MM: self-test passed
+MEM total_pages=51777 free_pages=51657 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=7
+VIRTIO-BLK: vd0 installed 128 MiB
+VIRTIO-BLK: vd1 unmarked candidate 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=en
+TTY=TTY1
+TTY1 OS:/> df
+RAMFS /  0/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> mkdir WIN
+TTY1 OS:/> write /WIN/STATE.TXT do-not-persist
+TTY1 OS:/> cat /WIN/STATE.TXT
+do-not-persist
+TTY1 OS:/> lang zh-TW
+已切換至 zh-TW (繁體中文)，僅本次 Live 有效。
+TTY1 OS:/> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=zh-TW
+TTY=TTY1
+TTY1 OS:/> lang en
+Language: en (English). Live session only.
+TTY1 OS:/> disk
+Meridian OS | disk
+
+Select a disk
+
+> 1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+  2) vd1 - 128 MiB - Virtio block [PCI 00:07.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | disk
+
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+
+Partitions: GPT
+
+> vd0p1 - 62 MiB - ESP - FAT32 [protected]
+  vd0p2 - 62 MiB - Basic data - FAT32 [protected]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+TTY1 OS:/> install
+Meridian OS | install [1/5]
+
+Select a target disk
+
+  1) vd0 - 128 MiB - Virtio block
+     [PCI 00:06.0] - Protected
+> 2) vd1 - 128 MiB - Virtio block
+     [PCI 00:07.0] - Available for installation
+  Cancel
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Installation cancelled.
+TTY1 OS:/> df
+RAMFS /  2/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> cat /WIN/STATE.TXT
+do-not-persist
+TTY1 OS:/> shutdown
+Shutting down...
+
+=== live-com2.log ===
+BdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+Meridian OS | kernel log
+MODULE unavailable id=6 status=-7
+TTY: virtual consoles ready count=2
+Power: UEFI ResetSystem shutdown
+
+=== live-qmp.log ===
+QMP greeting/event elapsed=2.193s limit=30s events=0 last=- dropped=0
+QMP qmp_capabilities id=1 elapsed=1.604s limit=30s events=0 last=- dropped=0
+QMP query-kvm id=2 elapsed=0.081s limit=30s events=0 last=- dropped=0
+QMP cont id=3 elapsed=0.029s limit=30s events=1 last=RESUME dropped=0
+QMP query-blockstats id=4 elapsed=0.037s limit=15s events=1 last=RTC_CHANGE dropped=0
+QMP screendump id=5 elapsed=0.297s limit=30s events=0 last=- dropped=0
+QMP screendump id=6 elapsed=0.067s limit=30s events=0 last=- dropped=0
+QMP query-blockstats id=7 elapsed=0.322s limit=15s events=0 last=- dropped=0
+
+=== minimal-com1.log ===
+BdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | v0.1.8
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=111
+MM: self-test passed
+MEM total_pages=52115 free_pages=51995 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=7
+VIRTIO-BLK: vd0 installed 128 MiB
+VIRTIO-BLK: vd1 unmarked candidate 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=en
+TTY=TTY1
+TTY1 OS:/> df
+RAMFS /  0/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> mkdir WIN
+TTY1 OS:/> write /WIN/STATE.TXT do-not-persist
+TTY1 OS:/> cat /WIN/STATE.TXT
+do-not-persist
+TTY1 OS:/> lang zh-TW
+已切換至 zh-TW (繁體中文)，僅本次 Live 有效。
+TTY1 OS:/> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=zh-TW
+TTY=TTY1
+TTY1 OS:/> lang en
+Language: en (English). Live session only.
+TTY1 OS:/> disk
+Meridian OS | disk
+
+Select a disk
+
+> 1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+  2) vd1 - 128 MiB - Virtio block [PCI 00:07.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | disk
+
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+
+Partitions: GPT
+
+> vd0p1 - 62 MiB - ESP - FAT32 [protected]
+  vd0p2 - 62 MiB - Basic data - FAT32 [protected]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+TTY1 OS:/> df
+RAMFS /  2/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> cat /WIN/STATE.TXT
+do-not-persist
+TTY1 OS:/> shutdown
+Shutting down...
+
+=== minimal-com2.log ===
+BdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+Meridian OS | kernel log
+MODULE unavailable id=6 status=-7
+TTY: virtual consoles ready count=2
+Power: UEFI ResetSystem shutdown
+
+=== minimal-qmp.log ===
+QMP greeting/event elapsed=0.599s limit=30s events=0 last=- dropped=0
+QMP qmp_capabilities id=1 elapsed=0.073s limit=30s events=0 last=- dropped=0
+QMP query-kvm id=2 elapsed=0.000s limit=30s events=0 last=- dropped=0
+QMP cont id=3 elapsed=0.001s limit=30s events=1 last=RESUME dropped=0
+QMP query-blockstats id=4 elapsed=0.055s limit=15s events=1 last=RTC_CHANGE dropped=0
+QMP screendump id=5 elapsed=0.192s limit=30s events=0 last=- dropped=0
+QMP screendump id=6 elapsed=0.136s limit=30s events=0 last=- dropped=0
+QMP query-blockstats id=7 elapsed=0.009s limit=15s events=0 last=- dropped=0
+
+=== mount-com1.log ===
+BdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | v0.1.9
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=115
+MM: self-test passed
+MEM total_pages=51777 free_pages=51657 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: vd0 installed 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> df
+RAMFS /  0/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> write MEMORY.TXT volatile
+TTY1 OS:/> disk
+Meridian OS | disk
+
+Select a disk
+
+> 1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | disk
+
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+
+Partitions: GPT
+
+> vd0p1 - 62 MiB - ESP - FAT32 [protected]
+  vd0p2 - 62 MiB - Basic data - FAT32 [protected]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | disk
+
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+
+Partitions: GPT
+
+  vd0p1 - 62 MiB - ESP - FAT32 [protected]
+> vd0p2 - 62 MiB - Basic data - FAT32 [protected]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | disk
+
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+
+vd0p2 - 62 MiB - Basic data - FAT32 [protected]
+
+Switches / for all terminals. RAM files are kept in memory.
+On a mounted volume, file changes are saved to disk.
+> Mount
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Working...
+Meridian OS | disk
+
+Partition mounted at /.
+
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+
+Partitions: GPT
+
+  vd0p1 - 62 MiB - ESP - FAT32 [protected]
+> vd0p2 - 62 MiB - Basic data - FAT32 [mounted /] [protected]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+TTY1 OS:/> df
+FAT32 DATA /  3 reachable clusters (256 max), 1024 bytes/file
+TTY1 OS:/> cat /WIN/STATE.TXT
+preserved
+TTY1 OS:/> lang en
+Language: en (English). Live session only.
+TTY1 OS:/> write EXPLICIT.TXT authorized
+TTY1 OS:/> cat EXPLICIT.TXT
+authorized
+TTY1 OS:/> disk
+Meridian OS | disk
+
+Select a disk
+
+> 1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | disk
+
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+
+Partitions: GPT
+
+> vd0p1 - 62 MiB - ESP - FAT32 [protected]
+  vd0p2 - 62 MiB - Basic data - FAT32 [mounted /] [protected]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | disk
+
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+
+Partitions: GPT
+
+  vd0p1 - 62 MiB - ESP - FAT32 [protected]
+> vd0p2 - 62 MiB - Basic data - FAT32 [mounted /] [protected]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Meridian OS | disk
+
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+
+vd0p2 - 62 MiB - Basic data - FAT32 [mounted /] [protected]
+
+Switches / for all terminals. RAM files are kept in memory.
+> Unmount
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Working...
+Meridian OS | disk
+
+Partition unmounted.
+
+1) vd0 - 128 MiB - Virtio block [PCI 00:06.0]
+
+Partitions: GPT
+
+  vd0p1 - 62 MiB - ESP - FAT32 [protected]
+> vd0p2 - 62 MiB - Basic data - FAT32 [protected]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+TTY1 OS:/> df
+RAMFS /  1/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> cat MEMORY.TXT
+volatile
+TTY1 OS:/> shutdown
+Shutting down...
+
+=== mount-com2.log ===
+BdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00011 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x5,0xFFFF,0x0)
+Meridian OS | kernel log
+MODULE unavailable id=6 status=-7
+TTY: virtual consoles ready count=2
+Power: UEFI ResetSystem shutdown
+
+=== mount-qmp.log ===
+QMP greeting/event elapsed=0.587s limit=30s events=0 last=- dropped=0
+QMP qmp_capabilities id=1 elapsed=0.238s limit=30s events=0 last=- dropped=0
+QMP query-kvm id=2 elapsed=0.003s limit=30s events=0 last=- dropped=0
+QMP cont id=3 elapsed=0.055s limit=30s events=1 last=RESUME dropped=0
+QMP query-blockstats id=4 elapsed=0.136s limit=15s events=1 last=RTC_CHANGE dropped=0
+QMP screendump id=5 elapsed=0.100s limit=30s events=0 last=- dropped=0
+
+=== cold-com1.log ===
+BdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x6,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x6,0x0)
+UEFI: booting x86-64
+Meridian OS | x86-64 | v0.1.9
+UEFI: ExitBootServices complete
+GOP 1280x800 pitch=5120
+Image base=0x0000000000200000
+UEFI memory map entries=115
+MM: self-test passed
+MEM total_pages=51278 free_pages=51159 cr3=0x0000000000100000
+PS/2 keyboard ready
+PCI functions=6
+VIRTIO-BLK: vd0 installed 128 MiB
+
+[VT1]
+Meridian OS | TTY1
+切换终端: Alt+F1/F2 或串口 Ctrl+] 后按 1/2。
+输入 help 查看命令。
+文件: FAT32 DATA（重启保留）。
+TTY1 OS:/> df
+FAT32 DATA /  4 个已用簇（最多 256），每文件 1024 字节
+TTY1 OS:/> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=zh-CN
+TTY=TTY1
+TTY1 OS:/> cat /WIN/STATE.TXT
+preserved
+TTY1 OS:/> cat EXPLICIT.TXT
+authorized
+TTY1 OS:/> shutdown
+正在关机...
+
+=== cold-com2.log ===
+BdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x6,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x6,0x0)
+Meridian OS | kernel log
+MODULE unavailable id=7 status=-7
+TTY: virtual consoles ready count=2
+Power: UEFI ResetSystem shutdown
+
+=== cold-qmp.log ===
+QMP greeting/event elapsed=2.061s limit=30s events=0 last=- dropped=0
+QMP qmp_capabilities id=1 elapsed=0.887s limit=30s events=0 last=- dropped=0
+QMP query-kvm id=2 elapsed=0.033s limit=30s events=0 last=- dropped=0
+QMP cont id=3 elapsed=0.011s limit=30s events=1 last=RESUME dropped=0
+QMP screendump id=4 elapsed=0.030s limit=30s events=1 last=RTC_CHANGE dropped=0

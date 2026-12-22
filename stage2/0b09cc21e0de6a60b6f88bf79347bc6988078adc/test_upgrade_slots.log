@@ -1,0 +1,2 @@
+BIOS: 438 write/barrier fault cases incl A->B, B->C, C->B; old bytes, reboot selector, retry OK
+UEFI: 234 write/barrier fault cases incl A->B, B->C, C->B; old bytes, reboot selector, retry OK

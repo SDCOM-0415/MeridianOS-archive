@@ -1,0 +1,48 @@
+/tmp/upg-evidence/build.log:Ran 23 tests in 0.190s
+/tmp/upg-evidence/smoke.log:PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+/tmp/upg-evidence/smoke.log:PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+/tmp/upg-evidence/final-bios.log:PASS: bios v0.1.8->v0.1.9; cancellation, DATA SHA256 8889574544e2485d88f41de71dc09e4e253a16cde686f0fe17c2c05cc2ddc6bb, language bytes and cold boot verified
+/tmp/upg-evidence/final-uefi.log:PASS: uefi v0.1.8->v0.1.9; cancellation, DATA SHA256 8889574544e2485d88f41de71dc09e4e253a16cde686f0fe17c2c05cc2ddc6bb, language bytes and cold boot verified
+/tmp/upg-evidence/write-fault-bios.log:PASS: bios write-only injected failures: [0]
+/tmp/upg-evidence/write-fault-uefi.log:PASS: uefi write-only injected failures: [4130]
+/tmp/live-ro-evidence/bios-sata.log:live d0 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/bios-sata.log:live d1 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/bios-sata.log:live d0 {'rd_operations': 16, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/bios-sata.log:live d1 {'rd_operations': 6, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/bios-sata.log:installed.img (134217728 B), before=35613b19c0f26337480fdde6d313a07201aaef93bd5b7f325684431a0214a47d, after=35613b19c0f26337480fdde6d313a07201aaef93bd5b7f325684431a0214a47d
+/tmp/live-ro-evidence/bios-sata.log:PASS: identical writable disk after Live shutdown
+/tmp/live-ro-evidence/bios-sata.log:spare.img (134217728 B), before=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917, after=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917
+/tmp/live-ro-evidence/bios-sata.log:PASS: identical writable disk after Live shutdown
+/tmp/live-ro-evidence/bios-sata.log:minimal d0 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/bios-sata.log:minimal d1 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/bios-sata.log:minimal d0 {'rd_operations': 16, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/bios-sata.log:minimal d1 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/bios-sata.log:installed.img (134217728 B), before=35613b19c0f26337480fdde6d313a07201aaef93bd5b7f325684431a0214a47d, after=35613b19c0f26337480fdde6d313a07201aaef93bd5b7f325684431a0214a47d
+/tmp/live-ro-evidence/bios-sata.log:PASS: identical writable disk after Live shutdown
+/tmp/live-ro-evidence/bios-sata.log:spare.img (134217728 B), before=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917, after=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917
+/tmp/live-ro-evidence/bios-sata.log:PASS: identical writable disk after Live shutdown
+/tmp/live-ro-evidence/bios-sata.log:mount d0 {'rd_operations': 39, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/bios-sata.log:PASS: explicit mount allowed file write and returned to RAMFS on unmount
+/tmp/live-ro-evidence/bios-sata.log:PASS: installed language and original file survived the Live session
+/tmp/live-ro-evidence/uefi-virtio.log:live d0 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/uefi-virtio.log:live d1 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/uefi-virtio.log:live d0 {'rd_operations': 15, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/uefi-virtio.log:live d1 {'rd_operations': 6, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/uefi-virtio.log:installed.img (134217728 B), before=ab2efe938862996dba2df83351a18930065f8a4b58ba5527f7d41f8a44d9d11e, after=ab2efe938862996dba2df83351a18930065f8a4b58ba5527f7d41f8a44d9d11e
+/tmp/live-ro-evidence/uefi-virtio.log:PASS: identical writable disk after Live shutdown
+/tmp/live-ro-evidence/uefi-virtio.log:spare.img (134217728 B), before=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917, after=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917
+/tmp/live-ro-evidence/uefi-virtio.log:PASS: identical writable disk after Live shutdown
+/tmp/live-ro-evidence/uefi-virtio.log:minimal d0 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/uefi-virtio.log:minimal d1 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/uefi-virtio.log:minimal d0 {'rd_operations': 15, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/uefi-virtio.log:minimal d1 {'rd_operations': 2, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/uefi-virtio.log:installed.img (134217728 B), before=ab2efe938862996dba2df83351a18930065f8a4b58ba5527f7d41f8a44d9d11e, after=ab2efe938862996dba2df83351a18930065f8a4b58ba5527f7d41f8a44d9d11e
+/tmp/live-ro-evidence/uefi-virtio.log:PASS: identical writable disk after Live shutdown
+/tmp/live-ro-evidence/uefi-virtio.log:spare.img (134217728 B), before=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917, after=254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917
+/tmp/live-ro-evidence/uefi-virtio.log:PASS: identical writable disk after Live shutdown
+/tmp/live-ro-evidence/uefi-virtio.log:mount d0 {'rd_operations': 50, 'wr_operations': 0, 'wr_bytes': 0, 'failed_wr_operations': 0, 'unmap_operations': 0}
+/tmp/live-ro-evidence/uefi-virtio.log:PASS: explicit mount allowed file write and returned to RAMFS on unmount
+/tmp/live-ro-evidence/uefi-virtio.log:PASS: installed language and original file survived the Live session
+82b0ee63d7d1cc794bef604648770c0012a2b443a40cbd897d7cdad32787e105  MeridianOS-x86_64.iso
+668a0bc94d9aadd3a14b2d269aea1150db8454a320e09fb2f936c6d7270fcdd3  MeridianOS-x86_64-usb.img
+844a9754993ac18f16c66f6fbc91114eb79c6a512c6c7e520d42ffb28a5261be  esp/EFI/BOOT/BOOTX64.EFI
