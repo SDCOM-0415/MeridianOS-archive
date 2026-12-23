@@ -1,0 +1,9 @@
+PASS exact tree; default/cut/opt-in checks and dual stock smoke, Rust lease host model; initial failures retained
+PASS bios live 16 actual QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS bios none 0 actual QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS bios cut 0 actual QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS uefi live 16 actual QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS uefi none 0 actual QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS uefi cut 0 actual QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS uefi high 0 actual QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS 43 actual screenshots including the first failed harness
