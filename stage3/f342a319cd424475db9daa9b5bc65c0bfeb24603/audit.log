@@ -1,0 +1,5 @@
+PASS bios-live 43 assertions, zero writes/flush, actual 5 QMP screens
+PASS bios-cut 23 assertions, zero writes/flush, actual 3 QMP screens
+PASS uefi-live 43 assertions, zero writes/flush, actual 5 QMP screens
+PASS uefi-cut 23 assertions, zero writes/flush, actual 3 QMP screens
+PASS exact source, production and cut stock screens, both host variants, retained failures
