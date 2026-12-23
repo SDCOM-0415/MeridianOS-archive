@@ -1,0 +1,33 @@
+RESULT,step,fault,reboot-old,reboot-complete-new
+MATRIX,data.write,cut-after,4,0
+MATRIX,data.write,cut-before,4,0
+MATRIX,data.write,prefix,352,0
+MATRIX,data.write,suffix,352,0
+MATRIX,data.verify,cut-after,4,0
+MATRIX,data.verify,cut-before,4,0
+MATRIX,data.verify,prefix,352,0
+MATRIX,data.verify,readback-mismatch,4,0
+MATRIX,data.verify,suffix,352,0
+MATRIX,data.flush,cut-after,4,0
+MATRIX,data.flush,cut-before,4,0
+MATRIX,data.flush,prefix,352,0
+MATRIX,data.flush,suffix,352,0
+MATRIX,mark.write,cut-after,4,0
+MATRIX,mark.write,cut-before,4,0
+MATRIX,mark.write,prefix,100,4
+MATRIX,mark.write,suffix,82,22
+MATRIX,mark.verify,cut-after,4,0
+MATRIX,mark.verify,cut-before,4,0
+MATRIX,mark.verify,prefix,100,4
+MATRIX,mark.verify,readback-mismatch,4,0
+MATRIX,mark.verify,suffix,82,22
+MATRIX,mark.flush,cut-after,0,4
+MATRIX,mark.flush,cut-before,4,0
+MATRIX,mark.flush,prefix,100,4
+MATRIX,mark.flush,suffix,82,22
+PASS 2792 injected faults across both slot roles, blank/stale target, six stages
+BOOTSTRAP,EMPTY=12,NO_VALID_RECORD=679,OK=7
+PASS 698 first-save faults; no automatic reinitialization over damaged bytes
+PASS 1792 independently damaged single bits; not an arbitrary-damage guarantee
+PASS final flush returned INDETERMINATE both when previous survived and when complete new survived
+PASS clean restart, duplicate/max sequence, stale/malformed input, absent profile/live/ambiguous controls, all legacy bytes unchanged
