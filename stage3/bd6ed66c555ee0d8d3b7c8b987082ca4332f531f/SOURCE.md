@@ -1,0 +1,5 @@
+# 源码与验收对应关系
+
+主仓提交 bd6ed66c555ee0d8d3b7c8b987082ca4332f531f；精确父 65f40df48b66bd64c2972774f1ebb60c4ab2f617。
+本地实际验收提交 c9ed9ef5acc9bf1e141dbe49a5eccb97abdaf83c；与主仓提交的完整源码树均为 0bd6f9b3f20b0664318806094034b297166e6b43，提交元数据不同。
+disk mbr 只存在于显式开启 MBR_CHAIN_DIAG 的 Live 镜像，实测正常和故障均不会写盘或挂载、返回部分结果。
