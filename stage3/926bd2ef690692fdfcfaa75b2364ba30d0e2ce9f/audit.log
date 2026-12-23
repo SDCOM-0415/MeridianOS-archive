@@ -1,0 +1,9 @@
+PASS bios live 10 fixture and terminal assertions; zero disk writes/flush
+PASS bios bridge-cut 7 fixture and terminal assertions; zero disk writes/flush
+PASS bios config-cut 7 fixture and terminal assertions; zero disk writes/flush
+PASS bios event-cut 7 fixture and terminal assertions; zero disk writes/flush
+PASS uefi live 10 fixture and terminal assertions; zero disk writes/flush
+PASS uefi bridge-cut 7 fixture and terminal assertions; zero disk writes/flush
+PASS uefi config-cut 7 fixture and terminal assertions; zero disk writes/flush
+PASS uefi event-cut 7 fixture and terminal assertions; zero disk writes/flush
+PASS exact source, 56 stock plus 16 specialized actual QMP images, host Rust/ASan/UBSan and retained failures
