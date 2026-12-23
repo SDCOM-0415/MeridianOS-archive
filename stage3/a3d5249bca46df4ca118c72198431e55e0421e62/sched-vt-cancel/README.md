@@ -1,0 +1,11 @@
+# Meridian OS 3A-1：负载下双 VT 编辑与真实输入中断验收
+
+- 正式主仓对象：`a3d5249bca46df4ca118c72198431e55e0421e62`，树 `59e71b5d43c5e475fef5a7ea568e1a778b7718bc`；验收用本地等价提交 `cdaa3b77e52db454a9f6be2b71c838907034553a`，验证树哈希字节相同。既有存档头 `8ba7d48b2be6fdd9400c973e55e61245b7dcd338`。构建报告版本为 dev，无仓库修改或新提交。
+- 环境：隔离容器，QEMU 10.0.13 x86-64 q35 / 1 vCPU / TCG / 256 MiB，SeaBIOS 与 OVMF 串行；关闭网卡。只用 Live ISO 与已知 2 MiB 合成 Virtio 测试盘。不启动真实盘，不挂载、不改固件设置（OVMF 使用各次独立的临时变量文件，其 I/O 不计入 ISO / 测试盘的零写声明）。
+- 原版命令：同树干净目录使用 `make -j2 --jobserver-style=pipe BUILD=<private> all check iso usb`；工具销钉 `f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da` 逐文件校验。Live PE 1,020,928 B，BIOS 1,031,680 B 固定限额，余 10,752 B；安装 PE 477,696 B。SHA 与输出大小见 default-media.log。第一轮补充哈希记录将 USB 文件名误写，保留 default-media-first.log；已从原有正确产品补取 SHA，未重建、未更改测试门槛。
+- 负载夹具只从原始 main.c 生成外置翻译单元，在已建立两个 console shell 后开始并在真实 console pump 之后观察有限线程。通过 `make -f Makefile -f overlay.mk -j2 --jobserver-style=pipe BUILD=<private> TEST_OVERLAY=<generated> iso` 在相同默认配置的私有 BUILD 仅替换 main.c.obj。objects.diff 证明对象中只有 main.c.obj 变化；调度器、TTY、VT、RAMFS、编辑/保存/中断未打桩。Live PE 1,025,024 B，余 6,656 B，**不是产品候选**。
+- 各次均实际在 QEMU Live 来宾经 COM1 FIFO 和 QMP 到模拟 PS/2 键盘输入，走原有 Alt+F1/F2、Ctrl+C、edit、:p、:wq、cat 与 hostname。先令 VT1/2 各自有一份未提交草稿；COM1 Ctrl+C 只取消 VT1，VT1 可从 RAMFS 读到 A/B 原文，VT2 的 B 草稿可 :p 并 :wq。交换角色后由 PS/2 Ctrl+C 取消 VT2，VT2 读到先前提交的 B 和原始 A，VT1 A 草稿仍可 :p 并正常保存。最终 A/B 的提交字节匹配各自原行和保留行，已取消标记均未出现于提交文件。原版空载对照重复相同交互。正式输入、回显、QMP、真实 framebuffer 和前后摘要完整记录。
+- 负载：两个真实可抢占纯计算 worker（LOW/HIGH）加一个定时 park/wake worker，固定 4000 个来宾 PIT tick 的有限阶段。每轮用独立日志观察 PIT、worker tick、两计算线程 preemption 和 park 循环。无让步注入、键盘注入绕路、从测试线程调用取消或测试私有编辑钩子。自然到期后 join 三线程，工作线程状态/可用物理页回该固件基线，hostname 正常，Shell 关机成功。记录列顺序：PIT tick, worker tick, LOW/HIGH preemptions, park cycles, free pages, ready, running, sleeping, blocked, exited, idle ticks。
+- 零写：每次独立 ISO / 合成测试盘在启动前及关机后 SHA-256 相同，QMP 启动前至关机前的五个实际采样点 wr_operations / wr_bytes / flush_operations 都为 0；合成盘只在原有启动阶段读取一扇区，交互/回收阶段无新增访问。没有把 OVMF 临时 pflash 文件归作产品数据盘。
+- 判据预先固定在 limits.txt；运行命令形如 `python3 guest.py <build> <out> <stock.iso>`。audit.py 对所有证据进行被动交叉复核。QMP/命令日志内的私有主机目录与临时文件名以占位符表示；PNG 由真实 screendump 转换、未改内容。
+- 只证明本次 SeaBIOS/OVMF x86-64 单 vCPU TCG 的现有维护场景。不承诺实时 SLA、通用公平、多核/真机、磁盘上的编辑、设备退场或阶段 S3-SCHED 整项完成。未触用户进程、3B 或任何先前停止范围。
