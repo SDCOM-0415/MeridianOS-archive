@@ -1,0 +1,9 @@
+PASS exact source, static separation of protocol/descriptor parsing, build/cut/opt-in and host negatives
+PASS bios live actual boot protocol diagnostic, known-span-only fixture, unchanged disk
+PASS bios none actual boot protocol diagnostic, known-span-only fixture, unchanged disk
+PASS bios cut actual boot protocol diagnostic, known-span-only fixture, unchanged disk
+PASS uefi live actual boot protocol diagnostic, known-span-only fixture, unchanged disk
+PASS uefi none actual boot protocol diagnostic, known-span-only fixture, unchanged disk
+PASS uefi cut actual boot protocol diagnostic, known-span-only fixture, unchanged disk
+PASS uefi high actual boot protocol diagnostic, known-span-only fixture, unchanged disk
+PASS 42 actual QMP screenshots

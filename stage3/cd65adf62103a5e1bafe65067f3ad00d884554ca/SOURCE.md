@@ -1,0 +1,2 @@
+# 验收源
+主仓提交：cd65adf62103a5e1bafe65067f3ad00d884554ca；Git 树：03f373fe045dcac931455c705d8c04eab6defe87；父提交：baa4fcc834fa8158c703b6786f4ac84432cdb83d。受控双固件证据及复现见 README 与经过校验的压缩包。
