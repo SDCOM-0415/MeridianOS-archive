@@ -1,0 +1,7 @@
+PASS bios live 9 unchanged media, zero disk writes/flush, actual QMP frames
+PASS bios notify-cut 5 unchanged media, zero disk writes/flush, actual QMP frames
+PASS bios event-cut 5 unchanged media, zero disk writes/flush, actual QMP frames
+PASS uefi live 9 unchanged media, zero disk writes/flush, actual QMP frames
+PASS uefi notify-cut 5 unchanged media, zero disk writes/flush, actual QMP frames
+PASS uefi event-cut 5 unchanged media, zero disk writes/flush, actual QMP frames
+PASS exact source, real waiter/new directory FD/old snapshot & close, actual 54 QMP screenshots and retained negative results
