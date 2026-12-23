@@ -1,0 +1,2 @@
+PASS 12 permitted product files, no trap/IPC/VFS/boot setup changes, unchanged milestones
+PASS only run links private execution; test-only fast paths absent; probe and production embedded ELF equal

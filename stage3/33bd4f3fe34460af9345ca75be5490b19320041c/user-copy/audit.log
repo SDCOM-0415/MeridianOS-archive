@@ -1,0 +1,8 @@
+PASS default clean all/check/ISO/USB build, two cold boots/resets
+PASS run clean all/check/ISO/USB build, two cold boots/resets
+PASS host: 64 complete repeats of the four boundary groups under ASan/UBSan
+PASS bios run distinct CPL3 roots and two verified mailbox replies: 0x0000000000122000 0x000000000012d000
+PASS bios probe distinct CPL3 roots and two verified mailbox replies: 0x0000000000122000 0x000000000012d000
+PASS uefi run distinct CPL3 roots and two verified mailbox replies: 0x000000000012d000 0x0000000000138000
+PASS uefi probe distinct CPL3 roots and two verified mailbox replies: 0x000000000012d000 0x0000000000138000
+PASS 36 original QMP images; no public syscall, user IPC or arbitrary program
