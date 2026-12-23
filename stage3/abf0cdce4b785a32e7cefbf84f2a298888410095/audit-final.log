@@ -1,0 +1,3 @@
+PASS bios 10 zero-write/flush, unchanged whole-disk SHA256; {'ahci-forward': 180736, 'ahci-reverse': 180736, 'contiguous': 180736, 'fault-second': 138240, 'hole': 164352, 'overlap': 164352, 'short': 168448, 'unallocated': 168448, 'unwritten': 164352, 'virtio-reverse': 180736}
+PASS uefi 10 zero-write/flush, unchanged whole-disk SHA256; {'ahci-forward': 180736, 'ahci-reverse': 180736, 'contiguous': 180736, 'fault-second': 138240, 'hole': 164352, 'overlap': 164352, 'short': 168448, 'unallocated': 168448, 'unwritten': 164352, 'virtio-reverse': 180736}
+PASS 20 actual read controls across both firmware chains
