@@ -1,0 +1,9 @@
+PASS exact tree; default/cut/opt-in checks and dual stock smoke; 64-bit address and lease models
+PASS bios live 16 real QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS bios none 0 real QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS bios cut 0 real QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS uefi live 16 real QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS uefi none 0 real QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS uefi cut 0 real QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS uefi high 0 real QEMU NVMe reads, zero monitored writes and disk writes/flush
+PASS 42 actual screenshots, including the ordinary OVMF high-BAR denial
