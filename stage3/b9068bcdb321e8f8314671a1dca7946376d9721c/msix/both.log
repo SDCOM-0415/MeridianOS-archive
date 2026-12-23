@@ -1,0 +1,2 @@
+PASS bios both TCG (1024, 768): 3 masked CC->PBA=1->MSI-X->APIC(65)->ISR mask->EOI->restored + released; EDU alternation on same vector; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi both TCG (1280, 800): 3 masked CC->PBA=1->MSI-X->APIC(65)->ISR mask->EOI->restored + released; EDU alternation on same vector; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown

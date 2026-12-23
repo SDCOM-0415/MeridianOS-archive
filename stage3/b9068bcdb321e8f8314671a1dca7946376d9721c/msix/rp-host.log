@@ -1,0 +1,52 @@
+Mode: regular
+PASS 51 admission refusals, occupied bus including 01:1f.7, windows, table and PBA state, context, owner collision, exhausted LAPIC pool
+PASS rollback and same-boot retry for each setup write on SeaBIOS profile
+PASS rollback and same-boot retry for each setup write on OVMF profile
+PASS 100000 cycles; both masks, paired W1C, single dispatch/EOI/release, early release rejected in IRR and ISR
+PASS quarantine mode=7 posted=0 delivered=0 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=8 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=9 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=10 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=11 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=12 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=13 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=14 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=15 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=16 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS dropped redundant mask (already masked): exact state verified
+PASS quarantine mode=18 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=19 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=20 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=21 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=22 posted=1 delivered=0 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=23 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=24 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=25 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=26 posted=0 delivered=0 PBA=3; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=27 posted=0 delivered=0 PBA=0; no retry, no late BAR access, ISA skips retained vector
+Mode: sanitizers
+PASS 51 admission refusals, occupied bus including 01:1f.7, windows, table and PBA state, context, owner collision, exhausted LAPIC pool
+PASS rollback and same-boot retry for each setup write on SeaBIOS profile
+PASS rollback and same-boot retry for each setup write on OVMF profile
+PASS 100000 cycles; both masks, paired W1C, single dispatch/EOI/release, early release rejected in IRR and ISR
+PASS quarantine mode=7 posted=0 delivered=0 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=8 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=9 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=10 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=11 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=12 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=13 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=14 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=15 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=16 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS dropped redundant mask (already masked): exact state verified
+PASS quarantine mode=18 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=19 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=20 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=21 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=22 posted=1 delivered=0 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=23 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=24 posted=1 delivered=1 PBA=0; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=25 posted=0 delivered=0 PBA=1; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=26 posted=0 delivered=0 PBA=3; no retry, no late BAR access, ISA skips retained vector
+PASS quarantine mode=27 posted=0 delivered=0 PBA=0; no retry, no late BAR access, ISA skips retained vector

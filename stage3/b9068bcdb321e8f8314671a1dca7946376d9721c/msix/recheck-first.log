@@ -1,0 +1,2 @@
+PASS bios original diagnostic trace rechecked: 175 events identical to fresh run. Removed a spurious trailing timer EOI from the old analysis only; raw trace unchanged.
+PASS uefi original diagnostic trace rechecked: 175 events identical to fresh run. Removed a spurious trailing timer EOI from the old analysis only; raw trace unchanged.

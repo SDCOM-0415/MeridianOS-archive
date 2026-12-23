@@ -1,0 +1,15 @@
+73add6a9e5d1bffbeb9ebcafe5fc6a5e5767ce32 307848c26f60524065bb031bf6dbbeb3996d3718 b235e5614d000133de75b6a91fa43a7926774090 feat: 为专用 QEMU 空根端口接入受控 MSI-X 待决投递与回收
+build/rp/esp/EFI/BOOT/BOOTX64.EFI: OK
+build/rp/meridian-bios.img: OK
+build/rp/MeridianOS-x86_64.iso: OK
+build/rp/virtio-test.img: OK
+build/default/esp/EFI/BOOT/BOOTX64.EFI: OK
+build/default/meridian-bios.img: OK
+build/default/MeridianOS-x86_64.iso: OK
+build/default/virtio-test.img: OK
+build/both/esp/EFI/BOOT/BOOTX64.EFI: OK
+build/both/meridian-bios.img: OK
+build/both/MeridianOS-x86_64.iso: OK
+build/both/virtio-test.img: OK
+../meridian-3a-msix-fixture/build/esp/EFI/BOOT/BOOTX64.EFI: OK
+../meridian-3a-msix-fixture/build/meridian-bios.img: OK

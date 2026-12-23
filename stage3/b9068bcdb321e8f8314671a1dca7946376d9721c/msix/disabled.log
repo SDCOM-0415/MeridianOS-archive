@@ -1,0 +1,2 @@
+PASS bios disabled TCG (1024, 768): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi disabled TCG (1280, 800): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown

@@ -1,0 +1,36 @@
+PASS bios rp        : config snapshots=7 functions, routes stable, 129 events, 3 MSI-X/LAPIC/in-service/EOI chains
+PASS bios repeat    : config snapshots=7 functions, routes stable, 1376 events, 32 MSI-X/LAPIC/in-service/EOI chains
+PASS bios no-ps2    : config snapshots=7 functions, routes stable, 129 events, 3 MSI-X/LAPIC/in-service/EOI chains
+PASS bios absent    : config snapshots=6 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS bios wrong-bdf : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS bios wrong-port: config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS bios wrong-slot: config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS bios powered   : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS bios occupied  : config snapshots=8 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS bios pic       : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS bios no-ecam   : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS bios iommu     : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS bios iso       : config snapshots=6 functions, routes stable, 129 events, 3 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi rp        : config snapshots=7 functions, routes stable, 129 events, 3 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi repeat    : config snapshots=7 functions, routes stable, 1376 events, 32 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi no-ps2    : config snapshots=7 functions, routes stable, 129 events, 3 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi absent    : config snapshots=6 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi wrong-bdf : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi wrong-port: config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi wrong-slot: config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi powered   : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi occupied  : config snapshots=8 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi pic       : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi no-ecam   : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi iommu     : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi iso       : config snapshots=6 functions, routes stable, 129 events, 3 MSI-X/LAPIC/in-service/EOI chains
+PASS bios disabled  : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi disabled  : config snapshots=7 functions, routes stable, 0 events, 0 MSI-X/LAPIC/in-service/EOI chains
+PASS bios both      : config snapshots=8 functions, routes stable, 129 events, 3 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi both      : config snapshots=8 functions, routes stable, 129 events, 3 MSI-X/LAPIC/in-service/EOI chains
+PASS bios fixture   : config snapshots=7 functions, routes stable, 175 events, 3 MSI-X/LAPIC/in-service/EOI chains
+PASS uefi fixture   : config snapshots=7 functions, routes stable, 175 events, 3 MSI-X/LAPIC/in-service/EOI chains
+PASS 32 TCG boots: stock profiles MSI-X=88, separately instrumented MSI-X=6, alternate EDU MSI=6, blocked or absent=60
+PASS default and RP firmware smoke tests: 4/4 incl. isolated deliberate #UD
+PASS host result inventory: two 100000-cycle runs, 51 admission checks and 20 quarantine cases each, 22 policy profiles
+PASS verified all 88 PNGs incl. development and failure captures

@@ -1,0 +1,26 @@
+PASS bios rp TCG (1024, 768): 3 masked CC->PBA=1->MSI-X->APIC(65)->ISR mask->EOI->restored + released; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios repeat TCG (1024, 768): 32 masked CC->PBA=1->MSI-X->APIC(65)->ISR mask->EOI->restored + released; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios no-ps2 TCG (1024, 768): 3 masked CC->PBA=1->MSI-X->APIC(64)->ISR mask->EOI->restored + released; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios absent TCG (1024, 768): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios wrong-bdf TCG (1024, 768): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios wrong-port TCG (1024, 768): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios wrong-slot TCG (1024, 768): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios powered TCG (1024, 768): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios occupied TCG (1024, 768): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios pic TCG (1024, 768): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios no-ecam TCG (1024, 768): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios iommu TCG (1024, 768): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS bios iso TCG (1024, 768): 3 masked CC->PBA=1->MSI-X->APIC(65)->ISR mask->EOI->restored + released; QMP PCI snapshots and IRQ routes, scheduler, Live ISO Chinese help, shutdown
+PASS uefi rp TCG (1280, 800): 3 masked CC->PBA=1->MSI-X->APIC(65)->ISR mask->EOI->restored + released; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi repeat TCG (1280, 800): 32 masked CC->PBA=1->MSI-X->APIC(65)->ISR mask->EOI->restored + released; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi no-ps2 TCG (1280, 800): 3 masked CC->PBA=1->MSI-X->APIC(64)->ISR mask->EOI->restored + released; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi absent TCG (1280, 800): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi wrong-bdf TCG (1280, 800): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi wrong-port TCG (1280, 800): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi wrong-slot TCG (1280, 800): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi powered TCG (1280, 800): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi occupied TCG (1280, 800): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi pic TCG (1280, 800): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi no-ecam TCG (1280, 800): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi iommu TCG (1280, 800): 3 unavailable, no config/BAR writes, no message or mapped RP BAR; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi iso TCG (1280, 800): 3 masked CC->PBA=1->MSI-X->APIC(65)->ISR mask->EOI->restored + released; QMP PCI snapshots and IRQ routes, scheduler, Live ISO Chinese help, shutdown

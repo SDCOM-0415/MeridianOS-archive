@@ -1,0 +1,2 @@
+PASS bios fixture TCG (1024, 768): 3 masked CC->PBA=1->MSI-X->APIC(65)->ISR mask->EOI->restored + released; setup rollback; suppressed final unmask, PBA=1 + destination retained, retry blocked; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown
+PASS uefi fixture TCG (1280, 800): 3 masked CC->PBA=1->MSI-X->APIC(65)->ISR mask->EOI->restored + released; setup rollback; suppressed final unmask, PBA=1 + destination retained, retry blocked; QMP PCI snapshots and IRQ routes, scheduler, disposable Virtio disk, shutdown

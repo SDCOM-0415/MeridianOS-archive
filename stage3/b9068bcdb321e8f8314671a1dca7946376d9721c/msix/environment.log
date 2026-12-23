@@ -1,0 +1,21 @@
+2026-12-23T00:50:37Z
+73add6a9e5d1bffbeb9ebcafe5fc6a5e5767ce32
+307848c26f60524065bb031bf6dbbeb3996d3718
+b235e5614d000133de75b6a91fa43a7926774090
+6f3d0f172c11988d3daef73b097a6fa70f31c72a
+x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+rustc 1.85.1 (4eb161250 2025-03-15)
+Debian clang version 19.1.7 (3+b1)
+Debian LLD 19.1.7
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+NASM version 2.16.03
+Python 3.12.16
+GNU Make 4.4.1
+cc (Debian 14.2.0-19) 14.2.0
+624e06de18b4fa535e90db7160d00d3d07d206422b89999bf1e27d920264e4e0  <tools>/usr/share/OVMF/OVMF_CODE_4M.fd
+5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e  <tools>/usr/share/OVMF/OVMF_VARS_4M.fd
