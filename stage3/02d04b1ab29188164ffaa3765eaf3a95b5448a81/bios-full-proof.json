@@ -1,0 +1,131 @@
+{
+  "case": "bios-full",
+  "date": "2026-12-23 10:20:25 +0800",
+  "before": {
+    "d0": "7c33801222b5c60a65dcec78c60f941b4ab5bfdf39019dc7fc2d4322d5598f3c",
+    "d1": "990abc49f5a4abba1e871b5750b5076f59d5ad55d6c5960d23f4acf711ee4aab",
+    "d2": "bcb3eb8b2904844c7074de8dd35200938f44a7361dc346b463407f5c603a21f6",
+    "d3": "2c34bc70f82176f4388c8a554f90ef2cde7c63bc8b107711b9cd6364b26bd4c3"
+  },
+  "logical_sector_bytes": 512,
+  "source": "Live ISO",
+  "pci": [
+    [
+      0,
+      0,
+      "8086:29c0"
+    ],
+    [
+      1,
+      0,
+      "1234:1111"
+    ],
+    [
+      2,
+      0,
+      "1af4:1001"
+    ],
+    [
+      3,
+      0,
+      "1af4:1001"
+    ],
+    [
+      4,
+      0,
+      "1af4:1001"
+    ],
+    [
+      5,
+      0,
+      "1af4:1001"
+    ],
+    [
+      31,
+      0,
+      "8086:2918"
+    ],
+    [
+      31,
+      2,
+      "8086:2922"
+    ],
+    [
+      31,
+      3,
+      "8086:2930"
+    ]
+  ],
+  "boot_io": {
+    "d0": {
+      "rd_bytes": 1024,
+      "rd_operations": 2,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "d1": {
+      "rd_bytes": 1024,
+      "rd_operations": 2,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "d2": {
+      "rd_bytes": 1024,
+      "rd_operations": 2,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "d3": {
+      "rd_bytes": 1024,
+      "rd_operations": 2,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "resolution": [
+    1024,
+    768
+  ],
+  "end_io": {
+    "d0": {
+      "rd_bytes": 103936,
+      "rd_operations": 17,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "d1": {
+      "rd_bytes": 103936,
+      "rd_operations": 17,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "d2": {
+      "rd_bytes": 103936,
+      "rd_operations": 17,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "d3": {
+      "rd_bytes": 103936,
+      "rd_operations": 17,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "passed": true,
+  "after": {
+    "d0": "7c33801222b5c60a65dcec78c60f941b4ab5bfdf39019dc7fc2d4322d5598f3c",
+    "d1": "990abc49f5a4abba1e871b5750b5076f59d5ad55d6c5960d23f4acf711ee4aab",
+    "d2": "bcb3eb8b2904844c7074de8dd35200938f44a7361dc346b463407f5c603a21f6",
+    "d3": "2c34bc70f82176f4388c8a554f90ef2cde7c63bc8b107711b9cd6364b26bd4c3"
+  },
+  "unchanged": true
+}

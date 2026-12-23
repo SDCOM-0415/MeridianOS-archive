@@ -1,0 +1,107 @@
+PASS null / misaligned / huge length / missing callback 8
+PASS reentrant scan status 5 reads 0
+PASS canonical byte order and sparse entry 128 status 0 reads 10
+PASS permuted disk order status 0 reads 10
+PASS valid MBR / GPT / zero prefix status 0 reads 11
+PASS no devices status 0 reads 0
+PASS empty no match status 2 reads 0
+PASS too many disks status 5 reads 0
+PASS too small status 5 reads 0
+PASS zero capacity status 5 reads 0
+PASS edge capacity 68 status 0 reads 5
+PASS edge capacity 69 status 0 reads 5
+PASS edge capacity 4294967295 status 0 reads 5
+PASS not a partition 8795efab-af84-4e1a-87dc-f58f321230dc status 2 reads 5
+PASS not a partition 8dcc3a5a-eee0-4bef-ac79-61792605f0bd status 2 reads 5
+PASS not a partition 0fc63daf-8483-4772-8e79-3d69d8477de4 status 2 reads 5
+PASS not a partition 76543210-1234-4abc-8def-000000001234 status 2 reads 5
+PASS bad query UUID('00000000-0000-0000-0000-000000000000') status 1 reads 0
+PASS bad query UUID('ffffffff-ffff-ffff-ffff-ffffffffffff') status 1 reads 0
+PASS bad query b'' status 1 reads 0
+PASS bad query b' ' status 1 reads 0
+PASS bad query 'd4c3b2a1-f6e5-4231-98ba-dcfefdfcfbfa ' status 1 reads 0
+PASS bad query 'd4c3b2a1f6e5423198badcfefdfcfbfa' status 1 reads 0
+PASS bad query '{d4c3b2a1-f6e5-4231-98ba-dcfefdfcfbfa}' status 1 reads 0
+PASS bad query 'PARTUUID=d4c3b2a1-f6e5-4231-98ba-dcfefdfcfbfa' status 1 reads 0
+PASS bad query '*' status 1 reads 0
+PASS bad query 'd4c3b2a1-f6e5-4231-98ba-dcfefdfcfbf' status 1 reads 0
+PASS all 36 query offsets malformed
+PASS injected read failure 1 status 5 reads 1
+PASS injected read failure 2 status 5 reads 2
+PASS injected read failure 3 status 5 reads 3
+PASS injected read failure 4 status 5 reads 4
+PASS injected read failure 5 status 5 reads 5
+PASS injected read failure 6 status 5 reads 6
+PASS injected read failure 7 status 5 reads 7
+PASS injected read failure 8 status 5 reads 8
+PASS injected read failure 9 status 5 reads 9
+PASS injected read failure 10 status 5 reads 10
+PASS duplicate within one disk status 3 reads 5
+PASS partition equals disk status 3 reads 5
+PASS duplicate across disks status 3 reads 10
+PASS same disk guid independent entries status 3 reads 10
+PASS GUID equals later disk status 3 reads 10
+PASS GUID equals prior disk status 3 reads 10
+PASS bad disk ID 00000000-0000-0000-0000-000000000000 status 4 reads 3
+PASS bad part ID 00000000-0000-0000-0000-000000000000 status 4 reads 5
+PASS bad type ID 00000000-0000-0000-0000-000000000000 status 4 reads 5
+PASS bad disk ID ffffffff-ffff-ffff-ffff-ffffffffffff status 4 reads 3
+PASS bad part ID ffffffff-ffff-ffff-ffff-ffffffffffff status 4 reads 5
+PASS bad type ID ffffffff-ffff-ffff-ffff-ffffffffffff status 4 reads 5
+PASS bad LBA range 0..50 status 4 reads 5
+PASS bad LBA range 34..33 status 4 reads 5
+PASS bad LBA range 33..34 status 4 reads 5
+PASS bad LBA range 34..262111 status 4 reads 5
+PASS bad LBA range 18446744073709551615..18446744073709551615 status 4 reads 5
+PASS bad LBA range 34..18446744073709551615 status 4 reads 5
+PASS overlap 100..100 status 4 reads 5
+PASS overlap 101..102 status 4 reads 5
+PASS overlap 100..110 status 4 reads 5
+PASS overlap 34..100 status 4 reads 5
+PASS overlap 34..210 status 4 reads 5
+PASS adjacent ranges status 0 reads 5
+PASS PMBR field 444 status 4 reads 1
+PASS PMBR field 445 status 4 reads 1
+PASS PMBR field 446 status 4 reads 1
+PASS PMBR field 447 status 4 reads 1
+PASS PMBR field 448 status 4 reads 1
+PASS PMBR field 449 status 4 reads 1
+PASS PMBR field 450 status 4 reads 3
+PASS PMBR field 454 status 4 reads 1
+PASS PMBR field 458 status 4 reads 1
+PASS PMBR field 462 status 4 reads 1
+PASS PMBR field 510 status 4 reads 1
+PASS PMBR field 511 status 4 reads 1
+PASS missing PMBR end CHS status 4 reads 1
+PASS GPT attribute 0 status 0 reads 5
+PASS GPT attribute 1 status 0 reads 5
+PASS GPT attribute 2 status 0 reads 5
+PASS GPT attribute 3 status 4 reads 5
+PASS GPT attribute 47 status 4 reads 5
+PASS GPT attribute 48 status 0 reads 5
+PASS GPT attribute 63 status 0 reads 5
+PASS orphan GPT header 1 status 4 reads 3
+PASS orphan GPT header 262143 status 4 reads 3
+PASS orphan GPT header 1 status 4 reads 3
+PASS orphan GPT header 262143 status 4 reads 3
+PASS malformed MBR 446 status 4 reads 1
+PASS malformed MBR 450 status 4 reads 1
+PASS malformed MBR 454 status 4 reads 1
+PASS malformed MBR 458 status 4 reads 1
+PASS malformed MBR 462 status 4 reads 1
+PASS malformed MBR 466 status 4 reads 1
+PASS malformed MBR 470 status 4 reads 1
+PASS malformed MBR 474 status 4 reads 1
+PASS MBR overlap status 4 reads 1
+PASS primary and backup header fields, with recalculated header CRC 32
+PASS corrupt entries 2 status 4 reads 5
+PASS independently valid but different copies 2 status 4 reads 3
+PASS corrupt entries 262111 status 4 reads 5
+PASS independently valid but different copies 262111 status 4 reads 3
+PASS matching tables bad CRC status 4 reads 5
+PASS 512 partitions full scan and 16 row display status 0 reads 20
+PASS resolve last partition status 0 reads 20
+PASS conflict in very last slot status 3 reads 20
+PASS unrelated conflict invalidates all status 3 reads 20
+PASS 256 deterministic UUID/LBA round trips + 256 one-bit corruptions
+PASS total scans 682 plus 8 argument checks

@@ -1,0 +1,47 @@
+PASS 3 clean configurations; 18 image checks; 23 Python tests per build; full Shell host suite default only
+PASS production no_std parser: 682 scans plus 8 ABI guard checks
+PASS bios pinned smoke (separate write/read/restore fixture)
+PASS bios-virtio images=2 written=0 sha256=unchanged
+PASS bios-ahci images=2 written=0 sha256=unchanged
+PASS bios-many images=1 written=0 sha256=unchanged
+PASS bios-installed images=1 written=0 sha256=unchanged
+PASS bios-live-old images=1 written=0 sha256=unchanged
+PASS bios-missing images=2 written=0 sha256=unchanged
+PASS bios-empty images=0 written=0 sha256=unchanged
+PASS bios-io-failure images=2 written=0 sha256=unchanged
+PASS bios-too-many images=5 written=0 sha256=unchanged
+PASS bios-modern images=2 written=0 sha256=unchanged
+PASS bios-unknown-controller images=2 written=0 sha256=unchanged
+PASS bios-readonly images=2 written=0 sha256=unchanged
+PASS bios-dma-blocked images=1 written=0 sha256=unchanged
+PASS bios-duplicate images=2 written=0 sha256=unchanged
+PASS bios-bad-backup images=2 written=0 sha256=unchanged
+PASS bios-bad-id images=2 written=0 sha256=unchanged
+PASS bios-overlap images=2 written=0 sha256=unchanged
+PASS bios-without-tools images=1 written=0 sha256=unchanged
+PASS bios-without-ahci images=2 written=0 sha256=unchanged
+PASS bios-full images=4 written=0 sha256=unchanged
+PASS bios-last-duplicate images=4 written=0 sha256=unchanged
+PASS uefi pinned smoke (separate write/read/restore fixture)
+PASS uefi-virtio images=2 written=0 sha256=unchanged
+PASS uefi-ahci images=2 written=0 sha256=unchanged
+PASS uefi-many images=1 written=0 sha256=unchanged
+PASS uefi-installed images=1 written=0 sha256=unchanged
+PASS uefi-live-old images=1 written=0 sha256=unchanged
+PASS uefi-missing images=2 written=0 sha256=unchanged
+PASS uefi-empty images=0 written=0 sha256=unchanged
+PASS uefi-io-failure images=2 written=0 sha256=unchanged
+PASS uefi-too-many images=5 written=0 sha256=unchanged
+PASS uefi-modern images=2 written=0 sha256=unchanged
+PASS uefi-unknown-controller images=2 written=0 sha256=unchanged
+PASS uefi-readonly images=2 written=0 sha256=unchanged
+PASS uefi-dma-blocked images=1 written=0 sha256=unchanged
+PASS uefi-duplicate images=2 written=0 sha256=unchanged
+PASS uefi-bad-backup images=2 written=0 sha256=unchanged
+PASS uefi-bad-id images=2 written=0 sha256=unchanged
+PASS uefi-overlap images=2 written=0 sha256=unchanged
+PASS uefi-without-tools images=1 written=0 sha256=unchanged
+PASS uefi-without-ahci images=2 written=0 sha256=unchanged
+PASS uefi-full images=4 written=0 sha256=unchanged
+PASS uefi-last-duplicate images=4 written=0 sha256=unchanged
+PASS 42 diagnostic boots (40 Live ISO + 2 standalone synthetic S2), 84 image attachments, 0 sector writes, 66 PNGs incl. smoke

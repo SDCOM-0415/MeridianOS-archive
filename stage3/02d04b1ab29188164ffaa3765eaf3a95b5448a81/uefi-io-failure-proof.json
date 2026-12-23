@@ -1,0 +1,89 @@
+{
+  "case": "uefi-io-failure",
+  "date": "2026-12-23 10:18:33 +0800",
+  "before": {
+    "d0": "f72b315b4e5a1a0c04d72af1c52f01652b4904c6e7579740904a7677b5387382",
+    "d1": "6898594c8abb9a594abcf7b9391b24a650cfe62cf6048ce6a80fb95f8e3cf83f"
+  },
+  "logical_sector_bytes": 512,
+  "source": "Live ISO",
+  "pci": [
+    [
+      0,
+      0,
+      "8086:29c0"
+    ],
+    [
+      1,
+      0,
+      "1234:1111"
+    ],
+    [
+      2,
+      0,
+      "1af4:1001"
+    ],
+    [
+      3,
+      0,
+      "1af4:1001"
+    ],
+    [
+      31,
+      0,
+      "8086:2918"
+    ],
+    [
+      31,
+      2,
+      "8086:2922"
+    ],
+    [
+      31,
+      3,
+      "8086:2930"
+    ]
+  ],
+  "boot_io": {
+    "d0": {
+      "rd_bytes": 1024,
+      "rd_operations": 2,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "d1": {
+      "rd_bytes": 1024,
+      "rd_operations": 2,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "resolution": [
+    1280,
+    800
+  ],
+  "end_io": {
+    "d0": {
+      "rd_bytes": 35328,
+      "rd_operations": 7,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "d1": {
+      "rd_bytes": 18944,
+      "rd_operations": 6,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "passed": true,
+  "after": {
+    "d0": "f72b315b4e5a1a0c04d72af1c52f01652b4904c6e7579740904a7677b5387382",
+    "d1": "6898594c8abb9a594abcf7b9391b24a650cfe62cf6048ce6a80fb95f8e3cf83f"
+  },
+  "unchanged": true
+}

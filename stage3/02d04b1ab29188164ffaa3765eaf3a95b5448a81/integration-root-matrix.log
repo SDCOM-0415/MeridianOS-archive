@@ -1,0 +1,7 @@
+PASS bios-full [1024, 768] unchanged 4 images
+PASS uefi-full [1280, 800] unchanged 4 images
+PASS bios-last-duplicate [1024, 768] unchanged 4 images
+PASS uefi-last-duplicate [1280, 800] unchanged 4 images
+PASS bios-io-failure [1024, 768] unchanged 2 images
+PASS uefi-io-failure [1280, 800] unchanged 2 images
+PASS 6 boots
