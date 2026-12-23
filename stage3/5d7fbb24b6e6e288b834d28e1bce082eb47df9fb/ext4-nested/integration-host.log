@@ -1,0 +1,1249 @@
++ debugfs -w -f /tmp/tmpwepj27fu/debugfs.cmd /tmp/tmpwepj27fu/partition.img 
+debugfs: mkdir /etc
+debugfs: sif /etc mode 040755
+debugfs: mkdir /etc/meridian
+debugfs: sif /etc/meridian mode 040755
+debugfs: write /tmp/tmpwepj27fu/payload /etc/meridian/motd
+Allocated inode: 14
+debugfs: sif /etc/meridian/motd mode 0100644
+debugfs: sif /etc/meridian/motd uid 70234
+debugfs: sif /etc/meridian/motd gid 80000
+debugfs 1.47.2 (1-Jan-2025)
+
++ e2fsck -fn /tmp/tmpwepj27fu/partition.img 
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/tmpwepj27fu/partition.img: 14/4096 files (0.0% non-contiguous), 268/4096 blocks
+e2fsck 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat / /tmp/tmpwepj27fu/partition.img 
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x499aad73
+EXTENTS:
+(0):260
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc /tmp/tmpwepj27fu/partition.img 
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x9bc041ba
+EXTENTS:
+(0):265
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian /tmp/tmpwepj27fu/partition.img 
+Inode: 13   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x760319bd
+EXTENTS:
+(0):266
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/motd /tmp/tmpwepj27fu/partition.img 
+Inode: 14   Type: regular    Mode:  0644   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 7
+File ACL: 0
+Links: 1   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x4ad47622
+EXTENTS:
+(0):267
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R dump /etc/meridian/motd /tmp/tmpwepj27fu/out /tmp/tmpwepj27fu/partition.img 
+debugfs 1.47.2 (1-Jan-2025)
+
+Fixture ok layout {'/': (2, 260), '/etc': (12, 265), '/etc/meridian': (13, 266), '/etc/meridian/motd': (14, 267)} sha256 ca950dc4dc87c3532632daf00bb7935baf2fc2b01127e66313c20c8388e71cc6
+PASS /etc/meridian/motd 0 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 0)]
+PASS /etc/meridian/motd 1 fault at read None []
+PASS /etc/meridian/mot 7 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 0)]
+PASS /ETC/meridian/motd 7 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 0)]
+PASS /etc/meridian/motd/any 2 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3)]
+PASS /etc/meridian 2 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3)]
+PASS b'' 1 fault at read None []
+PASS b'/' 1 fault at read None []
+PASS b'etc/meridian/motd' 1 fault at read None []
+PASS b'//a/b' 1 fault at read None []
+PASS b'/a//b' 1 fault at read None []
+PASS b'/a/b/' 1 fault at read None []
+PASS b'/.' 1 fault at read None []
+PASS b'/a/../b' 1 fault at read None []
+PASS b'/a/./b' 1 fault at read None []
+PASS b'/a/..' 1 fault at read None []
+PASS b'/..' 1 fault at read None []
+PASS b'/a/\x00b' 1 fault at read None []
+PASS b'/a/\xffb' 1 fault at read None []
+PASS b'/a/b c' 1 fault at read None []
+PASS b'/a/b\n' 1 fault at read None []
+PASS b'/a/\\x' 1 fault at read None []
+PASS b'/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' 1 fault at read None []
+PASS b'/a/b/c/d/e/f' 1 fault at read None []
+PASS /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 7 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 0)]
+PASS /etc/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 7 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 0)]
++ debugfs -w -f /tmp/tmpiokg18xu/debugfs.cmd /tmp/tmpiokg18xu/partition.img 
+debugfs: mkdir /etc
+debugfs: sif /etc mode 040750
+debugfs: mkdir /etc/meridian
+debugfs: sif /etc/meridian mode 040755
+debugfs: write /tmp/tmpiokg18xu/payload /etc/meridian/motd
+Allocated inode: 14
+debugfs: sif /etc/meridian/motd mode 0100644
+debugfs: sif /etc/meridian/motd uid 70234
+debugfs: sif /etc/meridian/motd gid 80000
+debugfs 1.47.2 (1-Jan-2025)
+
++ e2fsck -fn /tmp/tmpiokg18xu/partition.img 
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/tmpiokg18xu/partition.img: 14/4096 files (0.0% non-contiguous), 268/4096 blocks
+e2fsck 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat / /tmp/tmpiokg18xu/partition.img 
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x499aad73
+EXTENTS:
+(0):260
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc /tmp/tmpiokg18xu/partition.img 
+Inode: 12   Type: directory    Mode:  0750   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x3b804a9d
+EXTENTS:
+(0):265
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian /tmp/tmpiokg18xu/partition.img 
+Inode: 13   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x760319bd
+EXTENTS:
+(0):266
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/motd /tmp/tmpiokg18xu/partition.img 
+Inode: 14   Type: regular    Mode:  0644   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 7
+File ACL: 0
+Links: 1   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x4ad47622
+EXTENTS:
+(0):267
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R dump /etc/meridian/motd /tmp/tmpiokg18xu/out /tmp/tmpiokg18xu/partition.img 
+debugfs 1.47.2 (1-Jan-2025)
+
+Fixture private-1 layout {'/': (2, 260), '/etc': (12, 265), '/etc/meridian': (13, 266), '/etc/meridian/motd': (14, 267)} sha256 fc91e1f89810cb63b8452f0f8a2266892ec37dc246d9d2143a2d7c168c03f085
+PASS /etc/meridian/motd 8 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 0)]
+PASS /etc/any 8 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 0)]
++ debugfs -w -f /tmp/tmptmvi34vz/debugfs.cmd /tmp/tmptmvi34vz/partition.img 
+debugfs: mkdir /etc
+debugfs: sif /etc mode 040755
+debugfs: mkdir /etc/meridian
+debugfs: sif /etc/meridian mode 040750
+debugfs: write /tmp/tmptmvi34vz/payload /etc/meridian/motd
+Allocated inode: 14
+debugfs: sif /etc/meridian/motd mode 0100644
+debugfs: sif /etc/meridian/motd uid 70234
+debugfs: sif /etc/meridian/motd gid 80000
+debugfs 1.47.2 (1-Jan-2025)
+
++ e2fsck -fn /tmp/tmptmvi34vz/partition.img 
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/tmptmvi34vz/partition.img: 14/4096 files (0.0% non-contiguous), 268/4096 blocks
+e2fsck 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat / /tmp/tmptmvi34vz/partition.img 
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x499aad73
+EXTENTS:
+(0):260
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc /tmp/tmptmvi34vz/partition.img 
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x9bc041ba
+EXTENTS:
+(0):265
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian /tmp/tmptmvi34vz/partition.img 
+Inode: 13   Type: directory    Mode:  0750   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0xd643129a
+EXTENTS:
+(0):266
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/motd /tmp/tmptmvi34vz/partition.img 
+Inode: 14   Type: regular    Mode:  0644   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 7
+File ACL: 0
+Links: 1   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x4ad47622
+EXTENTS:
+(0):267
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R dump /etc/meridian/motd /tmp/tmptmvi34vz/out /tmp/tmptmvi34vz/partition.img 
+debugfs 1.47.2 (1-Jan-2025)
+
+Fixture private-2 layout {'/': (2, 260), '/etc': (12, 265), '/etc/meridian': (13, 266), '/etc/meridian/motd': (14, 267)} sha256 095b4890c643825ae2e113be4acab5f3d02c851aed2773239543366b20637a57
+PASS /etc/meridian/motd 8 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 0)]
+PASS /etc/meridian/any 8 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 0)]
++ debugfs -w -f /tmp/tmpy3ta6kbf/debugfs.cmd /tmp/tmpy3ta6kbf/partition.img 
+debugfs: mkdir /etc
+debugfs: sif /etc mode 040755
+debugfs: mkdir /etc/meridian
+debugfs: sif /etc/meridian mode 040755
+debugfs: write /tmp/tmpy3ta6kbf/payload /etc/meridian/motd
+Allocated inode: 14
+debugfs: sif /etc/meridian/motd mode 0100640
+debugfs: sif /etc/meridian/motd uid 70234
+debugfs: sif /etc/meridian/motd gid 80000
+debugfs 1.47.2 (1-Jan-2025)
+
++ e2fsck -fn /tmp/tmpy3ta6kbf/partition.img 
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/tmpy3ta6kbf/partition.img: 14/4096 files (0.0% non-contiguous), 268/4096 blocks
+e2fsck 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat / /tmp/tmpy3ta6kbf/partition.img 
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x499aad73
+EXTENTS:
+(0):260
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc /tmp/tmpy3ta6kbf/partition.img 
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x9bc041ba
+EXTENTS:
+(0):265
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian /tmp/tmpy3ta6kbf/partition.img 
+Inode: 13   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x760319bd
+EXTENTS:
+(0):266
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/motd /tmp/tmpy3ta6kbf/partition.img 
+Inode: 14   Type: regular    Mode:  0640   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 7
+File ACL: 0
+Links: 1   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x362507a1
+EXTENTS:
+(0):267
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R dump /etc/meridian/motd /tmp/tmpy3ta6kbf/out /tmp/tmpy3ta6kbf/partition.img 
+debugfs 1.47.2 (1-Jan-2025)
+
+Fixture private-leaf layout {'/': (2, 260), '/etc': (12, 265), '/etc/meridian': (13, 266), '/etc/meridian/motd': (14, 267)} sha256 1484ff1d02c4b63286caf15b95c4d95bfe3a7dbed7bfaa8420bc2e0d0da60bca
+PASS /etc/meridian/motd 8 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 0)]
++ debugfs -w -f /tmp/tmpmvxgjy5a/debugfs.cmd /tmp/tmpmvxgjy5a/partition.img 
+debugfs: mkdir /etc
+debugfs: sif /etc mode 040755
+debugfs: symlink /etc/meridian /lost+found
+debugfs 1.47.2 (1-Jan-2025)
+
++ e2fsck -fn /tmp/tmpmvxgjy5a/partition.img 
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/tmpmvxgjy5a/partition.img: 13/4096 files (0.0% non-contiguous), 266/4096 blocks
+e2fsck 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat / /tmp/tmpmvxgjy5a/partition.img 
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x499aad73
+EXTENTS:
+(0):260
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc /tmp/tmpmvxgjy5a/partition.img 
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0xebecefe5
+EXTENTS:
+(0):265
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian /tmp/tmpmvxgjy5a/partition.img 
+Inode: 13   Type: symlink    Mode:  0777   Flags: 0x0
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 11
+File ACL: 0
+Links: 1   Blockcount: 0
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0xe6b5fbe5
+Fast link dest: "/lost+found"
+debugfs 1.47.2 (1-Jan-2025)
+
+Fixture mid-symlink layout {'/': (2, 260), '/etc': (12, 265), '/etc/meridian': (13, None)} sha256 79e5a05dca6bbe317549e33b7def4d2ee4c39cb7f9a7a23ca913248ed145b81f
+PASS /etc/meridian/motd 2 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3)]
++ debugfs -w -f /tmp/tmpqeo8aydf/debugfs.cmd /tmp/tmpqeo8aydf/partition.img 
+debugfs: mkdir /etc
+debugfs: sif /etc mode 040755
+debugfs: mkdir /etc/meridian
+debugfs: sif /etc/meridian mode 040755
+debugfs: symlink /etc/meridian/motd /lost+found
+debugfs 1.47.2 (1-Jan-2025)
+
++ e2fsck -fn /tmp/tmpqeo8aydf/partition.img 
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/tmpqeo8aydf/partition.img: 14/4096 files (0.0% non-contiguous), 267/4096 blocks
+e2fsck 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat / /tmp/tmpqeo8aydf/partition.img 
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x499aad73
+EXTENTS:
+(0):260
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc /tmp/tmpqeo8aydf/partition.img 
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x9bc041ba
+EXTENTS:
+(0):265
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian /tmp/tmpqeo8aydf/partition.img 
+Inode: 13   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x760319bd
+EXTENTS:
+(0):266
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/motd /tmp/tmpqeo8aydf/partition.img 
+Inode: 14   Type: symlink    Mode:  0777   Flags: 0x0
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 11
+File ACL: 0
+Links: 1   Blockcount: 0
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0xcf60b537
+Fast link dest: "/lost+found"
+debugfs 1.47.2 (1-Jan-2025)
+
+Fixture leaf-symlink layout {'/': (2, 260), '/etc': (12, 265), '/etc/meridian': (13, 266), '/etc/meridian/motd': (14, None)} sha256 79a18404ef9530341be29e7e1cc8095411715206365e2d16cfd8010ced9cd3c6
+PASS /etc/meridian/motd 2 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3)]
++ debugfs -w -f /tmp/tmp2cswftbl/debugfs.cmd /tmp/tmp2cswftbl/partition.img 
+debugfs: mkdir /etc
+debugfs: sif /etc mode 040755
+debugfs: mkdir /etc/meridian
+debugfs: sif /etc/meridian mode 040755
+debugfs: mkdir /etc/meridian/motd
+debugfs 1.47.2 (1-Jan-2025)
+
++ e2fsck -fn /tmp/tmp2cswftbl/partition.img 
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/tmp2cswftbl/partition.img: 14/4096 files (0.0% non-contiguous), 268/4096 blocks
+e2fsck 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat / /tmp/tmp2cswftbl/partition.img 
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x499aad73
+EXTENTS:
+(0):260
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc /tmp/tmp2cswftbl/partition.img 
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x9bc041ba
+EXTENTS:
+(0):265
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian /tmp/tmp2cswftbl/partition.img 
+Inode: 13   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x062fb7e2
+EXTENTS:
+(0):266
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/motd /tmp/tmp2cswftbl/partition.img 
+Inode: 14   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x231dec9d
+EXTENTS:
+(0):267
+debugfs 1.47.2 (1-Jan-2025)
+
+Fixture leaf-dir layout {'/': (2, 260), '/etc': (12, 265), '/etc/meridian': (13, 266), '/etc/meridian/motd': (14, 267)} sha256 36c89b7d882a5a850f599ac11b1e4a08f681964d4f6a1328af0fc033a8e09853
+PASS /etc/meridian/motd 2 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3)]
++ debugfs -w -f /tmp/tmp28a0hudy/debugfs.cmd /tmp/tmp28a0hudy/partition.img 
+debugfs: mkdir /etc
+debugfs: sif /etc mode 040755
+debugfs: mkdir /etc/meridian
+debugfs: sif /etc/meridian mode 040755
+debugfs: write /tmp/tmp28a0hudy/payload /etc/meridian/motd
+Allocated inode: 14
+debugfs: sif /etc/meridian/motd mode 0100644
+debugfs: sif /etc/meridian/motd uid 70234
+debugfs: sif /etc/meridian/motd gid 80000
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p00
+Allocated inode: 15
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p01
+Allocated inode: 16
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p02
+Allocated inode: 17
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p03
+Allocated inode: 18
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p04
+Allocated inode: 19
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p05
+Allocated inode: 20
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p06
+Allocated inode: 21
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p07
+Allocated inode: 22
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p08
+Allocated inode: 23
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p09
+Allocated inode: 24
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p10
+Allocated inode: 25
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p11
+Allocated inode: 26
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p12
+Allocated inode: 27
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p13
+Allocated inode: 28
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p14
+Allocated inode: 29
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p15
+Allocated inode: 30
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p16
+Allocated inode: 31
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p17
+Allocated inode: 32
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p18
+Allocated inode: 33
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p19
+Allocated inode: 34
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p20
+Allocated inode: 35
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p21
+Allocated inode: 36
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p22
+Allocated inode: 37
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p23
+Allocated inode: 38
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p24
+Allocated inode: 39
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p25
+Allocated inode: 40
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p26
+Allocated inode: 41
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p27
+Allocated inode: 42
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p28
+Allocated inode: 43
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p29
+Allocated inode: 44
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p30
+Allocated inode: 45
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p31
+Allocated inode: 46
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p32
+Allocated inode: 47
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p33
+Allocated inode: 48
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p34
+Allocated inode: 49
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p35
+Allocated inode: 50
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p36
+Allocated inode: 51
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p37
+Allocated inode: 52
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p38
+Allocated inode: 53
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p39
+Allocated inode: 54
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p40
+Allocated inode: 55
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p41
+Allocated inode: 56
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p42
+Allocated inode: 57
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p43
+Allocated inode: 58
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p44
+Allocated inode: 59
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p45
+Allocated inode: 60
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p46
+Allocated inode: 61
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p47
+Allocated inode: 62
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p48
+Allocated inode: 63
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p49
+Allocated inode: 64
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p50
+Allocated inode: 65
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p51
+Allocated inode: 66
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p52
+Allocated inode: 67
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p53
+Allocated inode: 68
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p54
+Allocated inode: 69
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p55
+Allocated inode: 70
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p56
+Allocated inode: 71
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p57
+Allocated inode: 72
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p58
+Allocated inode: 73
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p59
+Allocated inode: 74
+debugfs: write /tmp/tmp28a0hudy/empty /etc/meridian/p60
+Allocated inode: 75
+debugfs 1.47.2 (1-Jan-2025)
+
++ e2fsck -fn /tmp/tmp28a0hudy/partition.img 
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/tmp28a0hudy/partition.img: 75/4096 files (0.0% non-contiguous), 268/4096 blocks
+e2fsck 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat / /tmp/tmp28a0hudy/partition.img 
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x499aad73
+EXTENTS:
+(0):260
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc /tmp/tmp28a0hudy/partition.img 
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x9bc041ba
+EXTENTS:
+(0):265
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian /tmp/tmp28a0hudy/partition.img 
+Inode: 13   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x760319bd
+EXTENTS:
+(0):266
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/motd /tmp/tmp28a0hudy/partition.img 
+Inode: 14   Type: regular    Mode:  0644   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 7
+File ACL: 0
+Links: 1   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x4ad47622
+EXTENTS:
+(0):267
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R dump /etc/meridian/motd /tmp/tmp28a0hudy/out /tmp/tmp28a0hudy/partition.img 
+debugfs 1.47.2 (1-Jan-2025)
+
+Fixture dir-cap layout {'/': (2, 260), '/etc': (12, 265), '/etc/meridian': (13, 266), '/etc/meridian/motd': (14, 267)} sha256 92168dac44b48a402fbb6b590b42db72240ef22e207e297fe291283b78348245
+PASS /etc/meridian/motd 0 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 0)]
++ debugfs -w -f /tmp/tmpwgx3slng/debugfs.cmd /tmp/tmpwgx3slng/partition.img 
+debugfs: mkdir /etc
+debugfs: sif /etc mode 040755
+debugfs: mkdir /etc/meridian
+debugfs: sif /etc/meridian mode 040755
+debugfs: write /tmp/tmpwgx3slng/payload /etc/meridian/motd
+Allocated inode: 14
+debugfs: sif /etc/meridian/motd mode 0100644
+debugfs: sif /etc/meridian/motd uid 70234
+debugfs: sif /etc/meridian/motd gid 80000
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p00
+Allocated inode: 15
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p01
+Allocated inode: 16
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p02
+Allocated inode: 17
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p03
+Allocated inode: 18
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p04
+Allocated inode: 19
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p05
+Allocated inode: 20
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p06
+Allocated inode: 21
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p07
+Allocated inode: 22
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p08
+Allocated inode: 23
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p09
+Allocated inode: 24
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p10
+Allocated inode: 25
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p11
+Allocated inode: 26
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p12
+Allocated inode: 27
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p13
+Allocated inode: 28
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p14
+Allocated inode: 29
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p15
+Allocated inode: 30
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p16
+Allocated inode: 31
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p17
+Allocated inode: 32
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p18
+Allocated inode: 33
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p19
+Allocated inode: 34
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p20
+Allocated inode: 35
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p21
+Allocated inode: 36
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p22
+Allocated inode: 37
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p23
+Allocated inode: 38
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p24
+Allocated inode: 39
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p25
+Allocated inode: 40
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p26
+Allocated inode: 41
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p27
+Allocated inode: 42
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p28
+Allocated inode: 43
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p29
+Allocated inode: 44
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p30
+Allocated inode: 45
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p31
+Allocated inode: 46
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p32
+Allocated inode: 47
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p33
+Allocated inode: 48
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p34
+Allocated inode: 49
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p35
+Allocated inode: 50
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p36
+Allocated inode: 51
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p37
+Allocated inode: 52
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p38
+Allocated inode: 53
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p39
+Allocated inode: 54
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p40
+Allocated inode: 55
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p41
+Allocated inode: 56
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p42
+Allocated inode: 57
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p43
+Allocated inode: 58
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p44
+Allocated inode: 59
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p45
+Allocated inode: 60
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p46
+Allocated inode: 61
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p47
+Allocated inode: 62
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p48
+Allocated inode: 63
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p49
+Allocated inode: 64
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p50
+Allocated inode: 65
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p51
+Allocated inode: 66
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p52
+Allocated inode: 67
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p53
+Allocated inode: 68
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p54
+Allocated inode: 69
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p55
+Allocated inode: 70
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p56
+Allocated inode: 71
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p57
+Allocated inode: 72
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p58
+Allocated inode: 73
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p59
+Allocated inode: 74
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p60
+Allocated inode: 75
+debugfs: write /tmp/tmpwgx3slng/empty /etc/meridian/p61
+Allocated inode: 76
+debugfs 1.47.2 (1-Jan-2025)
+
++ e2fsck -fn /tmp/tmpwgx3slng/partition.img 
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/tmpwgx3slng/partition.img: 76/4096 files (0.0% non-contiguous), 268/4096 blocks
+e2fsck 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat / /tmp/tmpwgx3slng/partition.img 
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x499aad73
+EXTENTS:
+(0):260
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc /tmp/tmpwgx3slng/partition.img 
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x9bc041ba
+EXTENTS:
+(0):265
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian /tmp/tmpwgx3slng/partition.img 
+Inode: 13   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x760319bd
+EXTENTS:
+(0):266
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/motd /tmp/tmpwgx3slng/partition.img 
+Inode: 14   Type: regular    Mode:  0644   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 7
+File ACL: 0
+Links: 1   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x4ad47622
+EXTENTS:
+(0):267
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R dump /etc/meridian/motd /tmp/tmpwgx3slng/out /tmp/tmpwgx3slng/partition.img 
+debugfs 1.47.2 (1-Jan-2025)
+
+Fixture dir-over layout {'/': (2, 260), '/etc': (12, 265), '/etc/meridian': (13, 266), '/etc/meridian/motd': (14, 267)} sha256 d9b0663ea284c829a0999e9ee9670feb539fc6456d502e56d46888344ab6efa4
+PASS /etc/meridian/motd 2 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2)]
+PASS /etc/meridian/motd 2 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4)]
+PASS /etc/meridian/motd 4 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4)]
+PASS /etc/meridian/motd 5 fault at read None [(0, 0), (1, 0)]
++ debugfs -w -f /tmp/tmp8gaj57w8/debugfs.cmd /tmp/tmp8gaj57w8/partition.img 
+debugfs: mkdir /etc
+debugfs: sif /etc mode 040755
+debugfs: mkdir /etc/meridian
+debugfs: sif /etc/meridian mode 040755
+debugfs: mkdir /etc/meridian/boot
+debugfs: sif /etc/meridian/boot mode 040755
+debugfs: mkdir /etc/meridian/boot/profile
+debugfs: sif /etc/meridian/boot/profile mode 040755
+debugfs: write /tmp/tmp8gaj57w8/payload /etc/meridian/boot/profile/motd
+Allocated inode: 16
+debugfs: sif /etc/meridian/boot/profile/motd mode 0100644
+debugfs: sif /etc/meridian/boot/profile/motd uid 70234
+debugfs: sif /etc/meridian/boot/profile/motd gid 80000
+debugfs 1.47.2 (1-Jan-2025)
+
++ e2fsck -fn /tmp/tmp8gaj57w8/partition.img 
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/tmp/tmp8gaj57w8/partition.img: 16/4096 files (0.0% non-contiguous), 270/4096 blocks
+e2fsck 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat / /tmp/tmp8gaj57w8/partition.img 
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x499aad73
+EXTENTS:
+(0):260
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc /tmp/tmp8gaj57w8/partition.img 
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x9bc041ba
+EXTENTS:
+(0):265
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian /tmp/tmp8gaj57w8/partition.img 
+Inode: 13   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x062fb7e2
+EXTENTS:
+(0):266
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/boot /tmp/tmp8gaj57w8/partition.img 
+Inode: 14   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x533142c2
+EXTENTS:
+(0):267
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/boot/profile /tmp/tmp8gaj57w8/partition.img 
+Inode: 15   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x483083fc
+EXTENTS:
+(0):268
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R stat /etc/meridian/boot/profile/motd /tmp/tmp8gaj57w8/partition.img 
+Inode: 16   Type: regular    Mode:  0644   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User: 70234   Group: 80000   Project:     0   Size: 7
+File ACL: 0
+Links: 1   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ atime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+ mtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+crtime: 0x6b2b2b20:00000000 -- Wed Dec 23 02:00:00 2026
+Size of extra inode fields: 32
+Inode checksum: 0x5d6d053a
+EXTENTS:
+(0):269
+debugfs 1.47.2 (1-Jan-2025)
+
++ debugfs -R dump /etc/meridian/boot/profile/motd /tmp/tmp8gaj57w8/out /tmp/tmp8gaj57w8/partition.img 
+debugfs 1.47.2 (1-Jan-2025)
+
+Fixture deep layout {'/': (2, 260), '/etc': (12, 265), '/etc/meridian': (13, 266), '/etc/meridian/boot': (14, 267), '/etc/meridian/boot/profile': (15, 268), '/etc/meridian/boot/profile/motd': (16, 269)} sha256 f6d1dc6e936166047995607792c61c5c0fae8819ce4d2b7295004e3da88f634f
+PASS /etc/meridian/boot/profile/motd 0 fault at read None [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 3), (0, 4), (0, 2), (0, 268), (0, 3), (0, 4), (0, 2), (0, 269), (0, 0)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 1 [(0, 0)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 2 [(0, 0), (0, 1)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 3 [(0, 0), (0, 1), (0, 4)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 4 [(0, 0), (0, 1), (0, 4), (0, 2)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 5 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 6 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 7 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 8 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 9 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 10 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 11 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 12 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 13 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 14 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 15 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 16 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 17 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 18 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 3)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 19 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 3), (0, 4)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 20 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 3), (0, 4), (0, 2)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 21 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 3), (0, 4), (0, 2), (0, 268)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 22 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 3), (0, 4), (0, 2), (0, 268), (0, 3)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 23 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 3), (0, 4), (0, 2), (0, 268), (0, 3), (0, 4)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 24 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 3), (0, 4), (0, 2), (0, 268), (0, 3), (0, 4), (0, 2)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 25 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 3), (0, 4), (0, 2), (0, 268), (0, 3), (0, 4), (0, 2), (0, 269)]
+PASS /etc/meridian/boot/profile/motd 6 fault at read 26 [(0, 0), (0, 1), (0, 4), (0, 2), (0, 260), (0, 3), (0, 4), (0, 2), (0, 265), (0, 3), (0, 4), (0, 2), (0, 266), (0, 3), (0, 4), (0, 2), (0, 267), (0, 3), (0, 4), (0, 2), (0, 268), (0, 3), (0, 4), (0, 2), (0, 269), (0, 0)]
+PASS 76 responses including 26 separate max-depth I/O faults

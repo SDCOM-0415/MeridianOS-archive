@@ -1,0 +1,9 @@
+PASS base-stock 16.714 s
+STATUS base-stock {'status': 'running', 'running': True}
+PASS candidate-stock 8.149 s
+STATUS candidate-stock {'status': 'running', 'running': True}
+PASS base-live 10.107 s
+STATUS base-live {'status': 'running', 'running': True}
+PASS candidate-live 10.507 s
+STATUS candidate-live {'status': 'running', 'running': True}
+comparison_exit=0
