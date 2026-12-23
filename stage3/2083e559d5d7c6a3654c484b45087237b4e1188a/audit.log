@@ -1,0 +1,11 @@
+PASS clean source, 3 builds, 18 local hash rechecks, 4 TCG cold boot/reset smoke runs
+PASS default: 32 TCG Q35 boots, matched messages/firmware/CR3/trace/fixture/exit
+PASS both: 8 TCG Q35 boots, matched messages/firmware/CR3/trace/fixture/exit
+PASS minimal: 6 TCG Q35 boots, matched messages/firmware/CR3/trace/fixture/exit
+PASS totals: {'blocked': 28, 'boots': 46, 'direct': 18, 'disabled': 10, 'fake': 2, 'fixtures': 42, 'iso': 4, 'mapped': 12, 'monitor': 24, 'reads': 40, 'roundtrip': 10, 'shutdown': 40}
+PASS 40 VT-d model reads in 10 boots, 0 VT-d writes and 0 AMD-Vi MMIO events; 2 extra read-only pages with no model are not evidence of zero probing
+PASS SeaBIOS physical tables: plain RSDT 0xffe2386 ['FACP', 'APIC', 'HPET', 'MCFG', 'WAET']
+PASS SeaBIOS physical tables: acpi-off RSDT 0xfffe360 ['FACP', 'SSDT', 'APIC', 'HPET', 'MCFG']
+PASS SeaBIOS physical tables: intel RSDT 0xffe23fe ['FACP', 'APIC', 'HPET', 'MCFG', 'DMAR', 'WAET']
+PASS host-only profiles x231 + exact buffers x2130 (regular and C ASan/UBSan); old suites and failed attempts retained
+PASS 98 archived PNGs: {(1024, 768): 52, (1280, 800): 46}

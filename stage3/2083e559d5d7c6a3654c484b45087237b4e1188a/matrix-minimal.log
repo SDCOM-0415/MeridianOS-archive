@@ -1,0 +1,6 @@
+PASS minimal bios:plain TCG (1024, 768): IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none; RO-UC-PTE=0 VT-d read events=0 writes=0; QMP quit (no tested power backend)
+PASS minimal uefi:plain TCG (1280, 800): IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none; RO-UC-PTE=0 VT-d read events=0 writes=0; QMP quit (no tested power backend)
+PASS minimal bios:intel TCG (1024, 768): IOMMU: ACPI=DMAR translation=disabled direct=allowed isolation=none; RO-UC-PTE=1 VT-d read events=4 writes=0; QMP quit (no tested power backend)
+PASS minimal uefi:intel TCG (1280, 800): IOMMU: ACPI=DMAR translation=disabled direct=allowed isolation=none; RO-UC-PTE=1 VT-d read events=4 writes=0; QMP quit (no tested power backend)
+PASS minimal bios:malformed TCG (1024, 768): IOMMU: ACPI=DMAR translation=unverified direct=blocked isolation=none; RO-UC-PTE=0 VT-d read events=0 writes=0; QMP quit (no tested power backend)
+PASS minimal uefi:malformed TCG (1280, 800): IOMMU: ACPI=DMAR translation=unverified direct=blocked isolation=none; RO-UC-PTE=0 VT-d read events=0 writes=0; QMP quit (no tested power backend)

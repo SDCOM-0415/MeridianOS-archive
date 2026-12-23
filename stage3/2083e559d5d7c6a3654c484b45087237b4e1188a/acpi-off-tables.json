@@ -1,0 +1,63 @@
+[
+  {
+    "rsdp": "0xf52c0",
+    "revision": 0,
+    "checksum": 0,
+    "root": {
+      "address": "0xfffe360",
+      "signature": "RSDT",
+      "length": 56,
+      "revision": 1,
+      "OEM": "BOCHS",
+      "table-id": "BXPCRSDT",
+      "checksum": 0
+    },
+    "children": [
+      {
+        "address": "0xfffff80",
+        "signature": "FACP",
+        "length": 116,
+        "revision": 1,
+        "OEM": "BOCHS",
+        "table-id": "BXPCFACP",
+        "checksum": 0
+      },
+      {
+        "address": "0xffff700",
+        "signature": "SSDT",
+        "length": 2107,
+        "revision": 1,
+        "OEM": "BOCHS",
+        "table-id": "BXPCSSDT",
+        "checksum": 0
+      },
+      {
+        "address": "0xffff610",
+        "signature": "APIC",
+        "length": 120,
+        "revision": 1,
+        "OEM": "BOCHS",
+        "table-id": "BXPCAPIC",
+        "checksum": 0
+      },
+      {
+        "address": "0xffff5d0",
+        "signature": "HPET",
+        "length": 56,
+        "revision": 1,
+        "OEM": "BOCHS",
+        "table-id": "BXPCHPET",
+        "checksum": 0
+      },
+      {
+        "address": "0xffff590",
+        "signature": "MCFG",
+        "length": 60,
+        "revision": 1,
+        "OEM": "BOCHS",
+        "table-id": "BXPCMCFG",
+        "checksum": 0
+      }
+    ]
+  }
+]
