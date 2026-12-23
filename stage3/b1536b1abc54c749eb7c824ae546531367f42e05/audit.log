@@ -1,0 +1,9 @@
+PASS bios live [63960, 63960] zero disk write/flush and actual QMP frames
+PASS bios view-cut None zero disk write/flush and actual QMP frames
+PASS bios object-cut None zero disk write/flush and actual QMP frames
+PASS bios no-nx None zero disk write/flush and actual QMP frames
+PASS uefi live [51905, 51905] zero disk write/flush and actual QMP frames
+PASS uefi view-cut None zero disk write/flush and actual QMP frames
+PASS uefi object-cut None zero disk write/flush and actual QMP frames
+PASS uefi no-nx None zero disk write/flush and actual QMP frames
+PASS exact source, live/retired reader distinction, real dual-firmware page recovery and 58 actual screenshots
