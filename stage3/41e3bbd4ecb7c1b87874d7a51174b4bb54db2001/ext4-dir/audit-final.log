@@ -1,0 +1,9 @@
+PASS bios-ahci 296 assertions; source image restored/unchanged; frozen snapshot iteration no I/O
+PASS bios-bad-type 197 assertions; source image restored/unchanged; frozen snapshot iteration no I/O
+PASS bios-read-fault 197 assertions; source image restored/unchanged; frozen snapshot iteration no I/O
+PASS bios-virtio 296 assertions; source image restored/unchanged; frozen snapshot iteration no I/O
+PASS uefi-ahci 296 assertions; source image restored/unchanged; frozen snapshot iteration no I/O
+PASS uefi-bad-type 197 assertions; source image restored/unchanged; frozen snapshot iteration no I/O
+PASS uefi-read-fault 197 assertions; source image restored/unchanged; frozen snapshot iteration no I/O
+PASS uefi-virtio 296 assertions; source image restored/unchanged; frozen snapshot iteration no I/O
+PASS independent QMP audit: {'bios': 4, 'checks': 1972, 'uefi': 4}
