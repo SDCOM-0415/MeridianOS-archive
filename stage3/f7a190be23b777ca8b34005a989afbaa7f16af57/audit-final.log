@@ -1,0 +1,13 @@
+PASS final clean default/cut all/check/iso/usb; Live payload 1012736 bytes; BIOS headroom 18944
+PASS bios 611 pool assertions; held-lock FAIL-STOP
+PASS bios-default-iso actual unmodified TCG cold-boot, TTY and zero writes
+PASS bios-default-usb actual unmodified TCG cold-boot, TTY and zero writes
+PASS bios-installer-cut-iso actual unmodified TCG cold-boot, TTY and zero writes
+PASS bios-installer-cut-usb actual unmodified TCG cold-boot, TTY and zero writes
+PASS uefi 611 pool assertions; held-lock FAIL-STOP
+PASS uefi-default-iso actual unmodified TCG cold-boot, TTY and zero writes
+PASS uefi-default-usb actual unmodified TCG cold-boot, TTY and zero writes
+PASS uefi-installer-cut-iso actual unmodified TCG cold-boot, TTY and zero writes
+PASS uefi-installer-cut-usb actual unmodified TCG cold-boot, TTY and zero writes
+PASS 1222 final pool assertions, 2 expected fail-stop boots, 8 actual Live boots and 2 stock smoke
+KEEP S3-SCHED-3 unchecked: abandoning a lock still halts; not automatic recovery
