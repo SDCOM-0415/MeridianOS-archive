@@ -1,0 +1,10 @@
+PASS bios ok: read offsets [0, 28, 28, 0], writes 0, PTE 0x80000000fed90039 -> 0, identity absent, remaps 512 free=[64413, 64412, 64412], translation=disabled direct=allowed
+PASS uefi ok: read offsets [0, 28, 28, 0], writes 0, PTE 0x80000000fed90039 -> 0, identity absent, remaps 512 free=[52438, 52437, 52437], translation=disabled direct=allowed
+PASS bios mismatch: read offsets [0, 28, 28], writes 0, PTE 0x80000000fed90039 -> 0, identity absent, remaps 512 free=[64413, 64412, 64412], translation=unverified direct=blocked
+PASS uefi mismatch: read offsets [0, 28, 28], writes 0, PTE 0x80000000fed90039 -> 0, identity absent, remaps 512 free=[52438, 52437, 52437], translation=unverified direct=blocked
+PASS bios no-nx: read offsets [0, 28, 28, 0], writes 0, PTE 0xfed90039 -> 0, identity absent, remaps 512 free=[64413, 64412, 64412], translation=disabled direct=allowed
+PASS uefi no-nx: read offsets [0, 28, 28, 0], writes 0, PTE 0xfed90039 -> 0, identity absent, remaps 512 free=[52438, 52437, 52437], translation=disabled direct=allowed
+PASS bios absent: read offsets [], writes 0, PTE 0x80000000fed90039 -> 0, identity absent, remaps 512 free=[64413, 64412, 64412], translation=unverified direct=blocked
+PASS uefi absent: read offsets [], writes 0, PTE 0x80000000fed90039 -> 0, identity absent, remaps 512 free=[52438, 52437, 52437], translation=unverified direct=blocked
+PASS bios retired-fault: read offsets [0, 28, 28, 0], writes 0, PTE 0x80000000fed90039 -> 0, identity absent, expected #PF
+PASS uefi retired-fault: read offsets [0, 28, 28, 0], writes 0, PTE 0x80000000fed90039 -> 0, identity absent, expected #PF

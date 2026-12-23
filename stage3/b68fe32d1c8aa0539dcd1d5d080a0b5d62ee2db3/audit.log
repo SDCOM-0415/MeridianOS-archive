@@ -1,0 +1,5 @@
+PASS 3 clean builds and 18 image checks; before first driver, scheduler -> IOMMU -> disk; 2 invlpg sites per profile; 4 dual-firmware smoke cases
+PASS untouched matrix: {'blocked': 28, 'boots': 48, 'device_reads': 48, 'direct': 20, 'real': 12, 'released': 14} 0 VT-d writes, post-boot high VA and identity both absent
+PASS separate probe, 3+ CR3 walks per guest: {'boots': 10, 'expected_pf': 2, 'reads': 30, 'remaps': 4096, 'tty': 8} 0 VT-d writes
+PASS host matrix, 65,536 cycles per NX mode per build (normal and C ASan/UBSan); six preliminary boots retained
+PASS 112 final plus six preliminary unmodified QMP captures: {(1024, 768): 59, (1280, 800): 59}
