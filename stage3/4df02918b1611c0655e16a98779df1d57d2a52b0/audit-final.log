@@ -1,0 +1,6 @@
+PASS exact clean stock and cut all/check/iso/usb; stock Live 1018880/1031680, headroom 12800 B; cut 458752 B
+PASS 20000 host lifecycles, 245891 checks, last generation exhausted; first errors retained
+PASS bios: 202 fixture checks; plain/mixed/guard fail-stop before repair; 1 stock smoke and 4 unmodified Live boots
+PASS uefi: 202 fixture checks; plain/mixed/guard fail-stop before repair; 1 stock smoke and 4 unmodified Live boots
+PASS 8 actual stock/cut ISO/USB cold boots and 2 original smoke; guest I/O checks and unchanged disk digests
+KEEP S3-SCHED-3 unchecked; trusted opt-in coordinated exit only, no general fault recovery
