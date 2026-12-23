@@ -1,0 +1,8 @@
+PASS clean exact all/check, default ISO/USB, Live PE 1013760 B with 17920 B headroom
+PASS bios 47 assertions; COM1 and PS/2 while both workers busy; elapsed worker samples survive join
+PASS bios iso unmodified Live cold boot and TTY; zero writes/flush
+PASS bios usb unmodified Live cold boot and TTY; zero writes/flush
+PASS uefi 47 assertions; COM1 and PS/2 while both workers busy; elapsed worker samples survive join
+PASS uefi iso unmodified Live cold boot and TTY; zero writes/flush
+PASS uefi usb unmodified Live cold boot and TTY; zero writes/flush
+PASS 2 intrusive fixture boots, 2 stock smoke, 4 stock Live, 94 scheduler assertions
