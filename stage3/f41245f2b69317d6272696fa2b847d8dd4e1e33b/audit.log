@@ -1,0 +1,7 @@
+PASS bios live 9 unchanged media, zero disk writes/flush, actual QMP frames
+PASS bios rename-cut 8 unchanged media, zero disk writes/flush, actual QMP frames
+PASS bios notify-cut 9 unchanged media, zero disk writes/flush, actual QMP frames
+PASS uefi live 9 unchanged media, zero disk writes/flush, actual QMP frames
+PASS uefi rename-cut 8 unchanged media, zero disk writes/flush, actual QMP frames
+PASS uefi notify-cut 9 unchanged media, zero disk writes/flush, actual QMP frames
+PASS exact source, independent rename/watch cuts, no replacement, real old/new snapshots and Shell mv, 54 real QMP screenshots
