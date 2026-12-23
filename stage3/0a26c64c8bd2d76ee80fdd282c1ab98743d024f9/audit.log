@@ -1,0 +1,15 @@
+PASS guest bios default iso boot, zero write/flush and unchanged media
+PASS guest bios default usb boot, zero write/flush and unchanged media
+PASS guest bios installer-cut iso boot, zero write/flush and unchanged media
+PASS guest bios installer-cut usb boot, zero write/flush and unchanged media
+PASS guest uefi default iso boot, zero write/flush and unchanged media
+PASS guest uefi default usb boot, zero write/flush and unchanged media
+PASS guest uefi installer-cut iso boot, zero write/flush and unchanged media
+PASS guest uefi installer-cut usb boot, zero write/flush and unchanged media
+PASS d027-guest bios default iso boot, zero write/flush and unchanged media
+PASS d027-guest bios default usb boot, zero write/flush and unchanged media
+PASS d027-guest uefi default iso boot, zero write/flush and unchanged media
+PASS d027-guest uefi default usb boot, zero write/flush and unchanged media
+PASS D-027 bios install/upgrade/cold boots, preserved DATA + plaintext sentinel
+PASS D-027 uefi install/upgrade/cold boots, preserved DATA + plaintext sentinel
+PASS exact final D-027 candidate, 102 passed QMP PNGs, retained experimental failures
