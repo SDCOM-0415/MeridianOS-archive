@@ -1,0 +1,5 @@
+# 源码与验收对应关系
+
+主仓提交 976d4b9991ec1f09f1c913e89ca1fdbc288d0bf9；精确父 563419763f944da28fae0ebef1f6a6afc1f2f635。
+本地实际验收提交 1b968dda5c853e93ba1f1a7646f1e80d1abef1d5；与主仓提交的完整源码树均为 38b22cf4cee52831d210ab2b330d8d74d8cbf210，提交元数据不同。
+可选 sdk-arena 的功能由宿主/裸目标 ET_REL 验证；双固件截图仅证明默认内核不退化，不意味着已在 Meridian 用户态运行。
