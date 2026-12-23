@@ -1,0 +1,9 @@
+PASS bios live [63959, 63959] zero disk write/flush and actual QMP frames
+PASS bios view-cut None zero disk write/flush and actual QMP frames
+PASS bios object-cut None zero disk write/flush and actual QMP frames
+PASS bios no-nx None zero disk write/flush and actual QMP frames
+PASS uefi live [51904, 51904] zero disk write/flush and actual QMP frames
+PASS uefi view-cut None zero disk write/flush and actual QMP frames
+PASS uefi object-cut None zero disk write/flush and actual QMP frames
+PASS uefi no-nx None zero disk write/flush and actual QMP frames
+PASS exact tree, real bounded view and scheduler threads, physical reclamation both firmware, 58 actual screenshots
