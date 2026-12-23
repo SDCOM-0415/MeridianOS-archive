@@ -1,0 +1,111 @@
+Meridian OS tools: tools-20261222-gnu-rm @ f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da
+bios: q35 TCG verified, 256 MiB, 1 CPU
+IRQ v1: APIC PIT=32 PS/2=64
+PS/2 keyboard ready
+PCI functions=6
+PCIe: segment=0 ECAM=0x00000000b0000000 admitted=0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+LEDGER PROBE READY: n=normal e=explicit i=implicit
+PASS bounds: 9th free/busy FULL, no grant or queue, FIFO eighth owned
+PASS held 2..8: condition INVALID, locks, waiter and queues unchanged
+PASS ordinary: expired head, cancelled middle, FIFO to two live waiters
+PASS reuse: 24 x 30 workers x 8 held, explicit/implicit, no page drift
+PASS atomic: 160 queued handoffs, 40 false predicates, no missed wake
+PASS context: pre-init / PIT IRQ / nested wait / non-owner rejected
+PASS deadline: expired head skipped, live waiter woke, both relocked
+PASS cancel: cancel and wake won before deadline, relock finished later
+PASS queues: 8/8 and mixed, FULL, broadcast, FIFO + relock protection
+PASS CPU: 8192 ordered updates, low/high PIT preemptions 20/0
+PASS reclaimed=750
+LEDGER PROBE PASS: pages 64409 -> 64409
+ledger 1024x768
+tty 1024x768
+PASS bios: ledger / condition protocol, TTY, PIT/RTC, sched, pages 64262 -> 64262, fixture unchanged
+uefi: q35 TCG verified, 256 MiB, 1 CPU
+IRQ v1: APIC PIT=32 PS/2=64
+PS/2 keyboard ready
+PCI functions=6
+PCIe: segment=0 ECAM=0x00000000e0000000 admitted=0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+LEDGER PROBE READY: n=normal e=explicit i=implicit
+PASS bounds: 9th free/busy FULL, no grant or queue, FIFO eighth owned
+PASS held 2..8: condition INVALID, locks, waiter and queues unchanged
+PASS ordinary: expired head, cancelled middle, FIFO to two live waiters
+PASS reuse: 24 x 30 workers x 8 held, explicit/implicit, no page drift
+PASS atomic: 160 queued handoffs, 40 false predicates, no missed wake
+PASS context: pre-init / PIT IRQ / nested wait / non-owner rejected
+PASS deadline: expired head skipped, live waiter woke, both relocked
+PASS cancel: cancel and wake won before deadline, relock finished later
+PASS queues: 8/8 and mixed, FULL, broadcast, FIFO + relock protection
+PASS CPU: 8192 ordered updates, low/high PIT preemptions 27/0
+PASS reclaimed=750
+LEDGER PROBE PASS: pages 52434 -> 52434
+ledger 1280x800
+tty 1280x800
+PASS uefi: ledger / condition protocol, TTY, PIT/RTC, sched, pages 52287 -> 52287, fixture unchanged
+bios-pic: q35 TCG verified, 256 MiB, 1 CPU
+IRQ v1: PIC PIT=32 PS/2=33
+PS/2 keyboard ready
+PCI functions=6
+PCIe: segment=0 ECAM=0x00000000b0000000 admitted=0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+LEDGER PROBE READY: n=normal e=explicit i=implicit
+PASS bounds: 9th free/busy FULL, no grant or queue, FIFO eighth owned
+PASS held 2..8: condition INVALID, locks, waiter and queues unchanged
+PASS ordinary: expired head, cancelled middle, FIFO to two live waiters
+PASS reuse: 24 x 30 workers x 8 held, explicit/implicit, no page drift
+PASS atomic: 160 queued handoffs, 40 false predicates, no missed wake
+PASS context: pre-init / PIT IRQ / nested wait / non-owner rejected
+PASS deadline: expired head skipped, live waiter woke, both relocked
+PASS cancel: cancel and wake won before deadline, relock finished later
+PASS queues: 8/8 and mixed, FULL, broadcast, FIFO + relock protection
+PASS CPU: 8192 ordered updates, low/high PIT preemptions 21/0
+PASS reclaimed=750
+LEDGER PROBE PASS: pages 64411 -> 64411
+ledger 1024x768
+tty 1024x768
+PASS bios-pic: ledger / condition protocol, TTY, PIT/RTC, sched, pages 64264 -> 64264, fixture unchanged
+bios-explicit: q35 TCG verified, 256 MiB, 1 CPU
+FAULT explicit after direct acquisition of two locks
+owner RUNNING=3 waiter PARKED=4 joiner JOINING=1
+
+SCHED thread=3 held_mutexes=2
+PANIC: kernel thread exit with held mutex
+
+halt 1024x768
+QMP sample 1: HLT=1 IF=0
+QMP sample 2: HLT=1 IF=0
+PASS bios-explicit: expected fatal before join/grant, still halted, fixture unchanged
+uefi-explicit: q35 TCG verified, 256 MiB, 1 CPU
+FAULT explicit after direct acquisition of two locks
+owner RUNNING=3 waiter PARKED=4 joiner JOINING=1
+
+SCHED thread=3 held_mutexes=2
+PANIC: kernel thread exit with held mutex
+
+halt 1280x800
+QMP sample 1: HLT=1 IF=0
+QMP sample 2: HLT=1 IF=0
+PASS uefi-explicit: expected fatal before join/grant, still halted, fixture unchanged
+bios-implicit: q35 TCG verified, 256 MiB, 1 CPU
+FAULT implicit after condition FIFO relock
+owner RUNNING=3 waiter PARKED=4 joiner JOINING=1
+
+SCHED thread=3 held_mutexes=1
+PANIC: kernel thread exit with held mutex
+
+halt 1024x768
+QMP sample 1: HLT=1 IF=0
+QMP sample 2: HLT=1 IF=0
+PASS bios-implicit: expected fatal before join/grant, still halted, fixture unchanged
+uefi-implicit: q35 TCG verified, 256 MiB, 1 CPU
+FAULT implicit after condition FIFO relock
+owner RUNNING=3 waiter PARKED=4 joiner JOINING=1
+
+SCHED thread=3 held_mutexes=1
+PANIC: kernel thread exit with held mutex
+
+halt 1280x800
+QMP sample 1: HLT=1 IF=0
+QMP sample 2: HLT=1 IF=0
+PASS uefi-implicit: expected fatal before join/grant, still halted, fixture unchanged

@@ -1,0 +1,9 @@
+Meridian OS tools: tools-20261222-gnu-rm @ f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da
+bios-iso q35 TCG (verified), 1 CPU, 4608 MiB, medium SHA256=40a5eba2bb6360b788ca31dbba16c8af24cdd1803305036fe55ca1227dcd4d95
+PASS bios-iso: TTY 1024x768, 2 sched, 4 reclaimed; free pages 1178168 -> 1178168
+uefi-iso q35 TCG (verified), 1 CPU, 4608 MiB, medium SHA256=40a5eba2bb6360b788ca31dbba16c8af24cdd1803305036fe55ca1227dcd4d95
+PASS uefi-iso: TTY 1280x800, 2 sched, 4 reclaimed; free pages 1166114 -> 1166114
+bios-usb q35 TCG (verified), 1 CPU, 256 MiB, medium SHA256=1b23629524c9d1e0798098a7c1c1b7fed4dff17d45d490eceeb3915df2390439
+PASS bios-usb: TTY 1024x768, 2 sched, 4 reclaimed; free pages 64057 -> 64057
+uefi-usb q35 TCG (verified), 1 CPU, 256 MiB, medium SHA256=1b23629524c9d1e0798098a7c1c1b7fed4dff17d45d490eceeb3915df2390439
+PASS uefi-usb: TTY 1280x800, 2 sched, 4 reclaimed; free pages 52307 -> 52307
