@@ -1,0 +1,61 @@
+nasm -DUPGRADE_STAGE=128 -f bin -Wall -Werror src/boot/bios/mbr.asm -o build/config-1/live/mbr-b.bin
+nasm -DUPGRADE_STAGE=160 -f bin -Wall -Werror src/boot/bios/mbr.asm -o build/config-1/live/mbr-c.bin
+Meridian OS tools: tools-20261222-gnu-rm @ f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da
+nasm -DBOOT_CD=1 -f bin -Wall -Werror src/boot/bios/mbr.asm -o build/config-1/bios-cd-boot.bin
+nasm -DBOOT_USB=1 -DUSB_ESP_LBA=2048 -DUSB_ESP_SECTORS=129024 \
+	-f bin -Wall -Werror src/boot/bios/mbr.asm -o build/config-1/bios-usb-mbr.bin
+clang --target=x86_64-pc-win32-coff -Iinclude -Ibuild/config-1/generated -DOS_SHELL_TOOLS=1 -DOS_EXT4_PROBE=1 -DOS_SHELL_RAMFS=1 -DOS_SHELL_FAT32=1 -DOS_SHELL_LOCALE=1 -DOS_SHELL_INSTALLER=1 -DOS_AHCI=1 -DOS_EDU_MSI=0 -DOS_RP_MSIX=0 -DOS_TRUST_RDSEED=0 -DOS_EARLY_ELF=1 -DOS_EARLY_RUN=0 -DOS_EXT4_RUN_SAMPLE=0 -DOS_CONFIG_SNAPSHOT=1 -DOS_IPC_ENDPOINTS=1 -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -DOS_LIVE_MEDIA=1 -MMD -MP -MF build/config-1/live/storage.d -c src/arch/x86_64/virtio_blk.c -o build/config-1/live/storage.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -Ibuild/config-1/generated -DOS_SHELL_TOOLS=1 -DOS_EXT4_PROBE=1 -DOS_SHELL_RAMFS=1 -DOS_SHELL_FAT32=1 -DOS_SHELL_LOCALE=1 -DOS_SHELL_INSTALLER=1 -DOS_AHCI=1 -DOS_EDU_MSI=0 -DOS_RP_MSIX=0 -DOS_TRUST_RDSEED=0 -DOS_EARLY_ELF=1 -DOS_EARLY_RUN=0 -DOS_EXT4_RUN_SAMPLE=0 -DOS_CONFIG_SNAPSHOT=1 -DOS_IPC_ENDPOINTS=1 -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -DOS_LIVE_INSTALLER -DOS_INSTALL_LBA=4131 -c src/boot/install.c -o build/config-1/live/install.obj
+nasm -DINSTALL_LBA=4131 -f bin -Wall -Werror -Ibuild/config-1/ src/boot/bios/stage2.asm -o build/config-1/live/stage2.bin
+nasm -DINSTALL_LBA=8222 -f bin -Wall -Werror -Ibuild/config-1/ src/boot/bios/stage2.asm -o build/config-1/live/stage-b.bin
+nasm -DINSTALL_LBA=10270 -f bin -Wall -Werror -Ibuild/config-1/ src/boot/bios/stage2.asm -o build/config-1/live/stage-c.bin
+nasm -f win64 -Wall -Werror -DPE_FILE='"build/config-1/esp/EFI/BOOT/BOOTX64.EFI"' -DMBR_FILE='"build/config-1/bios-mbr.bin"' \
+	-DSTAGE2_FILE='"build/config-1/live/stage2.bin"' -DPE_SUM=$(cksum < 'build/config-1/esp/EFI/BOOT/BOOTX64.EFI' | cut -d' ' -f1) \
+	-DMBR_B='"build/config-1/live/mbr-b.bin"' -DMBR_C='"build/config-1/live/mbr-c.bin"' \
+	-DSTAGE_B='"build/config-1/live/stage-b.bin"' -DSTAGE_C='"build/config-1/live/stage-c.bin"' \
+	-DMBR_B_SUM=$(cksum < 'build/config-1/live/mbr-b.bin' | cut -d' ' -f1) \
+	-DMBR_C_SUM=$(cksum < 'build/config-1/live/mbr-c.bin' | cut -d' ' -f1) \
+	-DSTAGE_B_SUM=$(cksum < 'build/config-1/live/stage-b.bin' | cut -d' ' -f1) \
+	-DSTAGE_C_SUM=$(cksum < 'build/config-1/live/stage-c.bin' | cut -d' ' -f1) src/boot/bios/payload.asm -o build/config-1/live/payload.obj
+lld-link /subsystem:efi_application /entry:efi_main /machine:x64 /nodefaultlib \
+	/base:0x200000 /export:os_bios_entry /noimplib /dynamicbase /fixed:no /Brepro /timestamp:0 /map:build/config-1/live/kernel.map \
+	/debug /pdb:build/config-1/live/kernel.pdb /pdbaltpath:kernel.pdb /out:build/config-1/live/BOOTX64.EFI build/config-1/obj/src/arch/x86_64/acpi_power.c.obj build/config-1/obj/src/arch/x86_64/ahci.c.obj build/config-1/obj/src/arch/x86_64/apic.c.obj build/config-1/obj/src/arch/x86_64/clock.c.obj build/config-1/obj/src/arch/x86_64/dma.c.obj build/config-1/obj/src/arch/x86_64/fpu.c.obj build/config-1/obj/src/arch/x86_64/interrupt_entry.S.obj build/config-1/obj/src/arch/x86_64/interrupts.c.obj build/config-1/obj/src/arch/x86_64/iommu.c.obj build/config-1/obj/src/arch/x86_64/madt.c.obj build/config-1/obj/src/arch/x86_64/paging.c.obj build/config-1/obj/src/arch/x86_64/pci.c.obj build/config-1/obj/src/arch/x86_64/pci_caps.c.obj build/config-1/obj/src/arch/x86_64/pci_io.c.obj build/config-1/obj/src/arch/x86_64/pcie.c.obj build/config-1/obj/src/arch/x86_64/pic.c.obj build/config-1/obj/src/arch/x86_64/platform.c.obj build/config-1/obj/src/arch/x86_64/serial.c.obj build/config-1/obj/src/arch/x86_64/thread_context.S.obj build/config-1/obj/src/boot/bios.c.obj build/config-1/obj/src/boot/disk_layout.c.obj build/config-1/obj/src/boot/handoff.S.obj build/config-1/obj/src/boot/loader.c.obj build/config-1/obj/src/boot/map.c.obj build/config-1/obj/src/boot/pe.c.obj build/config-1/obj/src/boot/uefi.c.obj build/config-1/obj/src/kernel/console.c.obj build/config-1/obj/src/kernel/ext4_elf.c.obj build/config-1/obj/src/kernel/locale.c.obj build/config-1/obj/src/kernel/log.c.obj build/config-1/obj/src/kernel/main.c.obj build/config-1/obj/src/kernel/memory.c.obj build/config-1/obj/src/kernel/module_services.c.obj build/config-1/obj/src/kernel/runtime.c.obj build/config-1/obj/src/kernel/scheduler.c.obj build/config-1/obj/src/kernel/shell.c.obj build/config-1/obj/src/kernel/shell_disk.c.obj build/config-1/obj/src/kernel/shell_file_commands.c.obj build/config-1/obj/src/kernel/shell_files.c.obj build/config-1/obj/src/kernel/shell_glob.c.obj build/config-1/obj/src/kernel/shell_tools.c.obj build/config-1/obj/src/kernel/slab.c.obj build/config-1/obj/src/kernel/surface.c.obj build/config-1/obj/src/kernel/text.c.obj build/config-1/obj/src/kernel/tty.c.obj build/config-1/obj/src/boot/early.asm.obj build/config-1/obj/src/arch/x86_64/early_elf.rs.obj build/config-1/obj/src/kernel/user_space.rs.obj build/config-1/obj/src/ui/pixel_codec.cpp.obj build/config-1/obj/src/kernel/tty_input.rs.obj build/config-1/obj/src/kernel/module.rs.obj build/config-1/obj/src/kernel/clock.rs.obj build/config-1/obj/src/kernel/config.rs.obj build/config-1/obj/src/kernel/sched_policy.rs.obj build/config-1/obj/src/kernel/sync.rs.obj build/config-1/obj/src/kernel/timer.rs.obj build/config-1/obj/src/kernel/irq.rs.obj build/config-1/obj/src/kernel/kvmem.rs.obj build/config-1/obj/src/kernel/mmio.rs.obj build/config-1/obj/src/kernel/ipc.rs.obj build/config-1/obj/src/kernel/slab.rs.obj build/config-1/obj/src/kernel/dma.rs.obj build/config-1/obj/src/kernel/pci_io.rs.obj build/config-1/obj/src/kernel/partuuid.rs.obj build/config-1/obj/src/kernel/ext4_probe.rs.obj build/config-1/obj/src/kernel/vfs_read.rs.obj build/config-1/obj/src/kernel/ramfs.rs.obj build/config-1/obj/src/kernel/fat32.rs.obj build/config-1/live/storage.obj build/config-1/live/install.obj build/config-1/live/payload.obj
+python3 -B build/config-1/meridian-tools/f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da/scripts/bios_image.py layout build/config-1/live/BOOTX64.EFI build/config-1/live/bios-kernel.inc
+nasm -DBOOT_CD=1 -f bin -Wall -Werror -Ibuild/config-1/live/ src/boot/bios/stage2.asm -o build/config-1/bios-cd-stage2.bin
+nasm -f bin -Wall -Werror -Ibuild/config-1/live/ src/boot/bios/stage2.asm -o build/config-1/bios-usb-stage2.bin
+mkfs.fat 4.2 (2021-01-31)
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev 'stdio:build/config-1/iso.XUCJvE/meridian.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data, 1286m free
+Added to ISO image: directory '/'='<workspace>/meridian-3a-config-clean/build/config-1/iso.XUCJvE/root'
+xorriso : UPDATE :       6 files added in 1 seconds
+xorriso : UPDATE :       6 files added in 1 seconds
+xorriso : UPDATE :  2.98% done
+xorriso : UPDATE :  31.13% done
+mkfs.fat 4.2 (2021-01-31)
+ISO image produced: 9781 sectors
+Written to medium : 9781 sectors at LBA 0
+Writing to 'stdio:build/config-1/iso.XUCJvE/meridian.iso' completed successfully.
+
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :       7 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev 'build/config-1/iso.XUCJvE/meridian.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 9781 data blocks, 19.1m data, 1249m free
+Volume id    : 'MERIDIANOS'
+El Torito catalog  : 33  1
+El Torito cat path : /boot.catalog
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          34
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00  32768         485
+El Torito img path :   1  /bios-cd.img
+El Torito img opts :   1  boot-info-table
+El Torito img path :   2  /esp.img
