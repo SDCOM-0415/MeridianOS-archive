@@ -1,0 +1,3 @@
+PASS default normal/live file bytes 347648 760832 loaded bytes 3276800 4739072 all media exact copies, packing limits and first oversize refusal
+PASS old normal/live file bytes 341504 748544 loaded bytes 3268608 4722688 all media exact copies, packing limits and first oversize refusal
+PASS upgrade normal/live file bytes 347648 760832 loaded bytes 3276800 4739072 all media exact copies, packing limits and first oversize refusal

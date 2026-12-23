@@ -1,0 +1,57 @@
+Source SHA, tree and parent:
+72e5a8fdcdc3477122704bae7106dd8df2ad7a39 177e535cf1b2482f46f68b60c8e9c2749a5387f2 31d0b7574ceeae1ca331552a3fcb9d06f6d4e291 feat: 交接只读早期镜像并校验原生静态 ELF 装载计划
+Changed file hashes, SHA256
+387d7575b923833c007f601857ad47f13fa76321c8287c0c4845812d7958c315 Makefile
+6ce73be2d3bb546474f926bb891d48f56e5ea3b0911d21a2ae097e15154e0be7 README.md
+e73b8fe57393aa742f1b87c91eadffd816eb5fcf5dbb9a8716aa2e3ddd19af81 docs/bringup.md
+1999c6a97ea78954c86f0e3027630c220e8a401e29720000d1fdcf943733033d docs/decisions.md
+b0c6938ac7511aea469f9658ad651bdfa5408c950aa9d8397013b1dc023545d2 docs/design.md
+835171d9d114eacedca0cb93e8d156ee459fc7f6af2009d29f063cb3f2371080 docs/roadmap.md
+6e1507e36de7e4ffe6813e6e9d7090aaa52e6e857211315710fca1985f58f9e5 include/os/early.h
+d93571220c92659e63c3d9cd21cc75699aa629ff405f3497054790ce5f67f4dc src/arch/x86_64/early_elf.rs
+d260182a6819b270efaad5015d9c1b8d38d08cec8f3c9003fce0344011c4b695 src/boot/cksum.h
+2e5730c68de76d48215114abf675a2a5d8bb519d9300a69e1248db966260ee37 src/boot/early.asm
+97e1770571e63292b59e5f840d0483a601c5e590d3f0553b227c8ad14ebff543 src/boot/pe.c
+f0403e585f7473a8e6915ed8236c0d3d44924db3e6bc3c7a0299069e5b211fbd src/boot/upgrade.inc
+4a11520b6208c2abf4e46b1e3773cab6e94c2bb9442b5df569e993ba73893ee0 src/kernel/main.c
+63eff01180b143fd33fe52684b43e45e93d398664c7fe4e74013dee16623bc5f src/user/x86_64/first.asm
+PASS local links, early heading, no milestone or CI edits; clean worktree
+Guest main() direct relocation order build/default
+181: IMAGE_REL_AMD64_REL32	os_paging_init
+192: IMAGE_REL_AMD64_REL32	os_boot_get_early_v1
+1ab: IMAGE_REL_AMD64_REL32	os_early_elf_plan_v1
+261: IMAGE_REL_AMD64_REL32	os_memory_test
+357: IMAGE_REL_AMD64_REL32	os_disk_init_v1
+ELF bytes SHA256 357759b77e0beb6595390a6c1df0ff0776d889886b91f5bba770580bfa343e90
+Self-authored entry disassembled only (never called):
+80000000B0  488B05490F0000    mov rax,[rel 0x8000001000]
+80000000B7  4803054A0F0000    add rax,[rel 0x8000001008]
+80000000BE  4889054B0F0000    mov [rel 0x8000001010],rax
+80000000C5  F390              pause
+80000000C7  EBFC              jmp short 0x80000000c5
+
+PASS source/image layout and direct call order default
+Guest main() direct relocation order build/old
+182: IMAGE_REL_AMD64_REL32	os_paging_init
+18f: IMAGE_REL_AMD64_REL32	os_memory_test
+285: IMAGE_REL_AMD64_REL32	os_disk_init_v1
+Guest main() direct relocation order build/upgrade
+181: IMAGE_REL_AMD64_REL32	os_paging_init
+192: IMAGE_REL_AMD64_REL32	os_boot_get_early_v1
+1ab: IMAGE_REL_AMD64_REL32	os_early_elf_plan_v1
+261: IMAGE_REL_AMD64_REL32	os_memory_test
+357: IMAGE_REL_AMD64_REL32	os_disk_init_v1
+ELF bytes SHA256 357759b77e0beb6595390a6c1df0ff0776d889886b91f5bba770580bfa343e90
+Self-authored entry disassembled only (never called):
+80000000B0  488B05490F0000    mov rax,[rel 0x8000001000]
+80000000B7  4803054A0F0000    add rax,[rel 0x8000001008]
+80000000BE  4889054B0F0000    mov [rel 0x8000001010],rax
+80000000C5  F390              pause
+80000000C7  EBFC              jmp short 0x80000000c5
+
+PASS source/image layout and direct call order upgrade
+PASS standalone ELF identical across paths; no claim of byte-identical ISO/PE.
+esp/EFI/BOOT/BOOTX64.EFI dev vs clean PE ab501a09410e5085d38961ee9620462d9762fbd1c02ac46f4416279232ae14ed 93fa7908a65e8e0b4501682a94c52a8bf32cdb04b8ec386b11113f218473cf77 differing bytes 7 RSDS GUID offsets [318004]
+live/BOOTX64.EFI dev vs clean PE 39f39950a4f28c12dfc0ae8aeae3f70e7cfbabbfa2be12ffe3fa45b4fbe32ba3 a2df2f1d4039252509b6e851ce6452031229c442a9136ae57cfc95a03ab06a32 differing bytes 19 RSDS GUID offsets [650888, 731272]
+embedded ordinary PE POSIX checksum offset 731220
+PASS PE differences limited to debug GUID and dependent installer checksum

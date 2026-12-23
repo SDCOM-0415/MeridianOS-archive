@@ -1,0 +1,6 @@
+PASS 3 clean builds, host suites, PE/media dimensions, limits and hashes
+PASS host positive/negative evidence, expected invalid selection, initial NASM failure retained, both smoke runs
+PASS bios 13 boots, direct install + disconnected cold boot, upgrade + disconnected cold boot, all candidate VAs absent
+PASS uefi 13 boots, direct install + disconnected cold boot, upgrade + disconnected cold boot, all candidate VAs absent
+PASS {'planned': 16, 'rejected': 6, 'omitted': 4, 'nx_degraded': 2, 'readbacks': 22}
+PASS 54 matrix screenshots + 14 clean smoke + 14 development smoke PNG files

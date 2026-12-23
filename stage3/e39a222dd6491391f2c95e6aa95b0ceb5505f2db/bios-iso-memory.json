@@ -1,0 +1,41 @@
+{
+  "firmware": "bios",
+  "mode": "iso",
+  "case": "iso",
+  "pe_file_size": 760832,
+  "pe_sha256": "a2df2f1d4039252509b6e851ce6452031229c442a9136ae57cfc95a03ab06a32",
+  "loaded_base": "0x200000",
+  "loaded_bytes": 4739072,
+  "cr3": "0x100000",
+  "nx": true,
+  "early_diagnostic": [
+    "EARLY: ELF plan only bytes=4112 loads=2 pages=2 entry=0x00000080000000b0"
+  ],
+  "pte": {
+    "0x8000000000": [
+      "0x0"
+    ],
+    "0x8000001000": [
+      "0x0"
+    ],
+    "0x682000": [
+      "0x113023",
+      "0x114023",
+      "0x115023",
+      "0x8000000000682021"
+    ],
+    "0x683000": [
+      "0x113023",
+      "0x114023",
+      "0x115023",
+      "0x8000000000683021"
+    ]
+  },
+  "candidate_va": "0x80000000b0",
+  "cr0_wp": true,
+  "loaded_bytes_equal_source_section": true,
+  "loaded_early_sha256": "357759b77e0beb6595390a6c1df0ff0776d889886b91f5bba770580bfa343e90",
+  "loaded_early_pa": "0x682000",
+  "loaded_early_length": 4112,
+  "matches_unmodified_elf": true
+}
