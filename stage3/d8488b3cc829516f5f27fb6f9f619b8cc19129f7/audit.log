@@ -1,0 +1,9 @@
+PASS bios live 9 fixture+terminal assertions; unchanged media, zero disk writes/flush
+PASS bios import-cut 7 fixture+terminal assertions; unchanged media, zero disk writes/flush
+PASS bios fd-cut 7 fixture+terminal assertions; unchanged media, zero disk writes/flush
+PASS bios event-cut 9 fixture+terminal assertions; unchanged media, zero disk writes/flush
+PASS uefi live 9 fixture+terminal assertions; unchanged media, zero disk writes/flush
+PASS uefi import-cut 7 fixture+terminal assertions; unchanged media, zero disk writes/flush
+PASS uefi fd-cut 7 fixture+terminal assertions; unchanged media, zero disk writes/flush
+PASS uefi event-cut 9 fixture+terminal assertions; unchanged media, zero disk writes/flush
+PASS exact source, 72 real QMP PNGs, host actual import and snapshot/event, and cut/rollback checks
