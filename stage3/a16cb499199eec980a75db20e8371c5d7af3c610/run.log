@@ -1,0 +1,4 @@
+ACCT: empty default, account/group lookup by name and ID, detached copy PASS
+ACCT: invalid versions and rows, duplicates, missing primary group, stale CAS PASS
+ACCT: 8+8 row and 23-byte name limits, replacement, empty catalogue PASS
+PASS 2048 publish/stop/start cycles and invalid runtime context

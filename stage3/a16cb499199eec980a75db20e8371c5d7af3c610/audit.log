@@ -1,0 +1,8 @@
+PASS clean all/check and real dual-firmware smoke with ACCOUNT_DIRECTORY=1
+PASS clean all/check and real dual-firmware smoke with ACCOUNT_DIRECTORY=0
+PASS 4 host groups, 2048 lifecycle cycles, invalid build switch rejected
+PASS bios probe unchanged TTY, zero IDE/Virtio writes, identical temporary disk SHA
+PASS bios off unchanged TTY, zero IDE/Virtio writes, identical temporary disk SHA
+PASS uefi probe unchanged TTY, zero IDE/Virtio writes, identical temporary disk SHA
+PASS uefi off unchanged TTY, zero IDE/Virtio writes, identical temporary disk SHA
+PASS 32 original QMP images; no user ABI, authorization, credentials, account files, or disk writes in dedicated runs

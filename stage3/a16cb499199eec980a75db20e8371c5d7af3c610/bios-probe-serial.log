@@ -1,0 +1,53 @@
+Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=3461120 stack_bytes=65536 descriptor_bytes=24
+BIOS memory map entries=9
+MM: kernel PE split WP=1 NX=1
+MM: 2 MiB identity leaves=124 PE splits=1
+MM: self-test passed
+MEM total_pages=64402 free_pages=64374 cr3=0x0000000000100000
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+APIC: xAPIC id=0 IOAPIC id=0 PIT GSI=2 verified in IRR; PIC masked
+IRQ v1: APIC PIT=32 PS/2=64
+PS/2 keyboard ready
+PCI functions=6
+PCIe: segment=0 ECAM=0x00000000b0000000 admitted=0
+EARLY: ELF mapped and released; not run
+EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+DMA v1: AHCI port=0 64-bit coherent direct; no IOMMU isolation
+AHCI: SATA port=0 model=QEMU HARDDISK sectors=2048 DMA48 flush
+DMA v1: vd0 coherent direct queue; no IOMMU isolation
+VIRTIO-BLK: ready sectors=4096 queue=1024
+RNG v1: unseeded (no trusted source)
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> clear
+[2J[HTTY1 OS:/> acct-fixture
+ACCT: empty default, account/group lookup by name and ID, detached copy PASS
+ACCT: invalid versions and rows, duplicates, missing primary group, stale CAS PASS
+ACCT: 8+8 row and 23-byte name limits, replacement, empty catalogue PASS
+ACCT: lease blocks stop; restart drops rows and rejects previous generation PASS
+TTY1 OS:/> whoami
+kernel-shell
+TTY1 OS:/> hostname
+meridian
+TTY1 OS:/> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=en
+TTY=TTY1
+TTY1 OS:/> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS:/> shutdown
+Shutting down...

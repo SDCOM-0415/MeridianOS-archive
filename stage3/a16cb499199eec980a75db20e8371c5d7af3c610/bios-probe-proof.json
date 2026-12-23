@@ -1,0 +1,28 @@
+{
+  "before": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+  "after": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+  "io_before": {
+    "meridianboot": {
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "io_after": {
+    "meridianboot": {
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  }
+}
