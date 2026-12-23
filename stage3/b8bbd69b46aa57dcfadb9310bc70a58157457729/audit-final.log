@@ -1,0 +1,6 @@
+PASS bios: stock smoke, two default and two CIVIL_TIME=0 actual cold boots.
+PASS uefi: stock smoke, two default and two CIVIL_TIME=0 actual cold boots.
+PASS 100 actual date/locale, help and TTY observations across eight unmodified ISO/USB cold boots; unchanged disks.
+PASS host 1075 default / 5 cut, pinned test cases and glyph provenance; first host failure retained.
+PASS exact clean stock/cut all/check/iso/usb, 10 media embedding checks; Live stock 1020928/1031680 B, headroom 10752 B.
+KEEP S3-TIME-4 unchecked. Explicit fixed-offset display only, no time zone database, DST, RTC setting, persistent preference or user service.
