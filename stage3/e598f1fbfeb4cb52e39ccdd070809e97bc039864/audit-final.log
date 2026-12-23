@@ -1,0 +1,6 @@
+PASS bios: enabled 8 cold boots; default and AHCI=0 ISO/USB; exact-parent ISO tree/help byte-identical.
+PASS uefi: enabled 8 cold boots; default and AHCI=0 ISO/USB; exact-parent ISO tree/help byte-identical.
+PASS 32 enabled status windows unchanged (read/write/flush/failed-read); prior ordinary read EIO separately proved.
+PASS 26 actual cold boots + 4 original smoke; smoke uses its own intended scratch write/restore outside diagnostic windows.
+PASS 29 host metadata cases, three config rejections, 20 PE embedding checks; first low-capacity fault test retained.
+PASS default/parent PE section sizes and default Live 1020928/1031680 identical; AHCI-only diagnostic Live 1024000/1031680.
