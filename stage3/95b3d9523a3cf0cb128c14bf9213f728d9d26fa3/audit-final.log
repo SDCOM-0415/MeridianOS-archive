@@ -1,0 +1,5 @@
+PASS bios: 108 actual guest checks, 6 real pages and async wake/release; 7 unmodified cold boots and 2 stock smoke.
+PASS uefi: 108 actual guest checks, 6 real pages and async wake/release; 7 unmodified cold boots and 2 stock smoke.
+PASS host 46 states, exact four builds, 20 real media comparisons; default .text and section sizes identical to formal parent.
+PASS first screenshot/harness failure kept; fixture first harness corrected without changing that image; final Make ordering rebuilt and tested.
+KEEP S3-MEM unchecked; optional trusted physical-page notice only, no OOM, user API or automatic reclamation.
