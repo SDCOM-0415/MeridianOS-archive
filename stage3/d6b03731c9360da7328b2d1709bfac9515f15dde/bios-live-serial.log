@@ -1,0 +1,151 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=4976640 stack_bytes=65536 descriptor_bytes=24
+BIOS memory map entries=9
+MM: kernel PE split WP=1 NX=1
+MM: 2 MiB identity leaves=124 PE splits=1
+MM: self-test passed
+MEM total_pages=64032 free_pages=64004 cr3=0x0000000000100000
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+APIC: xAPIC id=0 IOAPIC id=0 PIT GSI=2 verified in IRR; PIC masked
+IRQ v1: APIC PIT=32 PS/2=64
+PS/2 keyboard ready
+PCI functions=6
+PCIe: segment=0 ECAM=0x00000000b0000000 admitted=0
+EARLY: ELF mapped and released; not run
+EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+DMA v1: vd0 coherent direct queue; no IOMMU isolation
+VIRTIO-BLK: ready sectors=4096 queue=1024
+RNG v1: unseeded (no trusted source)
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> lang zh-CN
+已切换至 zh-CN (简体中文)，仅本次 Live 有效。
+TTY1 OS:/> help edit
+用法: edit <文件>
+参数: 新建或已有的文本文件。
+说明: :n 从 1 显示行号；:r N [文本] 改第 N 行，:i N [文本] 在第 N 行前加一行，:d [N] 删除（默认末行）。
+输入文本追加。:p 查看，:clear 清空，:wq 保存，:q 或 Ctrl+C 取消。输入 :: 可保存 :。
+TTY1 OS:/> lang zh-TW
+已切換至 zh-TW (繁體中文)，僅本次 Live 有效。
+TTY1 OS:/> help edit
+用法: edit <檔案>
+參數: 新建或現有的文字檔案。
+說明: :n 從 1 顯示行號；:r N [文字] 改第 N 行，:i N [文字] 在第 N 行前加一行，:d [N] 刪除（預設末行）。
+輸入文字追加。:p 查看，:clear 清空，:wq 儲存，:q 或 Ctrl+C 取消。輸入 :: 可儲存 :。
+TTY1 OS:/> lang en
+Language: en (English). Live session only.
+TTY1 OS:/> help edit
+Usage: edit <file>
+Arguments: New or existing text file.
+Description: :n numbers rows from 1; :r N [text] replaces, :i N [text] inserts before N, :d [N] deletes (last by default).
+Enter text to append. :p print, :clear erase, :wq save, :q or Ctrl+C cancel. Start with :: to store a colon.
+TTY1 OS:/> clear
+[2J[HTTY1 OS:/> edit tail.txt
+Append text | :n number  :r N [text] replace  :i N [text] insert  :d [N] delete
+:p print  :clear erase  :wq save  :q cancel  :: literal colon
+edit> :n
+(empty)
+edit> :i 1 alpha
+edit> :i 2
+edit> omega
+edit> :n
+1: alpha
+2: 
+3: omega
+edit> :r 2   middle  
+edit> :i 1 zero
+edit> :d 2
+edit> :r 3 last-plain
+edit> :i 0 no
+Invalid line number or arguments. Draft unchanged.
+edit> :r 4 no
+Invalid line number or arguments. Draft unchanged.
+edit> :d 3 no
+Invalid line number or arguments. Draft unchanged.
+edit> :d 9999999999999999999999
+Invalid line number or arguments. Draft unchanged.
+edit> :r -1 no
+Invalid line number or arguments. Draft unchanged.
+edit> :n 3
+Invalid line number or arguments. Draft unchanged.
+edit> :n
+1: zero
+2:   middle  
+3: last-plain
+edit> 
+[VT2]
+TTY2 OS:/> edit tail.txt
+In use.
+TTY2 OS:/> cat tail.txt
+Path not found.
+TTY2 OS:/> edit other.txt
+Append text | :n number  :r N [text] replace  :i N [text] insert  :d [N] delete
+:p print  :clear erase  :wq save  :q cancel  :: literal colon
+edit> ::q
+edit> :p
+:q
+edit> :d
+edit> :clear
+edit> :p
+edit> temp text
+edit> :n
+1: temp text
+edit> ^C
+Interrupted
+TTY2 OS:/> cat other.txt
+Path not found.
+TTY2 OS:/> 
+[VT1]
+edit> :p
+zero
+  middle  
+last-plain
+edit> :wq
+Saved in RAM.
+TTY1 OS:/> cat tail.txt
+zero
+  middle  
+last-plain
+TTY1 OS:/> edit limit.txt
+Append text | :n number  :r N [text] replace  :i N [text] insert  :d [N] delete
+:p print  :clear erase  :wq save  :q cancel  :: literal colon
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> :i 9
+File exceeds 1024 bytes. Line rejected.
+edit> yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+Input too long. Line discarded.
+edit> :n
+1: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+2: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+3: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+4: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+5: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+6: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+7: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+8: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> :q
+Edit cancelled.
+TTY1 OS:/> cat limit.txt
+Path not found.
+TTY1 OS:/> echo -- off
+off
+TTY1 OS:/> shutdown
+Shutting down...

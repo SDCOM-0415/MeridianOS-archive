@@ -1,0 +1,10 @@
+
+running 3 tests
+test boundary ... ok
+test exact_capacity_unchanged_on_rejection ... ok
+PASS 32768 deterministic edits against independent row model
+test randomized_against_independent_row_model ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+PASS real Shell and RAMFS through line input; other VT sees only saved data and Ctrl+C discards

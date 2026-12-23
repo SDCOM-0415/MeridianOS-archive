@@ -1,0 +1,9 @@
+PASS default and cut all/check, dual-El-Torito Live ISO, stock real dual-firmware TCG smoke
+PASS 32768 model transactions, independent boundary and C ASan/UBSan groups; inserted-row and fixture failures retained
+PASS bios live 52 checks with verified disk boundary
+PASS bios fat32 45 checks with verified disk boundary
+PASS bios cut 2 checks with verified disk boundary
+PASS uefi live 52 checks with verified disk boundary
+PASS uefi fat32 45 checks with verified disk boundary
+PASS uefi cut 2 checks with verified disk boundary
+PASS 34 final original QMP images: 14 stock, 8 Live, 8 FAT32, 2 cut, 2 PS/2 Ctrl+C result captures

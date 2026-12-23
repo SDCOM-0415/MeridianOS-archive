@@ -1,0 +1,44 @@
+{
+  "before": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "9f4e0fb894d71798dfb8eeed26bb77ff2b1ca0c3dc13ff1702f880e58873256d"
+  },
+  "after": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "9f4e0fb894d71798dfb8eeed26bb77ff2b1ca0c3dc13ff1702f880e58873256d"
+  },
+  "io_boot": {
+    "meridianboot": {
+      "rd_bytes": 214528,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "io_before_save": null,
+  "io_after_save": null,
+  "io_after": {
+    "meridianboot": {
+      "rd_bytes": 214528,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "checks": [
+    "cut edit absent",
+    "cut TTY output"
+  ]
+}

@@ -1,0 +1,133 @@
+Meridian OS: BIOS stage 2
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=3428352 stack_bytes=65536 descriptor_bytes=24
+BIOS memory map entries=9
+MM: kernel PE split WP=1 NX=1
+MM: 2 MiB identity leaves=124 PE splits=1
+MM: self-test passed
+MEM total_pages=64410 free_pages=64382 cr3=0x0000000000100000
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+APIC: xAPIC id=0 IOAPIC id=0 PIT GSI=2 verified in IRR; PIC masked
+IRQ v1: APIC PIT=32 PS/2=64
+PS/2 keyboard ready
+PCI functions=6
+PCIe: segment=0 ECAM=0x00000000b0000000 admitted=0
+EARLY: ELF mapped and released; not run
+EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+DMA v1: AHCI port=0 64-bit coherent direct; no IOMMU isolation
+AHCI: SATA port=0 model=QEMU HARDDISK sectors=262144 DMA48 flush
+DMA v1: vd0 coherent direct queue; no IOMMU isolation
+AHCI: sd1 installed 128 MiB
+RNG v1: unseeded (no trusted source)
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: FAT32 DATA (persistent).
+TTY1 OS:/> edit tail.txt
+alpha
+
+omega
+Append text | :n number  :r N [text] replace  :i N [text] insert  :d [N] delete
+:p print  :clear erase  :wq save  :q cancel  :: literal colon
+edit> :n
+1: alpha
+2: 
+3: omega
+edit> :r 2   middle  
+edit> :i 1 zero
+edit> :d 2
+edit> :r 3 last-plain
+edit> :i 0 no
+Invalid line number or arguments. Draft unchanged.
+edit> :r 4 no
+Invalid line number or arguments. Draft unchanged.
+edit> :d 3 no
+Invalid line number or arguments. Draft unchanged.
+edit> :d 9999999999999999999999
+Invalid line number or arguments. Draft unchanged.
+edit> :r -1 no
+Invalid line number or arguments. Draft unchanged.
+edit> :n 3
+Invalid line number or arguments. Draft unchanged.
+edit> :n
+1: zero
+2:   middle  
+3: last-plain
+edit> 
+[VT2]
+TTY2 OS:/> edit tail.txt
+In use.
+TTY2 OS:/> cat tail.txt
+alpha
+
+omega
+TTY2 OS:/> edit other.txt
+Append text | :n number  :r N [text] replace  :i N [text] insert  :d [N] delete
+:p print  :clear erase  :wq save  :q cancel  :: literal colon
+edit> ::q
+edit> :p
+:q
+edit> :d
+edit> :clear
+edit> :p
+edit> temp text
+edit> :n
+1: temp text
+edit> ^C
+Interrupted
+TTY2 OS:/> cat other.txt
+Path not found.
+TTY2 OS:/> 
+[VT1]
+edit> :p
+zero
+  middle  
+last-plain
+edit> :wq
+Saved to FAT32 DATA.
+TTY1 OS:/> cat tail.txt
+zero
+  middle  
+last-plain
+TTY1 OS:/> cat keep.txt
+S2-STORAGE-SENTINEL
+TTY1 OS:/> edit limit.txt
+Append text | :n number  :r N [text] replace  :i N [text] insert  :d [N] delete
+:p print  :clear erase  :wq save  :q cancel  :: literal colon
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> :i 9
+File exceeds 1024 bytes. Line rejected.
+edit> yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+Input too long. Line discarded.
+edit> :n
+1: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+2: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+3: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+4: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+5: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+6: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+7: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+8: zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+edit> :q
+Edit cancelled.
+TTY1 OS:/> cat limit.txt
+Path not found.
+TTY1 OS:/> echo -- off
+off
+TTY1 OS:/> shutdown
+Shutting down...

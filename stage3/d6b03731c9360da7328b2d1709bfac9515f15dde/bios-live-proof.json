@@ -1,0 +1,120 @@
+{
+  "before": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "479d3a77efcbd82e41cb800cee29469efaf24e87045392b7a71f7fb1e51c5bcb"
+  },
+  "after": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "479d3a77efcbd82e41cb800cee29469efaf24e87045392b7a71f7fb1e51c5bcb"
+  },
+  "io_boot": {
+    "meridianboot": {
+      "rd_bytes": 968704,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "io_before_save": {
+    "meridianboot": {
+      "rd_bytes": 968704,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "io_after_save": {
+    "meridianboot": {
+      "rd_bytes": 968704,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "io_after": {
+    "meridianboot": {
+      "rd_bytes": 968704,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "checks": [
+    "zh-CN help",
+    "zh-TW help",
+    "en help",
+    "clear before editing",
+    "open main draft",
+    "empty draft",
+    "insert into empty via PS/2",
+    "insert empty adjacent row",
+    "append third row",
+    "initial numbering, no phantom row",
+    "replace an empty row, preserve spaces",
+    "insert before first via PS/2",
+    "delete middle via PS/2",
+    "edit final row",
+    "reject :i 0 no",
+    "reject :r 4 no",
+    "reject :d 3 no",
+    "reject :d 9999999999999999999999",
+    "reject :r -1 no",
+    "reject :n 3",
+    "rollback and numbering",
+    "other VT cannot edit same file",
+    "other VT cannot see unsaved draft",
+    "independent draft",
+    "escape colon",
+    "legacy raw preview",
+    "legacy delete last",
+    "legacy clear",
+    "legacy preview empty",
+    "independent VT appends",
+    "number independent VT",
+    "PS/2 Ctrl+C abandons independent draft",
+    "Ctrl+C left no side file",
+    "restored original VT draft",
+    "only explicit save",
+    "file content after save",
+    "open size boundary draft",
+    "append block 1",
+    "append block 2",
+    "append block 3",
+    "append block 4",
+    "append block 5",
+    "append block 6",
+    "append block 7",
+    "append block 8",
+    "reject overflow insert",
+    "127-byte TTY bound still active",
+    "1024-byte draft unchanged",
+    "legacy abort",
+    "legacy abort left no file",
+    "neighbor echo unchanged",
+    "clean shutdown"
+  ]
+}
