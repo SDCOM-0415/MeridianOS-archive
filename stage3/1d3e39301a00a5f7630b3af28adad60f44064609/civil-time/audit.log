@@ -1,0 +1,7 @@
+PASS clean 0/1 all/check builds and 4 actual SeaBIOS/OVMF smoke runs; invalid build switch refused
+PASS host: 336640 datetime oracle comparisons, 70 edge vectors, 10 invalid controls
+PASS bios probe original date/RTC/sched, zero disk writes, disposable image hash unchanged
+PASS bios off original date/RTC/sched, zero disk writes, disposable image hash unchanged
+PASS uefi probe original date/RTC/sched, zero disk writes, disposable image hash unchanged
+PASS uefi off original date/RTC/sched, zero disk writes, disposable image hash unchanged
+PASS 32 original QMP screenshots; no timezone database, DST, NTP or user ABI
