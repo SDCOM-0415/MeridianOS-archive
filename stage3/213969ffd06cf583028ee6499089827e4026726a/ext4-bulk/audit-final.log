@@ -1,0 +1,3 @@
+PASS actual QMP statistics and independent unchanged-image audit: {'bios': 14, 'disk-images': 30, 'uefi': 14} 32 PNG captures
+PASS bios QMP call bytes: 4096=176640, 4097=180736, 8192=180736, 8193=164352, capacity-short=168448
+PASS uefi QMP call bytes: 4096=176640, 4097=180736, 8192=180736, 8193=164352, capacity-short=168448
