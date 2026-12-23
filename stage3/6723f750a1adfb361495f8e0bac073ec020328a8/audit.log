@@ -1,0 +1,6 @@
+PASS exact test source, default and two cut checks, four stock QEMU smokes, host FD model and 10 PTY regressions, first failures retained
+PASS bios live 8 checks; zero write bytes/operations/flush, original media hashes
+PASS bios cut 4 checks; zero write bytes/operations/flush, original media hashes
+PASS uefi live 8 checks; zero write bytes/operations/flush, original media hashes
+PASS uefi cut 4 checks; zero write bytes/operations/flush, original media hashes
+PASS 36 actual QMP screenshots (stock and fixture)
