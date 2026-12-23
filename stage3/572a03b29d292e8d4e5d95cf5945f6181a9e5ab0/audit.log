@@ -1,0 +1,7 @@
+PASS recovered exact Git tree, clean all/check/ISO, default dual firmware TCG smoke and cut all/check
+PASS real Shell/TTY C ASan+UBSan, static footprint and localized glyph check
+PASS bios live 87 checks; original media hash and zero OS write/flush counters
+PASS bios cut 3 checks; original media hash and zero OS write/flush counters
+PASS uefi live 87 checks; original media hash and zero OS write/flush counters
+PASS uefi cut 3 checks; original media hash and zero OS write/flush counters
+PASS 32 actual new QMP screenshots (14 stock, 16 Live, 2 cut)
