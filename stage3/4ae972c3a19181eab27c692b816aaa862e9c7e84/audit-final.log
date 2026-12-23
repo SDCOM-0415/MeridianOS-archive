@@ -1,0 +1,13 @@
+PASS bios stock smoke
+PASS bios-default-iso 19 TTY/Shell checks; zero writes and flush
+PASS bios-default-usb 10 TTY/Shell checks; zero writes and flush
+PASS bios-installer-cut-iso 10 TTY/Shell checks; zero writes and flush
+PASS bios-installer-cut-usb 10 TTY/Shell checks; zero writes and flush
+PASS bios disposable SATA disk menu, install, cold start, upgrade, cold start; invariant DATA
+PASS uefi stock smoke
+PASS uefi-default-iso 19 TTY/Shell checks; zero writes and flush
+PASS uefi-default-usb 10 TTY/Shell checks; zero writes and flush
+PASS uefi-installer-cut-iso 10 TTY/Shell checks; zero writes and flush
+PASS uefi-installer-cut-usb 10 TTY/Shell checks; zero writes and flush
+PASS uefi disposable SATA disk menu, install, cold start, upgrade, cold start; invariant DATA
+PASS 8 standalone Live boots with 98 checks, 2 complete SATA life cycles and 2 stock boots; PE 1000960 B, headroom 30720 B
