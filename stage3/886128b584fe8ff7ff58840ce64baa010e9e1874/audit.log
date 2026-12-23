@@ -1,0 +1,6 @@
+PASS exact source, build and stock tests, 6 host directory/file groups, first host failure preserved
+PASS bios live 14 no guest I/O changes after boot, no writes or flush, media unchanged
+PASS bios cut 12 no guest I/O changes after boot, no writes or flush, media unchanged
+PASS uefi live 14 no guest I/O changes after boot, no writes or flush, media unchanged
+PASS uefi cut 12 no guest I/O changes after boot, no writes or flush, media unchanged
+PASS 36 actual QMP screenshots
