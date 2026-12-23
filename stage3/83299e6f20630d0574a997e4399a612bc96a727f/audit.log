@@ -1,0 +1,6 @@
+PASS tested source, pinned builds/stock smoke, fixture ABI, host random checks, first BIOS mistake retained
+PASS bios live 11 no guest I/O changes after boot, no writes/flush, media unchanged
+PASS bios cut 9 no guest I/O changes after boot, no writes/flush, media unchanged
+PASS uefi live 11 no guest I/O changes after boot, no writes/flush, media unchanged
+PASS uefi cut 9 no guest I/O changes after boot, no writes/flush, media unchanged
+PASS 37 actual QMP screenshots including first failed harness
