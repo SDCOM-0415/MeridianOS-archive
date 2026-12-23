@@ -1,0 +1,1 @@
+PASS exact source, official isolated Rust core, dual bare reproducible objects, host lifecycle/equivalence, negative controls and unchanged default dependency plan
