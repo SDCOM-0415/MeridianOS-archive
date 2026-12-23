@@ -1,0 +1,6 @@
+PASS bios: enabled 9 cold boots, default and pure cut ISO/USB, exact-parent ISO; default ISO pci tree/help byte-identical.
+PASS uefi: enabled 9 cold boots, default and pure cut ISO/USB, exact-parent ISO; default ISO pci tree/help byte-identical.
+PASS 36 enabled status windows with unchanged complete block counters; ordinary EIO request separately proved.
+PASS 28 unmodified cold boots + 4 pinned smoke. Smoke contains intended two writes and restoration on dedicated scratch only.
+PASS host 24 exact cached states, invalid flag checks, 20 PE embedding checks, original build/reconnect evidence retained.
+PASS default versus exact parent ordinary/Live sizes and PE layout identical; enabled Live 1024000/1031680, headroom 7680 B.
