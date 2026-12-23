@@ -1,0 +1,5 @@
+# 源码与验收对应关系
+
+主仓提交 deebc7c06c2644b25ff9e494f7ae44f58fa7586e；精确父 0a26c64c8bd2d76ee80fdd282c1ab98743d024f9。
+本地验收提交 7062904d34e61d406279699831487cfd2dff89ef，与主仓提交的完整源码树均为 fc745a834e2471c7ba9b476ad603ee099090c48f，差异仅为提交元数据。
+prior-geometry-validation.tar.gz 对应早期未推工作树，历史失败不属于正式产品通过结果。

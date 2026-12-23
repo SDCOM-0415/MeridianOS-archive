@@ -1,0 +1,16 @@
+PASS exact replay patch ID, clean stock all/check/iso/usb; 1012736 bytes and 18944 headroom
+PASS bios stock smoke
+PASS bios default iso cold boot + TTY; media SHA and I/O unchanged
+PASS bios default usb cold boot + TTY; media SHA and I/O unchanged
+PASS bios mixed 1823 assertions and 4 unchanged disks, query window quiet
+PASS bios reject 1809 assertions and 2 unchanged disks, query window quiet
+PASS bios overflow 1802 assertions and 5 unchanged disks, query window quiet
+PASS bios empty 1802 assertions and 0 unchanged disks, query window quiet
+PASS uefi stock smoke
+PASS uefi default iso cold boot + TTY; media SHA and I/O unchanged
+PASS uefi default usb cold boot + TTY; media SHA and I/O unchanged
+PASS uefi mixed 1823 assertions and 4 unchanged disks, query window quiet
+PASS uefi reject 1809 assertions and 2 unchanged disks, query window quiet
+PASS uefi overflow 1802 assertions and 5 unchanged disks, query window quiet
+PASS uefi empty 1802 assertions and 0 unchanged disks, query window quiet
+PASS 14472 actual geometry assertions across 8 guests; 22 media checks; 4 stock Live boots + 2 stock smoke
