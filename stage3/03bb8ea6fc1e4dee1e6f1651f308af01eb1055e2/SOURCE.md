@@ -1,0 +1,5 @@
+# 源码与验收对应关系
+
+主仓提交 03bb8ea6fc1e4dee1e6f1651f308af01eb1055e2；精确父 95b3d9523a3cf0cb128c14bf9213f728d9d26fa3。
+本地实际验收提交 5d3ed2ef134898e03decb8d3f3541eb9d3a1e0fd；与主仓提交的完整源码树均为 949c6fbe60832494ecda3c32dec4873bf834cb4b，提交元数据不同。
+IPC_RECV_WORKER 默认关闭；对真实受信协作内核 worker 核验。没有用户态身份、view 投递或执行链。
