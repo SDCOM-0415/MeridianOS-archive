@@ -1,0 +1,1 @@
+PASS 8 boots, 1616 assertions, 12 query windows with zero I/O changes, 8 zero-write guest disks, 4 explicit synthetic mutations restored; dual stock smoke, two clean configs and 30,000 host rounds
