@@ -1,0 +1,7 @@
+PASS clean all/check with default and cut tools; dual boot Live ISO; stock two-chain TCG smoke
+PASS 3 real Shell/TTY C ASan+UBSan groups and localized glyph coverage, retaining first glyph failure
+PASS bios live 69 checks; zero OS-disk writes/flush, identical images
+PASS bios cut 7 checks; zero OS-disk writes/flush, identical images
+PASS uefi live 69 checks; zero OS-disk writes/flush, identical images
+PASS uefi cut 7 checks; zero OS-disk writes/flush, identical images
+PASS 30 real QMP PNGs: 14 stock, 14 Live, 2 cut

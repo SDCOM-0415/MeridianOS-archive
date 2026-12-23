@@ -1,0 +1,207 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=4993024 stack_bytes=65536 descriptor_bytes=24
+BIOS memory map entries=9
+MM: kernel PE split WP=1 NX=1
+MM: 2 MiB identity leaves=124 PE splits=1
+MM: self-test passed
+MEM total_pages=64028 free_pages=64000 cr3=0x0000000000100000
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+APIC: xAPIC id=0 IOAPIC id=0 PIT GSI=2 verified in IRR; PIC masked
+IRQ v1: APIC PIT=32 PS/2=64
+PS/2 keyboard ready
+PCI functions=6
+PCIe: segment=0 ECAM=0x00000000b0000000 admitted=0
+EARLY: ELF mapped and released; not run
+EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+DMA v1: vd0 coherent direct queue; no IOMMU isolation
+VIRTIO-BLK: ready sectors=4096 queue=1024
+RNG v1: unseeded (no trusted source)
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=en
+TTY=TTY1
+TTY1 OS:/> env MODE=off
+TTY1 OS:/> env MODE
+MODE=off
+TTY1 OS:/> env
+HOSTNAME=meridian
+USER=kernel-shell
+LANG=en
+TTY=TTY1
+MODE=off
+TTY1 OS:/> echo $MODE
+$MODE
+TTY1 OS:/> echo -- -v ${MODE} $$
+-v ${MODE} $$
+TTY1 OS:/> echo -v $MODE
+off
+TTY1 OS:/> tty
+TTY1 canonical echo=on intr=on
+TTY1 OS:/> echo -v $HOSTNAME $USER $LANG $TTY
+meridian kernel-shell en TTY1
+TTY1 OS:/> env HOSTNAME=no
+Built-in variable is read-only.
+TTY1 OS:/> env -u LANG
+Built-in variable is read-only.
+TTY1 OS:/> env EMPTY=
+TTY1 OS:/> env EMPTY
+EMPTY=
+TTY1 OS:/> echo -v a${EMPTY}b${UNSET}c $$MODE $9
+abc $MODE $9
+TTY1 OS:/> env -u EMPTY
+TTY1 OS:/> env EMPTY
+Variable not set.
+TTY1 OS:/> env TEXT=  $TTY | > untouched.txt  
+TTY1 OS:/> echo -v <${TEXT}>
+<  $TTY | > untouched.txt  >
+TTY1 OS:/> cat untouched.txt
+Path not found.
+TTY1 OS:/> env TEXT
+TEXT=  $TTY | > untouched.txt  
+TTY1 OS:/> OUTSIDE=value
+Unknown command. Type help.
+TTY1 OS:/> env UTF=?????? caf?? ????
+TTY1 OS:/> env UTF
+UTF=系统 café 🖥
+TTY1 OS:/> echo -v ???:$UTF
+明:系统 café 🖥
+TTY1 OS:/> env UTF=??
+Invalid command input.
+TTY1 OS:/> env UTF
+UTF=系统 café 🖥
+TTY1 OS:/> tty??
+Invalid command input.
+TTY1 OS:/> echo -- ${ unterminated
+${ unterminated
+TTY1 OS:/> echo -v no-prefix:${MODE} ${
+Invalid variable reference.
+TTY1 OS:/> env 9MODE=bad
+Invalid variable name or arguments.
+TTY1 OS:/> env _Abcdef0123456789=x
+Invalid variable name or arguments.
+TTY1 OS:/> echo -v no-prefix:$_Abcdef0123456789
+Invalid variable reference.
+TTY1 OS:/> env BIG=zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+TTY1 OS:/> echo -v ${BIG}${BIG}${BIG}${BIG}
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+TTY1 OS:/> echo -v x${BIG}${BIG}${BIG}${BIG}
+Expanded text exceeds 256 bytes.
+TTY1 OS:/> env BIG=zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+Invalid variable value or more than 64 bytes.
+TTY1 OS:/> env BIG
+BIG=zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+TTY1 OS:/> env A=x
+TTY1 OS:/> env B=x
+TTY1 OS:/> env C=x
+TTY1 OS:/> env D=x
+TTY1 OS:/> env E=ninth
+Terminal variable table is full.
+TTY1 OS:/> env A=replace
+TTY1 OS:/> env -u D
+TTY1 OS:/> env E=history-hidden
+TTY1 OS:/> history
+History (this terminal):
+1  cat untouched.txt
+2  env TEXT
+3  OUTSIDE=value
+4  env UTF
+5  env UTF
+6  echo -- ${ unterminated
+7  echo -v no-prefix:${MODE} ${
+8  echo -v no-prefix:$_Abcdef0123456789
+9  echo -v ${BIG}${BIG}${BIG}${BIG}
+10  echo -v x${BIG}${BIG}${BIG}${BIG}
+11  env BIG
+12  env -u D
+TTY1 OS:/> env E
+E=history-hidden
+TTY1 OS:/> lang zh-CN
+已切换至 zh-CN (简体中文)，仅本次 Live 有效。
+TTY1 OS:/> help env
+用法: env [NAME[=内容] | -u NAME]
+参数: 显示或设置当前终端的设置项。
+说明: 列出设置项，查看 NAME，用 NAME=内容 设置，或用 -u NAME 删除。
+HOSTNAME、USER、LANG、TTY 只读。最多 8 项，名称 16 字节，内容 64 字节。
+TTY1 OS:/> help echo
+用法: echo [--|-v] [文本]
+参数: 输出文本或设置输入回显。
+说明: echo on/off 切换输入回显；echo -- 按原文输出。
+echo -v 展开 $NAME 或 ${NAME} 后只输出；$$ 输出 $。保留符号，不执行命令。
+TTY1 OS:/> lang zh-TW
+已切換至 zh-TW (繁體中文)，僅本次 Live 有效。
+TTY1 OS:/> help env
+用法: env [NAME[=內容] | -u NAME]
+參數: 顯示或設定目前終端變量。
+說明: 列出變量，查看 NAME，用 NAME=內容 設定，或用 -u NAME 刪除。
+HOSTNAME、USER、LANG、TTY 唯讀。最多 8 個變量，名稱 16 位元組，內容 64 位元組。
+TTY1 OS:/> help echo
+用法: echo [--|-v] [文字]
+參數: 輸出文字或設定輸入回顯。
+說明: echo on/off 切換輸入回顯；echo -- 按原文輸出。
+echo -v 展開 $NAME 或 ${NAME} 後只輸出；$$ 輸出 $。保留符號，不執行指令。
+TTY1 OS:/> lang en
+Language: en (English). Live session only.
+TTY1 OS:/> help env
+Usage: env [NAME[=value] | -u NAME]
+Arguments: Show or change this terminal's variables.
+Description: List variables, show NAME, set NAME=value or remove with -u NAME.
+HOSTNAME, USER, LANG and TTY are read-only. Up to 8 variables; names 16 bytes, values 64 bytes.
+TTY1 OS:/> help echo
+Usage: echo [--|-v] [text]
+Arguments: Print text or set input echo.
+Description: echo on/off toggles input echo; echo -- always prints literally. Plain echo also prints literally.
+echo -v expands $NAME or ${NAME} into output only; $$ prints $. No quote or command parsing.
+TTY1 OS:/> clear
+[2J[HTTY1 OS:/> echo -v $TTY=$MODE
+TTY1=off
+TTY1 OS:/> tty
+TTY1 canonical echo=on intr=on
+TTY1 OS:/> 
+[VT2]
+TTY2 OS:/> env MODE
+Variable not set.
+TTY2 OS:/> env MODE=on
+TTY2 OS:/> echo -v $MODE
+on
+TTY2 OS:/> env TTY
+TTY=TTY2
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> env MODE
+MODE=off
+TTY1 OS:/> echo off
+ECHO off
+Type echo on to restore input echo.
+TTY1 OS:/> 
+off
+TTY1 OS:/> 
+ECHO on
+TTY1 OS:/> edit demo.txt
+Append text | :n number  :r N [text] replace  :i N [text] insert  :d [N] delete
+:p print  :clear erase  :wq save  :q cancel  :: literal colon
+edit> env MODE=ignored
+edit> echo -v $MODE
+edit> :r 1 replacement
+edit> :n
+1: replacement
+2: echo -v $MODE
+edit> :q
+Edit cancelled.
+TTY1 OS:/> env MODE
+MODE=off
+TTY1 OS:/> shutdown
+Shutting down...

@@ -1,0 +1,3 @@
+PASS legacy env/toggles, explicit expansion, inert text, empty values and separate VT states
+PASS slot/name/value limits, exact expansion cap, complete rejection of late errors and slot reuse
+PASS UTF-8 preservation and rollback, assignment redaction, editor isolation, session reinitialization

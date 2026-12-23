@@ -1,0 +1,109 @@
+{
+  "before": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "173d80f4608dc673087c8bf60c431dc5c62d8ab263e54c9020f9884fb242c482"
+  },
+  "after": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "173d80f4608dc673087c8bf60c431dc5c62d8ab263e54c9020f9884fb242c482"
+  },
+  "io_boot": {
+    "meridianboot": {
+      "rd_bytes": 1114112,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "io_after": {
+    "meridianboot": {
+      "rd_bytes": 1114112,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "checks": [
+    "legacy env exact",
+    "new variable via PS/2",
+    "lookup",
+    "env builtin prefix and mutable listing",
+    "plain echo $ remains literal",
+    "-- is 100 percent literal",
+    "only explicit expansion via PS/2",
+    "expanded off is not a switch",
+    "builtins render actual values",
+    "readonly variable overwrite",
+    "readonly variable remove",
+    "assign empty",
+    "query empty key",
+    "missing values and $$",
+    "remove empty key",
+    "unset key queried",
+    "literal value copied once",
+    "no recursive expansion, execution or redirect",
+    "no file created",
+    "non-echo arguments literal",
+    "bare assignment not dispatched",
+    "UTF-8 assignment preserved exactly",
+    "UTF-8 read returns original bytes",
+    "UTF-8 template and value on COM1",
+    "truncated UTF-8 assignment rejected",
+    "UTF-8 prior value remains",
+    "other non-ASCII command name still invalid",
+    "literal braces via --",
+    "malformed braces cannot emit partial output",
+    "illegal name cannot change table",
+    "overlong name rejected",
+    "overlength name in template",
+    "64-byte value",
+    "exact 256 bytes expanded",
+    "257 bytes emits only diagnostic",
+    "65-byte update rejected",
+    "no partial overwrite",
+    "fill slot A",
+    "fill slot B",
+    "fill slot C",
+    "fill slot D",
+    "ninth definition rejected",
+    "replace succeeds even at capacity",
+    "cleared slot can be reused",
+    "new definition after free",
+    "assignment omitted from ASCII history",
+    "variable value exists despite history omission",
+    "zh-CN env/echo help",
+    "zh-TW env/echo help",
+    "en env/echo help",
+    "clear VT1",
+    "VT1 value from COM1",
+    "VT1 still plain terminal",
+    "other VT does not inherit value",
+    "separate VT keyboard value",
+    "VT2 keyboard expansion",
+    "expanded on also has no toggle side effects",
+    "VT1 independent query",
+    "legacy echo off",
+    "blind text output still expands",
+    "legacy blind echo on",
+    "neighbor editor begins",
+    "editor retains literal env syntax",
+    "editor retains literal echo syntax",
+    "number and replace in editor",
+    "numbered editor preview",
+    "legacy editor cancel",
+    "editor did not change env",
+    "clean shutdown"
+  ]
+}
