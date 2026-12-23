@@ -1,0 +1,7 @@
+PASS clean default and cut all/check, genuine dual-El-Torito Live ISO, stock two-chain TCG smoke
+PASS host C ASan/UBSan groups and font coverage; first font failure and first 20s OVMF boot timeout retained
+PASS bios live exact COM1/PS2 transcript, no IDE/Virtio writes or flush, identical disk/boot SHA
+PASS bios cut exact COM1/PS2 transcript, no IDE/Virtio writes or flush, identical disk/boot SHA
+PASS uefi live exact COM1/PS2 transcript, no IDE/Virtio writes or flush, identical disk/boot SHA
+PASS uefi cut exact COM1/PS2 transcript, no IDE/Virtio writes or flush, identical disk/boot SHA
+PASS 28 final-run QMP images (14 smoke, 12 Live, 2 cut), plus first-round captures

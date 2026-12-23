@@ -1,0 +1,3 @@
+PASS literal output, spacing, quotes, no expansion, blind recovery and independent sessions
+PASS 7 valid UTF-8 boundaries, 13 invalid UTF-8 vectors, controls and unchanged ASCII command rules
+PASS maximal line, whole overlong line discarded and prompt usable after rejection

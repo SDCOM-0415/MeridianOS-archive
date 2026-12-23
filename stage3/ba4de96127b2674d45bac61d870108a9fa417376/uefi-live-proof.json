@@ -1,0 +1,80 @@
+{
+  "before": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "51afe4fd2508f0678646cf420963c3f549a1351a3962ffdaf2014c205fef2760"
+  },
+  "after": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "51afe4fd2508f0678646cf420963c3f549a1351a3962ffdaf2014c205fef2760"
+  },
+  "io_boot": {
+    "meridianboot": {
+      "rd_bytes": 1114112,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "io_after": {
+    "meridianboot": {
+      "rd_bytes": 1114112,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "checks": [
+    "blank",
+    "blank marker",
+    "unchanged literal spaces",
+    "literal quotes, backslash, metacharacters",
+    "syntax is not a prefix",
+    "literal --",
+    "marker requires exact word",
+    "literal off",
+    "literal on",
+    "non-exact old switch with trailing blank",
+    "non-exact old switch with extra separator",
+    "valid UTF-8 over serial",
+    "illegal continuation",
+    "truncated sequence",
+    "overlong",
+    "surrogate",
+    "beyond Unicode",
+    "C1 control",
+    "reject non-echo UTF-8",
+    "maximum line",
+    "whole overlong line rejected",
+    "ASCII history recall survives UTF-8",
+    "English help",
+    "zh-CN help",
+    "zh-TW help",
+    "clear VT1",
+    "COM1 text onscreen",
+    "legacy off",
+    "blind PS/2 text output VT1",
+    "blind tty",
+    "clear VT2",
+    "QMP PS/2 input on independent VT2",
+    "QMP literal off on VT2",
+    "VT2 attributes independent",
+    "legacy blind recovery",
+    "restored input echo",
+    "neighbor command",
+    "raw regression",
+    "UTF-8 printable output screenshot",
+    "clean shutdown"
+  ]
+}

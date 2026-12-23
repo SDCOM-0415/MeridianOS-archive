@@ -1,0 +1,130 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=4968448 stack_bytes=65536 descriptor_bytes=24
+BIOS memory map entries=9
+MM: kernel PE split WP=1 NX=1
+MM: 2 MiB identity leaves=124 PE splits=1
+MM: self-test passed
+MEM total_pages=64034 free_pages=64006 cr3=0x0000000000100000
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+APIC: xAPIC id=0 IOAPIC id=0 PIT GSI=2 verified in IRR; PIC masked
+IRQ v1: APIC PIT=32 PS/2=64
+PS/2 keyboard ready
+PCI functions=6
+PCIe: segment=0 ECAM=0x00000000b0000000 admitted=0
+EARLY: ELF mapped and released; not run
+EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+DMA v1: vd0 coherent direct queue; no IOMMU isolation
+VIRTIO-BLK: ready sectors=4096 queue=1024
+RNG v1: unseeded (no trusted source)
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> echo
+
+TTY1 OS:/> echo --
+
+TTY1 OS:/>   echo   a  b  
+  a  b  
+TTY1 OS:/> echo "a b" 'c' \ $X > >> -n
+"a b" 'c' \ $X > >> -n
+TTY1 OS:/> echoes
+Unknown command. Type help.
+TTY1 OS:/> echo -- --
+--
+TTY1 OS:/> echo --off
+--off
+TTY1 OS:/> echo -- off
+off
+TTY1 OS:/> echo -- on
+on
+TTY1 OS:/> echo off 
+off 
+TTY1 OS:/> echo  on
+ on
+TTY1 OS:/> echo ???????????? caf?? ????
+子午系统 café 🖥
+TTY1 OS:/> echo hidden-prefix ?
+Invalid command input.
+TTY1 OS:/> echo hidden-prefix ??
+Invalid command input.
+TTY1 OS:/> echo hidden-prefix ??
+Invalid command input.
+TTY1 OS:/> echo hidden-prefix ???
+Invalid command input.
+TTY1 OS:/> echo hidden-prefix ????
+Invalid command input.
+TTY1 OS:/> echo hidden-prefix ??
+Invalid command input.
+TTY1 OS:/> tty??
+Invalid command input.
+TTY1 OS:/> echo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TTY1 OS:/> echo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY1 OS:/> echo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TTY1 OS:/> help echo
+Usage: echo [--] [text]
+Arguments: Print text or set input echo.
+Description: Print text and a newline. echo on/off toggles input echo; echo -- on prints on.
+Additional spaces, quotes and backslashes are literal.
+TTY1 OS:/> lang zh-CN
+已切换至 zh-CN (简体中文)，仅本次 Live 有效。
+TTY1 OS:/> help echo
+用法: echo [--] [文本]
+参数: 输出文本或设置输入回显。
+说明: 输出文本并换行。echo on/off 切换输入回显；echo -- on 输出 on。
+空格和符号按原文输出。
+TTY1 OS:/> lang zh-TW
+已切換至 zh-TW (繁體中文)，僅本次 Live 有效。
+TTY1 OS:/> help echo
+用法: echo [--] [文字]
+參數: 輸出文字或設定輸入回顯。
+說明: 輸出文字並換行。echo on/off 切換輸入回顯；echo -- on 輸出 on。
+空格與符號按原文輸出。
+TTY1 OS:/> lang en
+Language: en (English). Live session only.
+TTY1 OS:/> clear
+[2J[HTTY1 OS:/> echo serial text
+serial text
+TTY1 OS:/> echo off
+ECHO off
+Type echo on to restore input echo.
+TTY1 OS:/> 
+blind text
+TTY1 OS:/> 
+TTY1 canonical echo=off intr=on
+TTY1 OS:/> 
+[VT2]
+TTY2 OS:/> clear
+[2J[HTTY2 OS:/> echo keyboard text
+keyboard text
+TTY2 OS:/> echo -- off
+off
+TTY2 OS:/> tty
+TTY2 canonical echo=on intr=on
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> 
+ECHO on
+TTY1 OS:/> tty
+TTY1 canonical echo=on intr=on
+TTY1 OS:/> whoami
+kernel-shell
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x03
+TTY1 OS:/> echo ???????????? caf?? ????
+子午系统 café 🖥
+TTY1 OS:/> shutdown
+Shutting down...

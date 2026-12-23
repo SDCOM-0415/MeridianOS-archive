@@ -1,0 +1,45 @@
+{
+  "before": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "6de906048512f63e9518209614f8e4f3d2b5e1310150255f58d72c949598c87c"
+  },
+  "after": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "6de906048512f63e9518209614f8e4f3d2b5e1310150255f58d72c949598c87c"
+  },
+  "io_boot": {
+    "meridianboot": {
+      "rd_bytes": 214528,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "io_after": {
+    "meridianboot": {
+      "rd_bytes": 214528,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "checks": [
+    "cut COM1 literal output",
+    "cut PS/2 literal off",
+    "cut echo off",
+    "cut tty still usable",
+    "cut echo on"
+  ]
+}
