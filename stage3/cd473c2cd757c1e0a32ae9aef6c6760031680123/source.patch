@@ -1,0 +1,440 @@
+From 9f1f0957a95a6de4981a4c8df647c2e1578bd5be Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Thu, 24 Dec 2026 00:51:59 +0800
+Subject: [PATCH] =?UTF-8?q?feat:=20=E4=B8=BA=20Live=20=E6=8F=90=E4=BE=9B?=
+ =?UTF-8?q?=E5=8D=95=E7=9B=98=20GPT=20=E4=B8=BB=E5=A4=87=E5=8F=AA=E8=AF=BB?=
+ =?UTF-8?q?=E6=A0=B8=E8=AF=81?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+
+diff --git a/Makefile b/Makefile
+index 02c6b096b381eff8e4f1fa82c1e6ad29dfe017bc..63aeef52d316b37f3a9e863706a6406b071ae95c 100644
+--- a/Makefile
++++ b/Makefile
+@@ -24,6 +24,12 @@ ifneq ($(MBR_CHAIN_DIAG)$(SHELL_TOOLS),11)
+ $(error MBR_CHAIN_DIAG must be 0 or 1 and requires SHELL_TOOLS=1)
+ endif
+ endif
++GPT_COPY_DIAG ?= 0
++ifneq ($(GPT_COPY_DIAG),0)
++ifneq ($(GPT_COPY_DIAG)$(SHELL_TOOLS),11)
++$(error GPT_COPY_DIAG must be 0 or 1 and requires SHELL_TOOLS=1)
++endif
++endif
+ FAT32_DIR_DIAG ?= 0
+ ifneq ($(FAT32_DIR_DIAG),0)
+ ifneq ($(FAT32_DIR_DIAG)$(SHELL_TOOLS)$(SHELL_FAT32),111)
+@@ -85,7 +91,7 @@ ifeq ($(EDU_VTD_PLAN),1)
+ SHELL_FLAGS += -DOS_EDU_VTD_PLAN=1
+ endif
+ SHELL_CONFIG := $(BUILD)/shell-modules.cfg
+-LIVE_STORAGE_DIAG_FLAGS := -DOS_FAT32_DIR_DIAG=$(FAT32_DIR_DIAG) -DOS_MBR_CHAIN_DIAG=$(MBR_CHAIN_DIAG)
++LIVE_STORAGE_DIAG_FLAGS := -DOS_FAT32_DIR_DIAG=$(FAT32_DIR_DIAG) -DOS_MBR_CHAIN_DIAG=$(MBR_CHAIN_DIAG) -DOS_GPT_COPY_DIAG=$(GPT_COPY_DIAG)
+ VERSION_HEADER := $(BUILD)/generated/os_build_version.h
+ # Pass literal input to the recipe as data, never as Make or shell source.
+ override VERSION := $(value VERSION)
+@@ -854,6 +860,12 @@ $(LIVE)/storage.obj: src/arch/x86_64/virtio_blk.c Makefile $(SHELL_CONFIG)
+ DEPS += $(LIVE)/storage.d
+ 
+ LIVE_OBJECTS := $(filter-out $(BUILD)/obj/src/arch/x86_64/virtio_blk.c.obj $(BUILD)/obj/src/boot/install.c.obj,$(OBJECTS)) $(LIVE)/storage.obj
++ifeq ($(GPT_COPY_DIAG),1)
++$(LIVE)/partuuid.obj: src/kernel/partuuid.rs src/kernel/gpt_copy_diag.rs rust-toolchain.toml Makefile $(SHELL_CONFIG)
++	@mkdir -p $(@D)
++	$(RUSTC) $(RUST_KERNEL_FLAGS) --cfg os_gpt_copy_diag --target x86_64-unknown-uefi -C no-redzone=yes $< -o $@
++LIVE_OBJECTS := $(subst $(BUILD)/obj/src/kernel/partuuid.rs.obj,$(LIVE)/partuuid.obj,$(LIVE_OBJECTS))
++endif
+ ifeq ($(MBR_CHAIN_DIAG),1)
+ LIVE_OBJECTS += $(BUILD)/obj/src/arch/x86_64/mbr_chain.c.obj
+ endif
+diff --git a/docs/bringup.md b/docs/bringup.md
+index d2c36ae27dd4a3a5d7f294790381f0e9abbe81fe..ce81380ebd079cffd8bb06a3c69d5173a0b2ff0f 100644
+--- a/docs/bringup.md
++++ b/docs/bringup.md
+@@ -229,6 +229,14 @@ make BUILD=build-min SHELL_TOOLS=0 SHELL_RAMFS=0 SHELL_FAT32=0 SHELL_LOCALE=0 IN
+ 
+ 检查不读文件系统或文件，不创建句柄、不挂载、不修复、不写盘或刷盘。AHCI 沿用现有身份复核（可发 IDENTIFY），不扫其他设备。媒体必须在其他写入方离线时使用；前后身份一致不等于对外部写入的原子快照。
+ 
++### 可选的 GPT 主备一致性检查
++
++`make GPT_COPY_DIAG=1`（默认关闭，需 `SHELL_TOOLS=1`）仅在 Live 编入 [受信内核接口](../include/os/gpt_copy_diag.h)，无 Shell 命令。调用者从当前清单显式选一个未挂载的受保护资料盘；沿用现有传统 Virtio/AHCI、身份与代次复核，媒体必须对其他写入方离线。该检查仅接受现有 512 字节、定型 128×128 字节 GPT 布局；先看保护性 MBR，不支持混合表和其他布局，不把没有保护性 MBR 当空盘。
++
++最多 67 次单扇区读，只访问 LBA 0、1、真实末扇区和前后各 32 个固定表扇区；从不跟随任意 LBA。分别核对主备表头、CRC、条目范围与标识重复；独立通过的两侧再按规范化表头和条目实际字节比较。可以报告一致、单侧通过、双方通过但分歧、两侧都未通过，或无法判定。遇设备读错立即停止，只记录失败阶段，不能继续复核时不宣称任何一侧通过；未读的一侧不是坏表。CRC 只用于检查完整性，不认证介质、判断新旧或决定采用哪份表。
++
++接口不返回分区、GUID、建议写入地址或挂载句柄，不修复、不读文件或写盘。原 `disk partuuid`、安装、启动和挂载规则不变；本接口不证明跨盘唯一或对并发外部写入获得原子快照。
++
+ ### 使用 `disk` 管理隔离的虚拟磁盘
+ 
+ 在 Shell 输入 `disk`，用 ↑/↓ 选磁盘或分区、Enter 执行、Esc 返回。两种输入后端使用同一套菜单事件。清单显示容量、控制器类型、可取得的型号及分区类型和文件系统。无法可靠识别时显示未知；不会把未知磁盘当空盘。删除和格式化均要两次明确确认，每次默认返回。
+diff --git a/include/os/gpt_copy_diag.h b/include/os/gpt_copy_diag.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7fa5249cbc1bcb9b08e9acd948fe1ac9fdb0b5b
+--- /dev/null
++++ b/include/os/gpt_copy_diag.h
+@@ -0,0 +1,35 @@
++#ifndef OS_GPT_COPY_DIAG_H
++#define OS_GPT_COPY_DIAG_H
++
++#include <os/install.h>
++
++enum os_gpt_copy_status_v1 {
++    OS_GPT_COPY_OK_V1, OS_GPT_COPY_INVALID_V1, OS_GPT_COPY_UNAVAILABLE_V1,
++    OS_GPT_COPY_IDENTITY_V1, OS_GPT_COPY_IO_V1,
++};
++enum os_gpt_pmbr_v1 {
++    OS_GPT_PMBR_UNREAD_V1, OS_GPT_PMBR_PROTECTIVE_V1,
++    OS_GPT_PMBR_ABSENT_V1, OS_GPT_PMBR_INVALID_V1, OS_GPT_PMBR_IO_V1,
++};
++enum os_gpt_side_v1 {
++    OS_GPT_SIDE_UNCHECKED_V1, OS_GPT_SIDE_PASSED_V1, OS_GPT_SIDE_SIGNATURE_V1,
++    OS_GPT_SIDE_UNSUPPORTED_V1, OS_GPT_SIDE_HEADER_CRC_V1, OS_GPT_SIDE_HEADER_FIELDS_V1,
++    OS_GPT_SIDE_ARRAY_CRC_V1, OS_GPT_SIDE_ENTRIES_V1,
++    OS_GPT_SIDE_HEADER_IO_V1, OS_GPT_SIDE_ARRAY_IO_V1,
++};
++enum os_gpt_consistency_v1 {
++    OS_GPT_NOT_DECIDED_V1, OS_GPT_AGREE_V1, OS_GPT_PRIMARY_ONLY_V1,
++    OS_GPT_BACKUP_ONLY_V1, OS_GPT_DISAGREE_V1, OS_GPT_NEITHER_PASSED_V1,
++};
++struct os_gpt_copy_report_v1 { uint32_t pmbr, primary, backup, consistency; };
++
++/* Opt-in trusted BSP Live caller, exactly one current cached inventory
++ * descriptor and distinct kernel output. OK means a completed observation,
++ * not a valid global disk inventory or authority. IO may report the one
++ * failed stage, but no other side remains certified. Other errors clear out.
++ * Passes are only structural within the supported format. No identifiers,
++ * partition rows, source preference, media edits or repair plan. */
++enum os_gpt_copy_status_v1 os_disk_gpt_copy_check_v1(const struct os_install_disk_v1 *selected,
++                                                     struct os_gpt_copy_report_v1 *out);
++
++#endif
+diff --git a/src/arch/x86_64/gpt_copy_diag.h b/src/arch/x86_64/gpt_copy_diag.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..24dd8d56d54a41b00fea02d6fbdf2e169f2df167
+--- /dev/null
++++ b/src/arch/x86_64/gpt_copy_diag.h
+@@ -0,0 +1,9 @@
++#ifndef X86_GPT_COPY_DIAG_H
++#define X86_GPT_COPY_DIAG_H
++#include <os/gpt_copy_diag.h>
++
++/* The provider lends one initialized 512-byte sector until the next call. */
++typedef const uint8_t *(*os_gpt_copy_read_v1)(void *context, uint32_t lba);
++enum os_gpt_copy_status_v1 os_gpt_copy_scan_v1(uint32_t sectors, os_gpt_copy_read_v1 read,
++                                               void *context, struct os_gpt_copy_report_v1 *out);
++#endif
+diff --git a/src/arch/x86_64/virtio_blk.c b/src/arch/x86_64/virtio_blk.c
+index c8be0557db2505dd068bbeb18357a828671d7a39..16a89061287ecb9bbe6c34e28f65a23d75595938 100644
+--- a/src/arch/x86_64/virtio_blk.c
++++ b/src/arch/x86_64/virtio_blk.c
+@@ -16,10 +16,15 @@
+ #endif
+ 
+ #include "block_geometry.h"
+-#if OS_MBR_CHAIN_DIAG
++#if OS_MBR_CHAIN_DIAG || OS_GPT_COPY_DIAG
+ #include <os/scheduler.h>
++#endif
++#if OS_MBR_CHAIN_DIAG
+ #include "mbr_chain.h"
+ #endif
++#if OS_GPT_COPY_DIAG
++#include "gpt_copy_diag.h"
++#endif
+ 
+ _Static_assert(sizeof(struct os_install_disk_v1) == 32, "inventory v1 stride");
+ 
+@@ -1390,6 +1395,69 @@ enum os_mbr_status_v1 os_disk_mbr_inspect_v1(const struct os_install_disk_v1 *se
+ }
+ #endif
+ 
++#if OS_GPT_COPY_DIAG
++_Static_assert(BYTES == 512 && sizeof(struct os_gpt_copy_report_v1) == 16, "GPT copy ABI");
++
++struct gpt_copy_target {
++    struct drive *disk;
++    uint32_t epoch;
++    bool excluded, invalidated;
++};
++
++static const uint8_t *read_gpt_copy_sector(void *context, uint32_t lba) {
++    struct gpt_copy_target *t = context;
++    if (unit != t->disk || unit->epoch != t->epoch || unit->capacity < 68 ||
++        lba >= unit->capacity || (lba > 33 && lba < unit->capacity - 33)) {
++        t->invalidated = true;
++        return NULL;
++    }
++    const uint8_t *sector = read_sectors(lba, 1);
++    if (sector && !lba &&
++        (match(sector + 440, (const uint8_t *)"MRDN", 4) ||
++         match(sector + 440, (const uint8_t *)"MRDU", 4) ||
++         match(sector + 384, (const uint8_t *)"MERIDIAN_DATA_MBR_V1", 20))) {
++        t->excluded = true;
++        return NULL;
++    }
++    return sector;
++}
++
++enum os_gpt_copy_status_v1 os_disk_gpt_copy_check_v1(const struct os_install_disk_v1 *selected,
++                                                     struct os_gpt_copy_report_v1 *out) {
++    if (!out || (uintptr_t)out % _Alignof(struct os_gpt_copy_report_v1)) return OS_GPT_COPY_INVALID_V1;
++    *out = (struct os_gpt_copy_report_v1){0};
++    if (!selected || (uintptr_t)selected % _Alignof(struct os_install_disk_v1) ||
++        !selected->ordinal) return OS_GPT_COPY_INVALID_V1;
++    if (!os_disk_live_v1() || !os_scheduler_service_context_v1() ||
++        selected->ordinal > found || found > OS_INSTALL_DISK_LIMIT)
++        return OS_GPT_COPY_UNAVAILABLE_V1;
++
++    struct drive *const previous = unit, *const dev = &drives[selected->ordinal - 1];
++    if (dev->kind != PROTECTED || dev == local_disk || dev == mounted ||
++        dev->data_ready || dev->capacity < 68 ||
++        (dev->type != OS_INSTALL_DISK_VIRTIO && dev->type != OS_INSTALL_DISK_AHCI))
++        return OS_GPT_COPY_UNAVAILABLE_V1;
++
++    enum os_gpt_copy_status_v1 result = OS_GPT_COPY_IDENTITY_V1;
++    if (disk_selected(selected)) {
++        struct gpt_copy_target target = {.disk = dev, .epoch = dev->epoch};
++        struct os_gpt_copy_report_v1 report;
++        result = os_gpt_copy_scan_v1(dev->capacity, read_gpt_copy_sector, &target, &report);
++        const bool endpoint = target.epoch == dev->epoch && disk_selected(selected);
++        if (target.excluded) result = OS_GPT_COPY_UNAVAILABLE_V1;
++        else if (target.invalidated) result = OS_GPT_COPY_IDENTITY_V1;
++        else if (result == OS_GPT_COPY_IO_V1) {
++            // The failed stage is an observation, not certification of any
++            // endpoint, header, or peer. The parser discarded all passes.
++            *out = report;
++        } else if (!endpoint) result = OS_GPT_COPY_IDENTITY_V1;
++        else if (result == OS_GPT_COPY_OK_V1) *out = report;
++    }
++    unit = previous;
++    return result;
++}
++#endif
++
+ #if OS_SHELL_TOOLS
+ _Static_assert(OS_INSTALL_DISK_LIMIT == 4 && OS_PARTUUID_ROWS == 16 &&
+                sizeof(struct os_partuuid_row_v1) == 56 && sizeof(struct os_partuuid_report_v1) == 976,
+diff --git a/src/kernel/gpt_copy_diag.rs b/src/kernel/gpt_copy_diag.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5a9aa89f4a09e75bc68d491dba97d2554c6cd753
+--- /dev/null
++++ b/src/kernel/gpt_copy_diag.rs
+@@ -0,0 +1,183 @@
++// Optional Live-only GPT observation. Share the PARTUUID parser's fixed
++// profile and serialized scratch, never its publishing/lookup path.
++use super::{crc32, crc32_extend, empty, guid, header, le32, le64, protective, valid,
++            Header, Scratch, BUSY, WORK};
++use core::{ffi::c_void, sync::atomic::Ordering};
++
++type Read = unsafe extern "C" fn(*mut c_void, u32) -> *const [u8; 512];
++
++#[repr(u32)]
++pub enum Status { Ok, Invalid, Unavailable, Io = 4 }
++
++#[repr(u32)]
++#[derive(Clone, Copy)]
++enum Pmbr { Unread, Protective, Absent, Invalid, Io }
++
++#[repr(u32)]
++#[derive(Clone, Copy, PartialEq)]
++enum Side {
++    Unchecked, Passed, Signature, Unsupported, HeaderCrc, HeaderFields,
++    ArrayCrc, Entries, HeaderIo, ArrayIo,
++}
++
++impl Side {
++    fn io(self) -> bool { matches!(self, Self::HeaderIo | Self::ArrayIo) }
++    fn failed(self) -> bool {
++        matches!(self, Self::Signature | Self::HeaderCrc | Self::HeaderFields |
++                       Self::ArrayCrc | Self::Entries)
++    }
++}
++
++#[repr(u32)]
++enum Consistency { NotDecided, Agree, PrimaryOnly, BackupOnly, Disagree, NeitherPassed }
++
++#[repr(C)]
++pub struct Report { pmbr: Pmbr, primary: Side, backup: Side, consistency: Consistency }
++
++impl Report {
++    const EMPTY: Self = Self { pmbr: Pmbr::Unread, primary: Side::Unchecked,
++                               backup: Side::Unchecked, consistency: Consistency::NotDecided };
++}
++
++const _: () = assert!(size_of::<Report>() == 16);
++
++struct Disk { read: Read, context: *mut c_void }
++impl Disk {
++    fn sector(&mut self, lba: u32) -> Option<&[u8; 512]> {
++        // SAFETY: caller supplies the synchronous contract; its loan is
++        // bounded by this borrow, which ends before the next read.
++        unsafe { (self.read)(self.context, lba).as_ref() }
++    }
++}
++
++fn check_header(mut sector: [u8; 512], last: u32, backup: bool) -> Result<Header, Side> {
++    if &sector[..8] != b"EFI PART" { return Err(Side::Signature); }
++    let size = le32(&sector, 12).map_err(|_| Side::HeaderFields)?;
++    if !(92..=512).contains(&size) { return Err(Side::HeaderFields); }
++    if size != 92 || le32(&sector, 8).ok() != Some(0x10000) { return Err(Side::Unsupported); }
++    let stored = le32(&sector, 16).map_err(|_| Side::HeaderFields)?;
++    sector[16..20].fill(0);
++    if crc32(&sector[..92]) != stored { return Err(Side::HeaderCrc); }
++    sector[16..20].copy_from_slice(&stored.to_le_bytes());
++
++    let here = if backup { last } else { 1 };
++    let peer = if backup { 1 } else { last };
++    if le64(&sector, 24).ok() != Some(u64::from(here)) || le64(&sector, 32).ok() != Some(u64::from(peer)) {
++        return Err(Side::HeaderFields);
++    }
++    let table = le64(&sector, 72).map_err(|_| Side::HeaderFields)?;
++    if table <= 1 || table >= u64::from(last) { return Err(Side::HeaderFields); }
++    if table != u64::from(if backup { last - 32 } else { 2 }) ||
++        le32(&sector, 80).ok() != Some(128) || le32(&sector, 84).ok() != Some(128) {
++        return Err(Side::Unsupported);
++    }
++    header(sector, last, backup).map_err(|_| Side::HeaderFields)
++}
++
++fn entry(p: &[u8], h: &Header, work: &mut Scratch, used: &mut usize) -> Option<()> {
++    if empty(p) { return Some(()); }
++    let kind = guid(p, 0).ok()?;
++    let id = guid(p, 16).ok()?;
++    let first = le64(p, 32).ok()?;
++    let last = le64(p, 40).ok()?;
++    if !valid(kind) || !valid(id) || id == h.id ||
++        le64(p, 48).ok()? & 0x0000_ffff_ffff_fff8 != 0 ||
++        first < h.first || first > last || last > h.last ||
++        work.ranges.iter().take(*used).any(|&(a, b)| first <= b && a <= last) ||
++        work.ids.iter().take(*used).any(|&other| id == other) { return None; }
++    *work.ranges.get_mut(*used)? = (first, last);
++    *work.ids.get_mut(*used)? = id;
++    *used += 1;
++    Some(())
++}
++
++fn check_side(disk: &mut Disk, last: u32, backup: bool, work: &mut Scratch, same: &mut bool)
++    -> Result<Header, Side>
++{
++    let here = if backup { last } else { 1 };
++    let start = if backup { last - 32 } else { 2 };
++    let h = check_header(*disk.sector(here).ok_or(Side::HeaderIo)?, last, backup)?;
++    let mut crc = u32::MAX;
++    let mut semantic = true;
++    let mut used = 0;
++    for offset in 0..32u32 {
++        let sector = disk.sector(start + offset).ok_or(Side::ArrayIo)?;
++        crc = crc32_extend(crc, sector);
++        let i = (offset as usize) * 512;
++        // Both indices are bounded by the fixed 32-sector profile.
++        let saved = work.primary.get_mut(i..i + 512).ok_or(Side::HeaderFields)?;
++        if backup {
++            if *same { *same = saved.iter().zip(sector).all(|(a, b)| a == b); }
++        } else {
++            saved.copy_from_slice(sector);
++        }
++        if semantic {
++            for p in sector.chunks_exact(128) {
++                if entry(p, &h, work, &mut used).is_none() {
++                    semantic = false;
++                    break;
++                }
++            }
++        }
++    }
++    if !crc != h.checksum { return Err(Side::ArrayCrc); }
++    if !semantic { return Err(Side::Entries); }
++    Ok(h)
++}
++
++fn observe(disk: &mut Disk, last: u32, work: &mut Scratch, out: &mut Report) -> Status {
++    let Some(mbr) = disk.sector(0) else {
++        out.pmbr = Pmbr::Io;
++        return Status::Io;
++    };
++    out.pmbr = match protective(mbr, last) {
++        Ok(true) => Pmbr::Protective,
++        Ok(false) => return { out.pmbr = Pmbr::Absent; Status::Ok },
++        Err(_) => return { out.pmbr = Pmbr::Invalid; Status::Ok },
++    };
++    let mut same = false;
++    let first = check_side(disk, last, false, work, &mut same);
++    out.primary = first.as_ref().map(|_| Side::Passed).unwrap_or_else(|s| *s);
++    if out.primary.io() {
++        *out = Report { primary: out.primary, ..Report::EMPTY };
++        return Status::Io;
++    }
++
++    same = first.is_ok();
++    let second = check_side(disk, last, true, work, &mut same);
++    out.backup = second.as_ref().map(|_| Side::Passed).unwrap_or_else(|s| *s);
++    if out.backup.io() {
++        // Preserve the failed stage, not any purported peer certification:
++        // the transport may have stopped and cannot attest the endpoint.
++        *out = Report { backup: out.backup, ..Report::EMPTY };
++        return Status::Io;
++    }
++
++    out.consistency = match (first, second) {
++        (Ok(a), Ok(b)) => if same && a == b { Consistency::Agree } else { Consistency::Disagree },
++        (Ok(_), Err(b)) if b.failed() => Consistency::PrimaryOnly,
++        (Err(a), Ok(_)) if a.failed() => Consistency::BackupOnly,
++        (Err(a), Err(b)) if a.failed() && b.failed() => Consistency::NeitherPassed,
++        _ => Consistency::NotDecided,
++    };
++    Status::Ok
++}
++
++/// # Safety
++/// Output is a distinct kernel object; read lends up to one full sector.
++#[no_mangle]
++pub unsafe extern "C" fn os_gpt_copy_scan_v1(sectors: u32, read: Option<Read>,
++                                               context: *mut c_void, out: *mut Report) -> Status {
++    if out.is_null() || !out.is_aligned() { return Status::Invalid; }
++    out.write(Report::EMPTY);
++    let Some(read) = read else { return Status::Invalid; };
++    if sectors < 68 { return Status::Invalid; }
++    if BUSY.compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed).is_err() {
++        return Status::Unavailable;
++    }
++    // Only this call holds the same scratch reservation as PARTUUID.
++    let mut disk = Disk { read, context };
++    let result = observe(&mut disk, sectors - 1, &mut *WORK.0.get(), &mut *out);
++    BUSY.store(false, Ordering::Release);
++    result
++}
+diff --git a/src/kernel/partuuid.rs b/src/kernel/partuuid.rs
+index 6c7383c4f209e26a08d6101d3318b04eb0f14084..87e0bea032751530fa4f928f11c07be31c7a76aa 100644
+--- a/src/kernel/partuuid.rs
++++ b/src/kernel/partuuid.rs
+@@ -4,6 +4,9 @@
+ // visible rows and primary-only probe cannot establish global uniqueness.
+ use core::{cell::UnsafeCell, slice, sync::atomic::{AtomicBool, Ordering}};
+ 
++#[cfg(os_gpt_copy_diag)]
++mod gpt_copy_diag;
++
+ const DISKS: usize = 4;
+ const ENTRIES: usize = 128;
+ const ROWS: usize = 16;
+@@ -84,15 +87,17 @@ fn le32(b: &[u8], at: usize) -> Result<u32, Status> { Ok(u32::from_le_bytes(fiel
+ fn le64(b: &[u8], at: usize) -> Result<u64, Status> { Ok(u64::from_le_bytes(field(b, at)?)) }
+ fn empty(b: &[u8]) -> bool { b.iter().all(|&x| x == 0) }
+ 
+-fn crc32(bytes: &[u8]) -> u32 {
+-    let mut crc = u32::MAX;
++#[inline(always)]
++fn crc32_extend(mut crc: u32, bytes: &[u8]) -> u32 {
+     for &b in bytes {
+         crc ^= u32::from(b);
+         for _ in 0..8 { crc = (crc >> 1) ^ if crc & 1 != 0 { 0xedb88320 } else { 0 }; }
+     }
+-    !crc
++    crc
+ }
+ 
++fn crc32(bytes: &[u8]) -> u32 { !crc32_extend(u32::MAX, bytes) }
++
+ struct Disk { index: u32, count: u32, read: Read }
+ impl Disk {
+     // Borrow the transport's one staging buffer only until the next read.
