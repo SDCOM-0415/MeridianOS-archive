@@ -1,0 +1,32 @@
+
+default-final
+ 474624 esp/EFI/BOOT/BOOTX64.EFI
+1014784 live/BOOTX64.EFI
+1489408 total
+ae92fe7995284879c078bdff797a259390d0cbbfa87562f4d12ca9b429f119f5  esp/EFI/BOOT/BOOTX64.EFI
+4ceea243d7dd16bf47abdd8f7c4ada622ee5f07f7e61426a1ecd635423036eda  live/BOOTX64.EFI
+0515959ad7b39293f36015b852dbc40b6c17326a7253383cf7c3352232bc9343  MeridianOS-x86_64.iso
+a5213b3faaaffcc91a89b8ca19bacfcd241db4ee24deb5745f681e16a44ac16f  MeridianOS-x86_64-usb.img
+ 0001:0003d370       os_config_import_installed_data_v1 000000000023e370     import.c.obj
+ 0001:0003cf60       os_config_import_ramfs_v1  000000000023df60     import.c.obj
+
+cut-final
+ 474112 esp/EFI/BOOT/BOOTX64.EFI
+1013760 live/BOOTX64.EFI
+1487872 total
+76201c67ec597f8137ef6690272aef264e55d5d4cad5a5bcdb0773ff569704b7  esp/EFI/BOOT/BOOTX64.EFI
+e28d451ab4b8a44e017c4cccd2e183146f21d6d889f7d0e3e882258d25f02faf  live/BOOTX64.EFI
+d329c362af61e6917e73e4c5c6f100e72c053271d1afedc4669d8a708e56aa85  MeridianOS-x86_64.iso
+02726389482ec063627e30f8d9f0b732d811cd230a3c868a6cace332f8da448c  MeridianOS-x86_64-usb.img
+ 0001:0003ce40       os_config_import_ramfs_v1  000000000023de40     import.c.obj
+
+fixture
+ 476672 esp/EFI/BOOT/BOOTX64.EFI
+1018880 live/BOOTX64.EFI
+1495552 total
+15982fcdd198d9d16e3c8ba3289a5cca4c16f3f5f99d1509f8f03e0ec0ef10a7  esp/EFI/BOOT/BOOTX64.EFI
+51f599a98c386030a0349c20dc0f6f82d3d96c7150b806c41aaeba468befe014  live/BOOTX64.EFI
+057debf663592d2794b9e10469efc010cd9943ae31c973cc58c7423296acb198  MeridianOS-x86_64.iso
+b768c39aec3cc71754e9b742e68ffdbf9f3f95abbf0aa3600cde58b58715425c  MeridianOS-x86_64-usb.img
+ 0001:0003d9f0       os_config_import_installed_data_v1 000000000023e9f0     import.c.obj
+ 0001:0003d5e0       os_config_import_ramfs_v1  000000000023e5e0     import.c.obj
