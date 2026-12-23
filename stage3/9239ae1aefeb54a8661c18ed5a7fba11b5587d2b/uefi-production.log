@@ -1,0 +1,4 @@
+PASS uefi-default kernel root restored/unchanged, no PML4[1], TTY/sched/mem/shutdown ['EARLY: ELF mapped and released; not run', 'EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0']
+PASS uefi-iso kernel root restored/unchanged, no PML4[1], TTY/sched/mem/shutdown ['EARLY: ELF mapped and released; not run', 'EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0']
+PASS uefi-no-nx kernel root restored/unchanged, no PML4[1], TTY/sched/mem/shutdown ['EARLY: protected paging unavailable']
+PASS uefi-noearly kernel root restored/unchanged, no PML4[1], TTY/sched/mem/shutdown []

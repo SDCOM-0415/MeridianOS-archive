@@ -1,0 +1,14 @@
+PASS immutable ELF SHA256 357759b77e0beb6595390a6c1df0ff0776d889886b91f5bba770580bfa343e90
+PASS default make all check iso live-usb; SeaBIOS + OVMF smoke cold/reset
+PASS noearly make all check iso live-usb; SeaBIOS + OVMF smoke cold/reset
+PASS host: 2 modes x (91 injected OOM points, 2048 reuse cycles), low table exhaustion and 5 GiB backing
+PASS bios A: CPL0 CR3=0x122000, supervisor aliases, RX/RW+NX, both stack guards, BSS=0x1200
+PASS bios B: CPL0 CR3=0x12d000, supervisor aliases, RX/RW+NX, both stack guards, BSS=0x2200
+PASS bios: default, Live ISO, NX disabled, EARLY_ELF=0, CPL0 probe; 22 distinct frames zeroed, free pages=64281
+QMP probe bios commands 73 physical page captures 54
+PASS uefi A: CPL0 CR3=0x12d000, supervisor aliases, RX/RW+NX, both stack guards, BSS=0x1200
+PASS uefi B: CPL0 CR3=0x138000, supervisor aliases, RX/RW+NX, both stack guards, BSS=0x2200
+PASS uefi: default, Live ISO, NX disabled, EARLY_ELF=0, CPL0 probe; 22 distinct frames zeroed, free pages=52306
+QMP probe uefi commands 73 physical page captures 54
+PASS 66 original framebuffer screenshots (including development and clean smoke)
+Scope: kernel-mode translation and reclaim only. No user code, Ring 3, syscall, fault recovery, KVM or hardware claim.

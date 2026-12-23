@@ -1,0 +1,26 @@
+cff1e0625fe5918a7e9288837d846d6fec7bfff1 5f171ec6eddbb1fdbad5cb5472b0b415ebedbf7d 237ca45ebfa9744093399641e01cba2a76ad4a43 feat: 为早期静态 ELF 建立独立用户页表和可核验回收路径
+42c5c5a930ef43c9a1acd4cfa6cbb6a840d49971b505c72e09274611d63807e2 Makefile
+62fe469e28a1bba7dde6e565ee93f1a3560208c2fae8adef87c4d8243649083f README.md
+e6a290d2afdbcbaf3f0cef3ed4b6a5081d60a6b9e4c586c93953447936e32419 docs/bringup.md
+a1df65e2a95c841933c84979474d356edf29dffb4b53f8638d99456525c157ab docs/decisions.md
+addd65a643fe930729706d9c0036e3d947b64f04f59d912d6608e9c826573b03 docs/design.md
+8ad1eaa18f385dc1631262d3ca8526ff6b121288ae5d79778ba46d05ef9ae89b docs/roadmap.md
+df8e5200d801041c4f977e59d69d92822ec63199dab545b59e4ccfa21cc58044 include/os/user_space.h
+9ae05e7d6548e949112983a6e7529db53b2cd6d36944abd0c29a990563d3b569 src/arch/x86_64/early_elf.rs
+e760c8e810c0e3bb68ec7bb72768eb2f038255ac0d394af8b841a0830e3463ae src/arch/x86_64/paging.c
+3c47d22eaf7b15da716e426045008e1caca740614031902543193ace0cba4b6e src/arch/x86_64/user_tables.rs
+a14f124917275790aab669ba8756ffc1f393cf431a44897d17ce14945765898e src/kernel/early_plan.rs
+fc12cd56697cc6839b931aca463fb9862e6c67acc989457715b964aa837fa23b src/kernel/main.c
+3c9b4115041316af5a6cc286ce09005fb9f5af10dac286ff8350a3a4e6d38537 src/kernel/memory.c
+c4233b43b01dff59bc25f7af78fb1220a2f00e1f722e9238a0b43df30e3321a5 src/kernel/user_frames.h
+b000991b91872b5534ebc8cfc3c869321c547fc97af5b72415b8d3aeece3911a src/kernel/user_space.rs
+PASS documentation, relative links, unchanged milestones; no CI or test files
+PASS probe adds one caller in separate export; all other source files match
+default direct call order: os_paging_init os_scheduler_init os_boot_get_early_v1 os_user_space_create_v1 os_user_space_query_v1 os_user_space_destroy_v1 os_iommu_init_v1 os_disk_init_v1
+default esp/EFI/BOOT/BOOTX64.EFI size 365056 bytes, remaining before packed cap 666624
+default live/BOOTX64.EFI size 796160 bytes, remaining before packed cap 235520
+PASS plan called internally, no CR3 writes in manager; probe and production use identical early.img
+noearly direct call order: os_paging_init os_scheduler_init os_iommu_init_v1 os_disk_init_v1
+noearly esp/EFI/BOOT/BOOTX64.EFI size 352768 bytes, remaining before packed cap 678912
+noearly live/BOOTX64.EFI size 771072 bytes, remaining before packed cap 260608
+PASS EARLY_ELF=0: no payload, parser, frame hooks, manager or root hook
