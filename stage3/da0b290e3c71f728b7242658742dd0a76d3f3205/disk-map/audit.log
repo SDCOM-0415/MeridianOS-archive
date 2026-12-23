@@ -1,0 +1,7 @@
+PASS clean all/check/iso/live-usb and default dual-firmware smoke; no integration hook
+PASS ASan/UBSan C adapter, original parser route, 10 map policy cases + three cut configurations
+PASS bios exact 8 cases; unchanged CR3 and free pages, scrubbed 8 KiB, zero disk writes
+PASS bios changed 2 cases; unchanged CR3 and free pages, scrubbed 8 KiB, zero disk writes
+PASS uefi exact 8 cases; unchanged CR3 and free pages, scrubbed 8 KiB, zero disk writes
+PASS uefi changed 2 cases; unchanged CR3 and free pages, scrubbed 8 KiB, zero disk writes
+PASS 22 original QMP images; no disk program execution or user ABI
