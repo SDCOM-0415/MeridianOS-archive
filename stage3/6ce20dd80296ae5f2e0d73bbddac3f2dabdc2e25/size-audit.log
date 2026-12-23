@@ -1,0 +1,38 @@
+old-tree live 1012736 remaining 18944 SHA256 2e89ba98a1b701658ba63e785b33358dcc640951f0a6a282f9f4e2be7083a5b0 {'.text': (370391, 370688), '.rdata': (611475, 611840), '.data': (4058176, 22016), '.early': (4112, 4608), '.reloc': (2476, 2560)}
+old-tree installed 473600 remaining 558080 SHA256 acbad77ce95a2e090aac6be96c7557c6bbe85e363d8fc55afb82c4068489d1f9 {'.text': (356084, 356352), '.rdata': (86591, 87040), '.data': (3012297, 22016), '.early': (4112, 4608), '.reloc': (2476, 2560)}
+preliminary-default-on live 1029632 remaining 2048 SHA256 429fefa6326ea10842f722ad8dc6a43296eaa6acc927984e5e2db2d2172baaab {'.text': (379063, 379392), '.rdata': (619523, 620032), '.data': (4058176, 22016), '.early': (4112, 4608), '.reloc': (2480, 2560)}
+preliminary-default-on installed 481280 remaining 550400 SHA256 cc4b7901c0cfb667c000eee92ef318828f74724977ba8c32f2e94aead19e0242 {'.text': (363680, 364032), '.rdata': (86967, 87040), '.data': (3012300, 22016), '.early': (4112, 4608), '.reloc': (2476, 2560)}
+final-default live 1012736 remaining 18944 SHA256 0c0945a0519567540c57794d2df5dbf6c66badcd695682ebf303e0a2e3a98979 {'.text': (370391, 370688), '.rdata': (611475, 611840), '.data': (4058176, 22016), '.early': (4112, 4608), '.reloc': (2476, 2560)}
+final-default installed 473600 remaining 558080 SHA256 6878dde66ddf9244daabc993517e730c6cee26b278dffd23615e109cfbbe0130 {'.text': (356084, 356352), '.rdata': (86591, 87040), '.data': (3012297, 22016), '.early': (4112, 4608), '.reloc': (2476, 2560)}
+final-enabled live 1021952 remaining 9728 SHA256 c57df4c2d662039440cc0c9e78c42cfb7605ec8d67000216de97b0f3bbc3fb21 {'.text': (379063, 379392), '.rdata': (611843, 612352), '.data': (4058176, 22016), '.early': (4112, 4608), '.reloc': (2488, 2560)}
+final-enabled installed 473600 remaining 558080 SHA256 c5454f79db5329eacee7c5bbe9f2191a0d0ef4e2e37b42b14cdf78907f5a0a4e {'.text': (356084, 356352), '.rdata': (86591, 87040), '.data': (3012297, 22016), '.early': (4112, 4608), '.reloc': (2476, 2560)}
+opt-in-probe live 1026560 remaining 5120 SHA256 a05400d06ba182f8255e7d22e4688a6ee468ec377f7c02fe245aaf510438c239 {'.text': (383623, 384000), '.rdata': (612035, 612352), '.data': (4067808, 22016), '.early': (4112, 4608), '.reloc': (2496, 2560)}
+opt-in-probe installed 473600 remaining 558080 SHA256 f66b9a20f97e8f988b68bc97cdbc880652802ce0348b58398b74f96e29fbf476 {'.text': (356084, 356352), '.rdata': (86591, 87040), '.data': (3012297, 22016), '.early': (4112, 4608), '.reloc': (2476, 2560)}
+preliminary-default-on Live change: 16896 {'.text': (8672, 8704), '.rdata': (8048, 8192), '.data': (0, 0), '.early': (0, 0), '.reloc': (4, 0)}
+final-default Live change: 0 {'.text': (0, 0), '.rdata': (0, 0), '.data': (0, 0), '.early': (0, 0), '.reloc': (0, 0)}
+final-enabled Live change: 9216 {'.text': (8672, 8704), '.rdata': (368, 512), '.data': (0, 0), '.early': (0, 0), '.reloc': (12, 0)}
+opt-in-probe Live change: 13824 {'.text': (13232, 13312), '.rdata': (560, 512), '.data': (9632, 0), '.early': (0, 0), '.reloc': (20, 0)}
+old live 0002:000153f0 os_install_pe_size 00000000002713f0 payload.obj
+old live 0002:000153f4 os_install_pe 00000000002713f4 payload.obj
+old live 0002:00088df4 pe_end 00000000002e4df4 payload.obj
+preliminary-on live 0001:00012a10 os_storage_fat32_root_diag_v1 0000000000213a10 module_services.c.obj
+preliminary-on live 0001:00050250 os_fat32_diag_capture_v1 0000000000251250 fat32_diag.rs.obj
+preliminary-on live 0001:00050cf0 os_fat32_diag_name_v1 0000000000251cf0 fat32_diag.rs.obj
+preliminary-on live 0001:000546c0 os_disk_fat32_root_diag_v1 00000000002556c0 storage.obj
+preliminary-on live 0002:00015560 os_install_pe_size 0000000000273560 payload.obj
+preliminary-on live 0002:00015564 os_install_pe 0000000000273564 payload.obj
+preliminary-on live 0002:0008ad64 pe_end 00000000002e8d64 payload.obj
+preliminary-on installed 0001:000100d0 os_disk_fat32_root_diag_v1 00000000002110d0 virtio_blk.c.obj
+preliminary-on installed 0001:0001a710 os_storage_fat32_root_diag_v1 000000000021b710 module_services.c.obj
+preliminary-on installed 0001:00057f50 os_fat32_diag_capture_v1 0000000000258f50 fat32_diag.rs.obj
+preliminary-on installed 0001:000589f0 os_fat32_diag_name_v1 00000000002599f0 fat32_diag.rs.obj
+final-default live 0002:000153f0 os_install_pe_size 00000000002713f0 payload.obj
+final-default live 0002:000153f4 os_install_pe 00000000002713f4 payload.obj
+final-default live 0002:00088df4 pe_end 00000000002e4df4 payload.obj
+final-enabled live 0001:00050e80 os_disk_fat32_root_diag_v1 0000000000251e80 storage.obj
+final-enabled live 0001:00055420 os_storage_fat32_root_diag_v1 0000000000256420 module_services.obj
+final-enabled live 0001:00057da0 os_fat32_diag_capture_v1 0000000000258da0 fat32_diag.rs.obj
+final-enabled live 0001:00058840 os_fat32_diag_name_v1 0000000000259840 fat32_diag.rs.obj
+final-enabled live 0002:00015560 os_install_pe_size 0000000000273560 payload.obj
+final-enabled live 0002:00015564 os_install_pe 0000000000273564 payload.obj
+final-enabled live 0002:00088f64 pe_end 00000000002e6f64 payload.obj
