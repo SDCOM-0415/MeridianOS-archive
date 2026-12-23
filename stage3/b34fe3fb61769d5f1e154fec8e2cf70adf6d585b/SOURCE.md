@@ -1,0 +1,5 @@
+# 源码与验收对应关系
+
+主仓提交 b34fe3fb61769d5f1e154fec8e2cf70adf6d585b；精确父 e598f1fbfeb4cb52e39ccdd070809e97bc039864。
+本地实际验收提交 4880e4e5549dda11fd551594832f19f6b2f4cc99；与主仓提交的完整源码树均为 039b84e9fcf8f9ee0a502eadad12145439ef8f40，提交元数据不同。
+RAMFS_DELETE_NOTIFY 默认关闭；外置验证仅涉及可信 RAMFS 私有普通文件内存状态，未改变用户 rm 或磁盘写入行为。
