@@ -1,0 +1,7 @@
+Meridian OS tools: tools-20261222-gnu-rm @ f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da
+fault bios q35 TCG 1 CPU 256M -cpu max,+rdseed,+rdrand
+  tty: actual VGA 1024x768
+  PASS fault bios: unseeded (reseed failed); scheduler free pages 64266 -> 64266; TTY and fixture intact
+fault uefi q35 TCG 1 CPU 256M -cpu max,+rdseed,+rdrand
+  tty: actual VGA 1280x800
+  PASS fault uefi: unseeded (reseed failed); scheduler free pages 53118 -> 53118; TTY and fixture intact

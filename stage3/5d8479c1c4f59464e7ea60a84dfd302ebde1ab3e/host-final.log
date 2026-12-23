@@ -1,0 +1,6 @@
+NIST CAVP drbgvectors_no_reseed.zip/HMAC_DRBG.rsp: SHA-256, no customization or additional input, 60 cases
+NIST CAVP drbgvectors_pr_false.zip/HMAC_DRBG.rsp: SHA-256, no customization or additional input, 60 cases
+PASS absent CPU, malformed HAL spans, 7 partial/CF failures, 14 stuck-word and 21 duplicate positions
+PASS final legal retry (7 x 32), wrong context, nested calls, context wipe on stop
+PASS lengths 1..256, guards and overflow, mandatory reseed on request 257, 9 reseed failures: unchanged output + cleared state; explicit restart required
+PASS 120/120 NIST CAVP HMAC_DRBG/SHA-256 functional vectors: 60 instantiate + 60 instantiate/reseed; two generates, second result matched

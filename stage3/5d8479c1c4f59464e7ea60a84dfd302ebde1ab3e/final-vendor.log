@@ -1,0 +1,14 @@
+MATCH LICENSE.txt 771bf18c8633ea69ec9b07d2e604c4b99b7bef41b0f5ce6385d24df4448f61ca
+MATCH src/rand/hmac_drbg.c f2e1974ee32a591ec8ca4b9194d8ec4fd624549ef688f233bef79634a86bea1b
+MATCH src/mac/hmac.c 2c10c0e19dbfc168acd8493e555b0fdbcca37491cde049007d62bdae6f9ef4ee
+MATCH src/hash/sha2small.c 9e54f88610a5cc3adc92ab5a91cd21989695566d792a439c84ff176e5c6c0b0f
+MATCH src/codec/dec32be.c ebd7bf469655a9e4de4b3d1d01d4c54f19117def3e3b918242629c150979bd9c
+MATCH src/codec/enc32be.c 8090b5bd6959586e769814e9d3698ac1c454e31ee4dfd5a2b2eb95a805063ae4
+MATCH inc/bearssl_hash.h literal line ranges: [(221, 351), (389, 399), (484, 494), (561, 759), (782, 792), (886, 886), (995, 1006), (1077, 1086)]
+MATCH inc/bearssl_hmac.h literal line ranges: [(66, 71), (84, 85), (110, 116), (136, 137), (183, 183), (200, 200)]
+MATCH inc/bearssl_rand.h literal line ranges: [(134, 267)]
+MATCH src/inner.h literal line ranges: [(533, 547), (565, 579), (595, 607), (646, 646), (648, 648), (1592, 1597)]
+PASS BearSSL 0.6 upstream bytes + MIT notice and selected declarations
+PASS embedded license: trusted/esp/EFI/BOOT/BOOTX64.EFI
+PASS embedded license: trusted/live/BOOTX64.EFI
+PASS embedded license: trusted/meridian-bios.img
