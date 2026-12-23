@@ -1,0 +1,2 @@
+PASS bios normal 64-bit HPET stopped, hpet=off absent, untouched media
+PASS uefi normal 64-bit HPET stopped, hpet=off absent, untouched media
