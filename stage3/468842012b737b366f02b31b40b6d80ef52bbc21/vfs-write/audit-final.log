@@ -1,0 +1,11 @@
+PASS bios-virtio (1024, 768) 1188 assertions: refusal window no disk I/O, full SHA fixed
+PASS uefi-virtio (1280, 800) 1188 assertions: refusal window no disk I/O, full SHA fixed
+PASS bios-ahci (1024, 768) 1188 assertions: refusal window no disk I/O, full SHA fixed
+PASS uefi-ahci (1280, 800) 1188 assertions: refusal window no disk I/O, full SHA fixed
+PASS bios-fat32 (1024, 768) 1213 assertions: refusal window no disk I/O, full SHA fixed
+PASS uefi-fat32 (1280, 800) 1213 assertions: refusal window no disk I/O, full SHA fixed
+PASS bios-noram (1024, 768) 62 assertions: refusal window no disk I/O, full SHA fixed
+PASS uefi-noram (1280, 800) 62 assertions: refusal window no disk I/O, full SHA fixed
+PASS bios stock smoke, actual screen
+PASS uefi stock smoke, actual screen
+PASS stock and 8 actual fixture boots, 7302 guest assertions, 8 whole-media checks and read/write/flush quiet windows
