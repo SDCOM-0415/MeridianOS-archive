@@ -1,0 +1,225 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | dev
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=4997120 stack_bytes=65536 descriptor_bytes=24
+BIOS memory map entries=9
+MM: kernel PE split WP=1 NX=1
+MM: 2 MiB identity leaves=124 PE splits=1
+MM: self-test passed
+MEM total_pages=64027 free_pages=63999 cr3=0x0000000000100000
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+APIC: xAPIC id=0 IOAPIC id=0 PIT GSI=2 verified in IRR; PIC masked
+IRQ v1: APIC PIT=32 PS/2=64
+PS/2 keyboard ready
+PCI functions=6
+PCIe: segment=0 ECAM=0x00000000b0000000 admitted=0
+EARLY: ELF mapped and released; not run
+EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+DMA v1: vd0 coherent direct queue; no IOMMU isolation
+VIRTIO-BLK: ready sectors=4096 queue=1024
+RNG v1: unseeded (no trusted source)
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> echo one > /out.txt
+one > /out.txt
+TTY1 OS:/> echo -- -o two >> /out.txt
+-o two >> /out.txt
+TTY1 OS:/> env CMD=run > /out.txt
+TTY1 OS:/> echo -v $CMD
+run > /out.txt
+TTY1 OS:/> cat /out.txt
+Path not found.
+TTY1 OS:/> echo -o first > /out.txt
+Saved to RAMFS.
+TTY1 OS:/> echo -o next >> /out.txt
+Saved to RAMFS.
+TTY1 OS:/> cat /out.txt
+first
+next
+TTY1 OS:/> echo -o  $CMD  >>  /out.txt
+Saved to RAMFS.
+TTY1 OS:/> cat /out.txt
+first
+next
+ $CMD 
+TTY1 OS:/> echo -o last > /out.txt
+Saved to RAMFS.
+TTY1 OS:/> cat /out.txt
+last
+TTY1 OS:/> echo -o > /blank.txt
+Saved to RAMFS.
+TTY1 OS:/> echo -o >> /empty.txt
+Saved to RAMFS.
+TTY1 OS:/> cat /blank.txt
+
+TTY1 OS:/> cat /empty.txt
+
+TTY1 OS:/> echo -o ?????? caf?? > /utf.txt
+Saved to RAMFS.
+TTY1 OS:/> cat /utf.txt
+系统 café
+TTY1 OS:/> mkdir /notes
+TTY1 OS:/> echo -o nested > /notes/one.txt
+Saved to RAMFS.
+TTY1 OS:/> cat /notes/one.txt
+nested
+TTY1 OS:/> mkdir /boot
+TTY1 OS:/> write /boot/check old
+TTY1 OS:/> echo -o wrong > /boot/check
+Output target is protected.
+TTY1 OS:/> cat /boot/check
+old
+TTY1 OS:/> echo -o denied >> /
+Output target is protected.
+TTY1 OS:/> echo -o denied >> /mnt
+Output target is protected.
+TTY1 OS:/> echo -o denied >> /mnt/data/x
+Output target is protected.
+TTY1 OS:/> echo -o denied >> /dev/sda
+Output target is protected.
+TTY1 OS:/> echo -o denied >> /proc/x
+Output target is protected.
+TTY1 OS:/> echo -o denied >> /sys/test
+Output target is protected.
+TTY1 OS:/> echo -o invalid > /notes
+Invalid output target.
+TTY1 OS:/> echo -o invalid > /notes/
+Invalid output target.
+TTY1 OS:/> echo -o invalid > /notes/../out.txt
+Invalid output target.
+TTY1 OS:/> echo -o invalid > /notes//one.txt
+Invalid output target.
+TTY1 OS:/> echo -o invalid > /missing/local.txt
+Invalid output target.
+TTY1 OS:/> echo -o invalid > /out.txt/sub
+Invalid output target.
+TTY1 OS:/> echo -o invalid > /aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Invalid output target.
+TTY1 OS:/> echo -o text >/out.txt
+Usage: echo -o [text] > /file or >> /file
+TTY1 OS:/> echo -o text > out.txt
+Usage: echo -o [text] > /file or >> /file
+TTY1 OS:/> echo -o text > /out.txt /other
+Usage: echo -o [text] > /file or >> /file
+TTY1 OS:/> echo -o text > /out.txt > /out2.txt
+Usage: echo -o [text] > /file or >> /file
+TTY1 OS:/> echo -o text >>> /out.txt
+Usage: echo -o [text] > /file or >> /file
+TTY1 OS:/> echo -o text > /out.txt 
+Usage: echo -o [text] > /file or >> /file
+TTY1 OS:/> echo -o text > /$CMD
+Usage: echo -o [text] > /file or >> /file
+TTY1 OS:/> cat /out.txt
+last
+TTY1 OS:/> lang zh-CN
+已切换至 zh-CN (简体中文)，仅本次 Live 有效。
+TTY1 OS:/> help echo
+用法: echo [-o|--|-v] [文本]
+参数: 输出文本或设置输入回显。
+说明: echo on/off 切换输入回显；echo -- 按原文输出。
+echo -v 展开 $NAME 或 ${NAME} 后只输出；$$ 输出 $。保留符号，不执行命令。
+仅 RAMFS: echo -o [文本] > /文件 覆盖，>> /文件 追加。
+TTY1 OS:/> lang zh-TW
+已切換至 zh-TW (繁體中文)，僅本次 Live 有效。
+TTY1 OS:/> help echo
+用法: echo [-o|--|-v] [文字]
+參數: 輸出文字或設定輸入回顯。
+說明: echo on/off 切換輸入回顯；echo -- 按原文輸出。
+echo -v 展開 $NAME 或 ${NAME} 後只輸出；$$ 輸出 $。保留符號，不執行指令。
+僅 RAMFS: echo -o [文字] > /檔案 覆寫，>> /檔案 追加。
+TTY1 OS:/> lang en
+Language: en (English). Live session only.
+TTY1 OS:/> help echo
+Usage: echo [-o|--|-v] [text]
+Arguments: Print text or set input echo.
+Description: echo on/off toggles input echo; echo -- always prints literally. Plain echo also prints literally.
+echo -v expands $NAME or ${NAME} into output only; $$ prints $. No quote or command parsing.
+Only in RAMFS: echo -o [text] > /file overwrites; >> /file appends.
+TTY1 OS:/> clear
+[2J[HTTY1 OS:/> echo -o vt1 > /out.txt
+Saved to RAMFS.
+TTY1 OS:/> edit /out.txt
+vt1
+Append text | :n number  :r N [text] replace  :i N [text] insert  :d [N] delete
+:p print  :clear erase  :wq save  :q cancel  :: literal colon
+edit> :r 1 changed draft
+edit> :n
+1: changed draft
+edit> 
+[VT2]
+TTY2 OS:/> echo -o wrong > /out.txt
+Output target is in use.
+TTY2 OS:/> echo -o wrong >> /out.txt
+Output target is in use.
+TTY2 OS:/> cat /out.txt
+vt1
+TTY2 OS:/> echo -o vt2 >> /vt2.txt
+Saved to RAMFS.
+TTY2 OS:/> cat /vt2.txt
+vt2
+TTY2 OS:/> 
+[VT1]
+edit> echo -o text > /draft.txt
+edit> :n
+1: changed draft
+2: echo -o text > /draft.txt
+edit> :q
+Edit cancelled.
+TTY1 OS:/> cat /draft.txt
+Path not found.
+TTY1 OS:/> echo -o after >> /out.txt
+Saved to RAMFS.
+TTY1 OS:/> cat /out.txt
+vt1
+after
+TTY1 OS:/> echo -o xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >> /cap
+Saved to RAMFS.
+TTY1 OS:/> echo -o xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >> /cap
+Saved to RAMFS.
+TTY1 OS:/> echo -o xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >> /cap
+Saved to RAMFS.
+TTY1 OS:/> echo -o xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >> /cap
+Saved to RAMFS.
+TTY1 OS:/> echo -o xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >> /cap
+Saved to RAMFS.
+TTY1 OS:/> echo -o xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >> /cap
+Saved to RAMFS.
+TTY1 OS:/> echo -o xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >> /cap
+Saved to RAMFS.
+TTY1 OS:/> echo -o xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >> /cap
+Saved to RAMFS.
+TTY1 OS:/> echo -o xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >> /cap
+Saved to RAMFS.
+TTY1 OS:/> echo -o yyyyyyyyyyyyyyy >> /cap
+Saved to RAMFS.
+TTY1 OS:/> echo -o >> /cap
+Output file exceeds 1024 bytes.
+TTY1 OS:/> cat /cap
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+yyyyyyyyyyyyyyy
+TTY1 OS:/> echo -o final > /cap
+Saved to RAMFS.
+TTY1 OS:/> echo off
+ECHO off
+Type echo on to restore input echo.
+TTY1 OS:/> 
+ECHO on
+TTY1 OS:/> shutdown
+Shutting down...

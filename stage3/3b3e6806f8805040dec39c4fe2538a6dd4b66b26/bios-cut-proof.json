@@ -1,0 +1,46 @@
+{
+  "before": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "67b85f5be186012aa89ecf274843efdb9add7bbe778cc69ce6b1c148a8102211"
+  },
+  "after": {
+    "attached_scratch": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597",
+    "boot_media": "67b85f5be186012aa89ecf274843efdb9add7bbe778cc69ce6b1c148a8102211"
+  },
+  "io_boot": {
+    "meridianboot": {
+      "rd_bytes": 214528,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "io_after": {
+    "meridianboot": {
+      "rd_bytes": 214528,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 512,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "checks": [
+    "plain echo remains available",
+    "PS/2 echo literal escape",
+    "no provider overwrite",
+    "no provider append",
+    "echo off still works",
+    "echo on restores blind input"
+  ]
+}

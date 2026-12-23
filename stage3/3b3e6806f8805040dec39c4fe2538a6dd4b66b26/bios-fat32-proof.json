@@ -1,0 +1,50 @@
+{
+  "before": {
+    "attached_scratch": "1b44e9fcbc6d08426c3552d1dced8d50c1ce285cc8c77af7f6ad9d8585f710ca",
+    "boot_media": "f8a3776649a20b86869150276777191b58862ed0a38aa47af7463b19eb0550ad"
+  },
+  "after": {
+    "attached_scratch": "1b44e9fcbc6d08426c3552d1dced8d50c1ce285cc8c77af7f6ad9d8585f710ca",
+    "boot_media": "f8a3776649a20b86869150276777191b58862ed0a38aa47af7463b19eb0550ad"
+  },
+  "io_boot": {
+    "meridianboot": {
+      "rd_bytes": 471552,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 0,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "io_after": {
+    "meridianboot": {
+      "rd_bytes": 475136,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    },
+    "meridiantest": {
+      "rd_bytes": 0,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "flush_operations": 0
+    }
+  },
+  "checks": [
+    "existing FAT32 file prior bytes",
+    "existing FAT32 destination denied via PS/2",
+    "existing FAT32 append denied",
+    "new FAT32 destination denied",
+    "new FAT32 append denied",
+    "original FAT32 file still intact",
+    "no FAT32 file created",
+    "baseline test sentinel intact",
+    "ordinary file listing retained",
+    "clean shutdown"
+  ]
+}

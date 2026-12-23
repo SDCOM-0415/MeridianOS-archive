@@ -1,0 +1,3 @@
+PASS true VFS namespace gates: mounted DATA, stopped RAMFS, bound and revoked ext4 all cause no mutation dispatch
+PASS provider draft reservations for present/missing leaves, exact cap and immutable snapshots
+PASS full RAMFS rejects new files and permits overwrite/append of existing files without new slots

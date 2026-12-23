@@ -1,0 +1,9 @@
+PASS default and cut all/check, actual dual El Torito ISO, stock dual-firmware TCG smoke
+PASS real Shell/TTY/RAMFS and VFS/RAMFS host checks, C ASan+UBSan and font coverage
+PASS bios live 81 checks; no OS disk writes/flush and unchanged images
+PASS bios fat32 10 checks; no OS disk writes/flush and unchanged images
+PASS bios cut 6 checks; no OS disk writes/flush and unchanged images
+PASS uefi live 81 checks; no OS disk writes/flush and unchanged images
+PASS uefi fat32 10 checks; no OS disk writes/flush and unchanged images
+PASS uefi cut 6 checks; no OS disk writes/flush and unchanged images
+PASS 32 real final QMP captures (14 stock, 14 Live, 2 FAT32, 2 cut)
