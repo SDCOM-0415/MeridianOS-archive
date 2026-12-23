@@ -1,0 +1,9 @@
+2026-12-23 UTC: clean-checkout source, evidence and image audit
+. 553cedb9fd8300074a844ddd6e2a173fc8a52b74 29f48535a74db2b96e7c861042762ddce8b0de21
+PASS {'success-logs': 31, 'installs': 6, 'builds': 4, 'faults': 6, (1024, 768): 51, 'json': 72, (1280, 800): 51, 'smoke': 6}
+candidate-be1b91e be1b91e8568f9435468fd04b92fe333b3f642308 e3855709ff2bc45598f4b51bc3464b6b46f0ca3b
+PASS {'success-logs': 36, 'installs': 6, 'builds': 4, 'faults': 6, 'retained-failure-logs': 2, (1024, 768): 55, 'json': 88, (1280, 800): 55, 'smoke': 6}
+PASS final clean Git status, diff --check and 4 x 6 artifact SHA256 rechecked after guest tests
+PASS no unexpected failure logs; control cases and isolated #UD are intentional
+PASS 212 unmodified QEMU framebuffer PNGs, 160 JSON documents, 12 zero smoke exit codes across two candidates
+PASS archive-path, credential-pattern and symlink scan; no VM disks, build caches or source trees included

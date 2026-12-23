@@ -1,0 +1,7 @@
+PASS bios flat TCG (1024, 768) depth=0 functions=6 PIO=1 MMIO PTEs={'00:1f.2': '0x80000000febf107b'} PS/2 + COM1 == QMP; sched, disk bytes restored/unchanged, shutdown
+PASS uefi flat TCG (1280, 800) depth=0 functions=6 PIO=1 MMIO PTEs={'00:1f.2': '0x800000008101007b'} PS/2 + COM1 == QMP; sched, disk bytes restored/unchanged, shutdown
+PASS bios q35 TCG (1024, 768) depth=2 functions=9 PIO=2 MMIO PTEs={'00:1f.2': '0x80000000fea1207b'} PS/2 + COM1 == QMP; sched, disk bytes restored/unchanged, shutdown
+PASS uefi q35 TCG (1280, 800) depth=2 functions=9 PIO=2 MMIO PTEs={'00:1f.2': '0x800000008131007b'} PS/2 + COM1 == QMP; sched, disk bytes restored/unchanged, shutdown
+PASS bios i440fx TCG (1024, 768) depth=2 functions=9 PIO=2 MMIO PTEs={} PS/2 + COM1 == QMP; sched, disk bytes restored/unchanged, shutdown
+PASS uefi i440fx TCG (1280, 800) depth=2 functions=9 PIO=2 MMIO PTEs={} PS/2 + COM1 == QMP; sched, disk bytes restored/unchanged, shutdown
+status=0
