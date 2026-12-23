@@ -1,0 +1,155 @@
+From bf94ed2d66f941d9d34e896bb5050019f6782a1b Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Thu, 24 Dec 2026 01:34:56 +0800
+Subject: [PATCH] =?UTF-8?q?feat:=20=E5=A2=9E=E5=8A=A0=E5=8F=AF=E9=80=89?=
+ =?UTF-8?q?=E7=9A=84=20PTY=20=E6=9C=AA=E6=8F=90=E4=BA=A4=E6=95=B4=E8=A1=8C?=
+ =?UTF-8?q?=E6=B8=85=E9=99=A4=E6=A8=A1=E5=BC=8F?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ Makefile          | 12 ++++++++++++
+ docs/design.md    |  2 ++
+ docs/roadmap.md   |  2 +-
+ include/os/pty.h  | 10 +++++++++-
+ src/kernel/pty.rs | 15 +++++++++++++--
+ 5 files changed, 37 insertions(+), 4 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 32c3f50..fef1138 100644
+--- a/Makefile
++++ b/Makefile
+@@ -278,6 +278,15 @@ else ifneq ($(PTY_PAIRS),0)
+ $(error PTY_PAIRS must be 0 or 1)
+ endif
+ SHELL_FLAGS += -DOS_PTY_PAIRS=$(PTY_PAIRS)
++PTY_LINE_CLEAR ?= 0
++ifeq ($(PTY_LINE_CLEAR),1)
++ifneq ($(PTY_PAIRS),1)
++$(error PTY_LINE_CLEAR=1 requires PTY_PAIRS=1)
++endif
++SHELL_FLAGS += -DOS_PTY_LINE_CLEAR_ENABLED=1
++else ifneq ($(PTY_LINE_CLEAR),0)
++$(error PTY_LINE_CLEAR must be 0 or 1)
++endif
+ PIPE_PAIRS ?= 1
+ ifeq ($(PIPE_PAIRS),1)
+ OBJECTS += $(BUILD)/obj/src/kernel/pipe.rs.obj
+@@ -665,6 +674,9 @@ endif
+ ifeq ($(PTY_WRITABLE),1)
+ $(BUILD)/obj/src/kernel/pty.rs.obj $(BUILD)/obj/src/kernel/event_set.rs.obj: RUST_MODULE_FLAGS += --cfg os_pty_writable
+ endif
++ifeq ($(PTY_LINE_CLEAR),1)
++$(BUILD)/obj/src/kernel/pty.rs.obj: RUST_MODULE_FLAGS += --cfg os_pty_line_clear
++endif
+ $(BUILD)/obj/src/kernel/pty.rs.obj $(BUILD)/obj/src/kernel/event_set.rs.obj $(BUILD)/obj/src/kernel/timer.rs.obj: $(SHELL_CONFIG)
+ ifeq ($(MEM_PRESSURE_EVENTS),1)
+ $(BUILD)/obj/src/kernel/event_set.rs.obj: RUST_MODULE_FLAGS += --cfg os_mem_pressure_events
+diff --git a/docs/design.md b/docs/design.md
+index 86c26d7..68cb7e9 100644
+--- a/docs/design.md
++++ b/docs/design.md
+@@ -407,6 +407,8 @@ S3-USER 管理进程身份和系统调用边界，校验用户指针与访问范
+ 
+ [内核 PTY v1](../include/os/pty.h) 是可裁剪的静态可选模块。最多四对，每对两个独立的 128 字节接收环；主从各有可信内核所有者，端点由代次、方向和所有者校验。单次内联读写 1–64 字节，写入遇到背压全拒绝，读取可以部分成功。关闭丢弃发往自身的内容，其他端仍可排空已收到的内容，随后得到 EOF，而向已关闭的端写入被拒绝。双方都关闭或停止模块后清空已占资源，复用时不沿用代次或旧数据。接口不属于账户、进程或用户 ABI，不提供完整行规程、登录、设备节点或作业控制，也不接入原 TTY 或 Shell。可用 `PTY_PAIRS=0` 裁剪。
+ 
++默认关闭的 `PTY_LINE_CLEAR=1` 提供可显式选择的 `OS_PTY_LINE_CLEAR`：只由存活的从端所有者选择，复用 TTY 分类器将主端 Ctrl+U（0x15）解释为清除尚未提交的整行，空行时不做任何事。无回显、不产生字节、EOF 或信号；不会清掉已提交的行、另一方向的字节或就绪状态。仍使用原有整次写入事务，后续非法输入或背压拒绝会一起回滚清行，LF/CR 提交、两端关闭及复用规则不变。关闭编译选项时该枚举被原 `set_input` 拒绝；原三种模式、TTY、模块表布局和用户 ABI 不变，不接会话或图形终端。
++
+ 同一模块接口的可选表尾允许主从对的从端所有者选择最小规范行模式，原始透传仍是默认。复用现有 TTY 字节分类器和定长编辑器，但只接收可打印 ASCII、BS/DEL 末尾擦除与 CR/LF 提交（各自生成 LF，不合并 CRLF）。可选有限回显；有待提交内容时，从端仍不可读。暂存行、从端输入和回显以整次写入为单位更新；不支持的字节或任一容量不足均无部分提交。切换到不同模式及关闭会清理未提交的行，不更改已入队字节；重复设置同一模式不丢行。无信号、Unicode、用户权限或 POSIX 语义承诺，不修改原 TTY。
+ 
+ [固定偏移公历 v1](../include/os/civil_time.h) 是无状态转换，只接受现有名义 UTC 纳秒（Unix 纪元至 `INT64_MAX`）及调用者显式的分钟偏移（−14:00 至 +14:00，向东为正）。先在有界秒域相加，再用欧几里得商与余数处理跨日；输出星期按 ISO 编号、纳秒保留、12/24 小时制按请求选择。最早可显示 1969-12-31，最晚 2262-04-12；不将本地日历值回写系统时钟。不可用或非法时仅返回错误码、其他字段全零。维护 Shell 的 `date local +/-HH:MM 12h|24h` 每次只读取一次名义 UTC 并调用此接口，显示采用的 UTC 偏移；12 小时制时段随现有 Shell 语言显示。输入和设定只用于本次显示，零偏移统一显示 `UTC+00:00`。可用 `CIVIL_TIME=0` 裁剪此入口和转换服务，普通 `date`/`date rtc`、内核超时和语言状态不变。不解释地区时区、夏令时、闰秒或网络校时。
+diff --git a/docs/roadmap.md b/docs/roadmap.md
+index a743171..887f544 100644
+--- a/docs/roadmap.md
++++ b/docs/roadmap.md
+@@ -341,7 +341,7 @@ S3-USER 负责 Ring 3、ELF 装载与内核 syscall 边界。S3-RUNTIME 提供
+   - 本小步可用独立的 [freestanding SDK 字节库](../BUILD.md#独立-sdk-字节库)：仅有界字节操作和 C ABI 静态归档，宿主已验证 C/C++/Rust 链接，该库不含进程入口或系统调用，不是正式 libc。
+ - [ ] **S3-RUNTIME-2 文件与进程接口**：文件描述符、目录句柄、管道、工作目录、文件句柄继承/关闭、进程等待与退出状态，依赖 S3-VFS/S3-USER/S3-IPC 实现可用的原生应用 I/O。
+   - 已有前置能力：[可信内核的单向字节管道](../include/os/pipe.h)，固定容量，可在内核线程间传输，区分满、暂空和关闭后排空 EOF。另有[可信内核描述符表前置](../include/os/pipe_fd.h)，仅为新建管道成对分配描述符，不含原生进程文件描述符、继承、用户态管道、原生运行库事件循环或 Shell 管线。另有[独立的 RAMFS 顺序读描述符](../include/os/ramfs_fd.h)：只读取可信内核显式打开的普通文件快照，有独立游标、EOF 和关闭，不进入 DATA、ext4 或设备，不提供通用原生进程 FD。RAMFS 目录另有[独立顺序描述符](../include/os/vfs_read.h)，只对已捕获名称和粗类型逐项读取，共用有界目录快照池，短容量不移动游标。
+-- 3A-4 增量：[内核 PTY 对](../include/os/pty.h) 提供隔离且有界的双向非阻塞字节环、明确背压和关闭后排空；可选的从端行模式复用字符分类与编辑器，支持原子提交、末尾擦除及有限回显。尚未连接真实 TTY、Shell、用户态、会话或设备节点。
++- 3A-4 增量：[内核 PTY 对](../include/os/pty.h) 提供隔离且有界的双向非阻塞字节环、明确背压和关闭后排空；可选的从端行模式复用字符分类与编辑器，支持原子提交、末尾擦除及有限回显。默认关闭的 `PTY_LINE_CLEAR=1` 另提供从端显式选择的无回显行模式，Ctrl+U 只清除未提交整行，不发信号；同次写入失败仍整体回滚。尚未连接真实 TTY、Shell、用户态、会话或设备节点。
+ - [ ] **S3-RUNTIME-3 PTY 与会话**：在现有 TTY 上支持 PTY 主从端、终端会话/进程组及必要作业控制，使 GUI 可开多个独立 Shell 终端；GUI 缺失时保留串口/TTY 用法。
+ - 验收：见文末验收一节。
+ 
+diff --git a/include/os/pty.h b/include/os/pty.h
+index 99680c3..b36d866 100644
+--- a/include/os/pty.h
++++ b/include/os/pty.h
+@@ -5,6 +5,8 @@
+ enum { OS_PTY_PAIRS_V1=4, OS_PTY_RING_V1=128, OS_PTY_TRANSFER_V1=64 };
+ enum { OS_PTY_MASTER=1, OS_PTY_SLAVE=2 };
+ enum { OS_PTY_RAW=0, OS_PTY_LINE=1, OS_PTY_LINE_ECHO=2, OS_PTY_LINE_MAX=127 };
++/* Optional mode, available only in a PTY_LINE_CLEAR=1 provider. */
++enum { OS_PTY_LINE_CLEAR=3 };
+ enum {
+     OS_PTY_OK, OS_PTY_UNAVAILABLE, OS_PTY_INVALID, OS_PTY_STALE, OS_PTY_OWNER,
+     OS_PTY_LIMIT, OS_PTY_EMPTY, OS_PTY_FULL, OS_PTY_EOF, OS_PTY_CLOSED, OS_PTY_BUSY
+@@ -55,7 +57,13 @@ struct os_pty_module_v1 {
+      * successful erase, LF on submit. A master write atomically commits
+      * pending edits, all completed lines and echo, or returns an error
+      * without changing any of them. FULL can also mean the pending line
+-     * is full. Slave writes and both reads are unchanged byte streams. */
++     * is full. Slave writes and both reads are unchanged byte streams.
++     * Optional OS_PTY_LINE_CLEAR is LINE without echo, additionally consuming
++     * Ctrl+U (0x15) to erase the whole uncommitted line (empty line is a
++     * no-op). It never emits bytes, signals, EOF or readiness on its own;
++     * a later submit applies the normal rules. A failure later in the same
++     * write rolls back the erase too. Without PTY_LINE_CLEAR=1 selecting
++     * this mode is INVALID. Old modes, including raw 0x15, are unchanged. */
+     uint32_t (*set_input)(const void *owner, struct os_pty_handle_v1 slave, uint32_t mode);
+     /* Optional tail, present only with PTY_PAIRS=EVENT_SETS=1. The caller
+      * must own this live side AND the event set opened with its own kernel
+diff --git a/src/kernel/pty.rs b/src/kernel/pty.rs
+index fc67504..1186a2f 100644
+--- a/src/kernel/pty.rs
++++ b/src/kernel/pty.rs
+@@ -16,6 +16,8 @@ const EMPTY: u32 = 6;
+ const FULL: u32 = 7;
+ const EOF: u32 = 8;
+ const CLOSED: u32 = 9;
++#[cfg(os_pty_line_clear)]
++const LINE_CLEAR: u32 = 3;
+ 
+ #[repr(C)]
+ pub struct Handle { generation: u64, side: u32, reserved: u32 }
+@@ -177,10 +179,14 @@ impl Session {
+         let mut out = self.slave.rx;
+         let mut echo = self.master.rx;
+         let enable_echo = self.mode == 2;
++        #[cfg(not(os_pty_line_clear))]
++        let kill = 256;
++        #[cfg(os_pty_line_clear)]
++        let kill = if self.mode == LINE_CLEAR { 0x15 } else { 256 };
+         let result = (|| {
+             for &byte in bytes {
+-                // ICANON | ICRNL, no ISIG or kill character.
+-                let action = unsafe { os_tty_classify_v1(byte as u32, 9, 256, 256, 8, 127) };
++                // ICANON | ICRNL, never ISIG; erase-line is opt-in.
++                let action = unsafe { os_tty_classify_v1(byte as u32, 9, 256, kill, 8, 127) };
+                 match action >> 8 {
+                     0 if byte.is_ascii_graphic() || byte == b' ' => {
+                         if !unsafe { os_tty_edit_v1(&mut trial, byte as u32) } { return Err(FULL); }
+@@ -191,6 +197,8 @@ impl Session {
+                         if enable_echo { send(&mut echo, b"\x08 \x08")?; }
+                     }
+                     5 => (), // erase at the beginning: no edit and no echo
++                    #[cfg(os_pty_line_clear)]
++                    4 => trial.discard(), // only the opt-in classifier reports kill
+                     3 => {
+                         let line = trial.bytes.get(..trial.length as usize).ok_or(INVALID)?;
+                         send(&mut out, line)?;
+@@ -354,7 +362,10 @@ pub unsafe extern "C" fn os_pty_close_v1(owner: *const c_void, h: Handle) -> u32
+ #[no_mangle]
+ pub unsafe extern "C" fn os_pty_set_input_v1(owner: *const c_void, h: Handle, mode: u32) -> u32 {
+     guarded(|store| {
++        #[cfg(not(os_pty_line_clear))]
+         if mode > 2 { return Err(INVALID); }
++        #[cfg(os_pty_line_clear)]
++        if mode > LINE_CLEAR { return Err(INVALID); }
+         let s = store.view(owner, &h)?;
+         let (_, peer) = s.ends(owner, h.side)?;
+         if h.side != 2 { return Err(OWNER); }
+-- 
+2.56.1
+
