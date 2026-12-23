@@ -1,0 +1,266 @@
+From 95084885e169f9e8136a39c0246f3602334e0837 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Thu, 24 Dec 2026 01:02:27 +0800
+Subject: [PATCH] =?UTF-8?q?feat:=20=E4=B8=BA=20Live=20=E5=A2=9E=E5=8A=A0?=
+ =?UTF-8?q?=E6=98=BE=E5=BC=8F=20GPT=20=E4=B8=BB=E5=A4=87=E5=8F=AA=E8=AF=BB?=
+ =?UTF-8?q?=E5=91=BD=E4=BB=A4?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+
+diff --git a/Makefile b/Makefile
+index 63aeef52d316b37f3a9e863706a6406b071ae95c..cb289218ad1b6bc92a824052e2825e8606a7ec1f 100644
+--- a/Makefile
++++ b/Makefile
+@@ -869,7 +869,7 @@ endif
+ ifeq ($(MBR_CHAIN_DIAG),1)
+ LIVE_OBJECTS += $(BUILD)/obj/src/arch/x86_64/mbr_chain.c.obj
+ endif
+-ifneq ($(filter 1,$(FAT32_DIR_DIAG) $(MBR_CHAIN_DIAG)),)
++ifneq ($(filter 1,$(FAT32_DIR_DIAG) $(MBR_CHAIN_DIAG) $(GPT_COPY_DIAG)),)
+ # Optional diagnostic tails belong only to Live, not its embedded system.
+ 
+ $(LIVE)/module_services.obj: src/kernel/module_services.c Makefile $(SHELL_CONFIG)
+@@ -882,13 +882,13 @@ endif
+ ifeq ($(FAT32_DIR_DIAG),1)
+ LIVE_OBJECTS += $(BUILD)/obj/src/kernel/fat32_diag.rs.obj
+ endif
+-ifeq ($(MBR_CHAIN_DIAG),1)
+-$(LIVE)/mbr-%.obj: src/kernel/%.c Makefile $(SHELL_CONFIG) $(VERSION_HEADER)
++ifneq ($(filter 1,$(MBR_CHAIN_DIAG) $(GPT_COPY_DIAG)),)
++$(LIVE)/disk-diag-%.obj: src/kernel/%.c Makefile $(SHELL_CONFIG) $(VERSION_HEADER)
+ 	@mkdir -p $(@D)
+-	$(CLANG) $(ARCH_FLAGS) $(CFLAGS) -Oz -DOS_MBR_CHAIN_DIAG=1 -MMD -MP -MF $(@:.obj=.d) -c $< -o $@
+-DEPS += $(LIVE)/mbr-shell.d $(LIVE)/mbr-shell_tools.d
+-LIVE_OBJECTS := $(subst $(BUILD)/obj/src/kernel/shell.c.obj,$(LIVE)/mbr-shell.obj,$(LIVE_OBJECTS))
+-LIVE_OBJECTS := $(subst $(BUILD)/obj/src/kernel/shell_tools.c.obj,$(LIVE)/mbr-shell_tools.obj,$(LIVE_OBJECTS))
++	$(CLANG) $(ARCH_FLAGS) $(CFLAGS) -Oz $(LIVE_STORAGE_DIAG_FLAGS) -MMD -MP -MF $(@:.obj=.d) -c $< -o $@
++DEPS += $(LIVE)/disk-diag-shell.d $(LIVE)/disk-diag-shell_tools.d
++LIVE_OBJECTS := $(subst $(BUILD)/obj/src/kernel/shell.c.obj,$(LIVE)/disk-diag-shell.obj,$(LIVE_OBJECTS))
++LIVE_OBJECTS := $(subst $(BUILD)/obj/src/kernel/shell_tools.c.obj,$(LIVE)/disk-diag-shell_tools.obj,$(LIVE_OBJECTS))
+ endif
+ 
+ # Embed the ordinary system, not another copy of the Live policy.
+diff --git a/docs/bringup.md b/docs/bringup.md
+index ce81380ebd079cffd8bb06a3c69d5173a0b2ff0f..f609055061357eb30280576fd5fc5e1a52caecab 100644
+--- a/docs/bringup.md
++++ b/docs/bringup.md
+@@ -231,7 +231,7 @@ make BUILD=build-min SHELL_TOOLS=0 SHELL_RAMFS=0 SHELL_FAT32=0 SHELL_LOCALE=0 IN
+ 
+ ### 可选的 GPT 主备一致性检查
+ 
+-`make GPT_COPY_DIAG=1`（默认关闭，需 `SHELL_TOOLS=1`）仅在 Live 编入 [受信内核接口](../include/os/gpt_copy_diag.h)，无 Shell 命令。调用者从当前清单显式选一个未挂载的受保护资料盘；沿用现有传统 Virtio/AHCI、身份与代次复核，媒体必须对其他写入方离线。该检查仅接受现有 512 字节、定型 128×128 字节 GPT 布局；先看保护性 MBR，不支持混合表和其他布局，不把没有保护性 MBR 当空盘。
++`make GPT_COPY_DIAG=1`（默认关闭，需 `SHELL_TOOLS=1`）仅在 Live 编入 [受信内核接口](../include/os/gpt_copy_diag.h)，并在 `help disk` 列出 `disk gpt <1..4>`。编号取自本次启动的普通 `disk` 清单，不是持久身份，也没有默认盘。命令只显示保护性 MBR、主备验证阶段和是否一致；不进入旧菜单。它从当前清单显式选一个未挂载的受保护资料盘；沿用现有传统 Virtio/AHCI、身份与代次复核，媒体必须对其他写入方离线。该检查仅接受现有 512 字节、定型 128×128 字节 GPT 布局；先看保护性 MBR，不支持混合表和其他布局，不把没有保护性 MBR 当空盘。
+ 
+ 最多 67 次单扇区读，只访问 LBA 0、1、真实末扇区和前后各 32 个固定表扇区；从不跟随任意 LBA。分别核对主备表头、CRC、条目范围与标识重复；独立通过的两侧再按规范化表头和条目实际字节比较。可以报告一致、单侧通过、双方通过但分歧、两侧都未通过，或无法判定。遇设备读错立即停止，只记录失败阶段，不能继续复核时不宣称任何一侧通过；未读的一侧不是坏表。CRC 只用于检查完整性，不认证介质、判断新旧或决定采用哪份表。
+ 
+diff --git a/docs/roadmap.md b/docs/roadmap.md
+index 408a1c8ddbf9aefdf6c611a4b4b225223d7c2edc..1676c99d242974a3e8ab4c32ee645e3682076f9c 100644
+--- a/docs/roadmap.md
++++ b/docs/roadmap.md
+@@ -522,6 +522,7 @@ Legacy BIOS 安装继续支持已有 MBR 路径；未来可在引导器具备能
+ - [ ] **S3-DISK-1 设备发现与全景视图** 按已注册的驱动列出磁盘、光盘、USB、NVMe、SCSI、虚拟盘、分区与挂载树。未绑定驱动的控制器只显示枚举信息。对可用设备区分控制器与介质、逻辑和物理扇区、容量、型号、序列、磁盘 ID、GPT Disk GUID、分区 GUID/PARTUUID、卷 UUID、卷标、文件系统、只读状态、使用量、活动挂载和占用者。热插拔后重新枚举，不复用失效句柄。
+ - [ ] **S3-DISK-2 GPT/MBR 完整读写**：支持 GPT 保护性 MBR、主/备表、CRC 与条目边界核验和安全修复；支持 MBR 主分区、扩展分区与 EBR 逻辑分区链。可新建/删除分区表、创建/删除分区、修改名称、类型 GUID/MBR type、标志位、活动引导标记、GUID/标识；验证重叠、越界、对齐、整数溢出、不同扇区大小和损坏表，不把不可识别的盘当作空盘。
+   - 可选 Live 内核诊断可显式检查已有 Virtio/AHCI 数据盘的一份普通 MBR 和最多 16 个 EBR；不接入原菜单、编辑、挂载或启动，GPT 与其他布局保持原路径。
++  - 可选 Live [GPT 主备只读检查](bringup.md#可选的-gpt-主备一致性检查)区分副本一致、仅一侧通过、两侧分歧以及 I/O 或未知格式造成的无法判定；不发布分区标识、不选表或修复。
+ - [ ] **S3-DISK-3 空间与布局变更**：提供精确起止 LBA、MiB/GiB 与对齐编辑；支持分区扩容、缩容、移动、复制/克隆和自由空间整理。区分仅改分区表的操作与必须搬移文件系统内容的操作；高级的分区合并、拆分须先有真正的数据迁移能力，不允许通过直接改表项冒充安全合并。受支持条件不满足时明确拒绝，不静默破坏数据。
+ - [ ] **S3-DISK-4 文件系统操作**：为已验收的后端提供格式化、卷标/UUID 管理、容量/占用查询、一致性检查、只读诊断和适用的修复；分别声明 FAT12/16/32、ext2/ext4、exFAT、NTFS、ISO 9660/UDF 等格式的识别、只读、读写、创建及调整能力，未实现的操作不得显示为可用。**扩容时先扩分区后扩文件系统；缩容时先验证并缩文件系统后缩分区**，按具体格式支持的在线/离线限制执行。
+ - [ ] **S3-DISK-5 挂载与多卷管理**：通过 `/` 目录树中的挂载点挂载任意已支持卷，支持读写/只读、自动挂载、重新挂载、挂载查询、卸载与安全移除；使用 UUID/PARTUUID/文件系统标识的持久配置。支持多个卷同时挂载和跨分区文件操作；卸载前同步写入并核对打开文件、进程当前目录及目录句柄的占用，处理设备断开和重挂载。
+diff --git a/include/os/gpt_copy_diag.h b/include/os/gpt_copy_diag.h
+index b7fa5249cbc1bcb9b08e9acd948fe1ac9fdb0b5b..9899eba2055898d71f3a6c064613740000420318 100644
+--- a/include/os/gpt_copy_diag.h
++++ b/include/os/gpt_copy_diag.h
+@@ -32,4 +32,10 @@ struct os_gpt_copy_report_v1 { uint32_t pmbr, primary, backup, consistency; };
+ enum os_gpt_copy_status_v1 os_disk_gpt_copy_check_v1(const struct os_install_disk_v1 *selected,
+                                                      struct os_gpt_copy_report_v1 *out);
+ 
++/* Optional storage-module client. Resolve only a current explicit ordinal
++ * and hold the provider throughout the observation. Like the provider,
++ * only a genuine I/O result may retain one failure phase. */
++enum os_gpt_copy_status_v1 os_storage_gpt_copy_v1(uint32_t ordinal,
++                                                  struct os_gpt_copy_report_v1 *out);
++
+ #endif
+diff --git a/src/kernel/module_services.c b/src/kernel/module_services.c
+index dde65b2e37fe12123cf76609d6324da2b43c9a2f..37228da72324b1737bd82780d7761e4148ec187b 100644
+--- a/src/kernel/module_services.c
++++ b/src/kernel/module_services.c
+@@ -23,6 +23,9 @@
+ #if OS_MBR_CHAIN_DIAG
+ #include <os/mbr_diag.h>
+ #endif
++#if OS_GPT_COPY_DIAG
++#include <os/gpt_copy_diag.h>
++#endif
+ #if OS_TRUST_RDSEED
+ #include "random.h"
+ #endif
+@@ -67,6 +70,9 @@ struct storage_module_v1 {
+ #if OS_MBR_CHAIN_DIAG
+     enum os_mbr_status_v1 (*mbr)(const struct os_install_disk_v1 *, struct os_mbr_report_v1 *);
+ #endif
++#if OS_GPT_COPY_DIAG
++    enum os_gpt_copy_status_v1 (*gpt_copy)(const struct os_install_disk_v1 *, struct os_gpt_copy_report_v1 *);
++#endif
+ };
+ 
+ static const struct storage_module_v1 storage = {
+@@ -96,6 +102,9 @@ static const struct storage_module_v1 storage = {
+ #if OS_MBR_CHAIN_DIAG
+     .mbr = os_disk_mbr_inspect_v1,
+ #endif
++#if OS_GPT_COPY_DIAG
++    .gpt_copy = os_disk_gpt_copy_check_v1,
++#endif
+ };
+ 
+ _Static_assert(sizeof(struct os_block_geometry_v1) == 96 &&
+@@ -185,6 +194,51 @@ enum os_mbr_status_v1 os_storage_mbr_v1(uint32_t ordinal, struct os_mbr_report_v
+ }
+ #endif
+ 
++#if OS_GPT_COPY_DIAG
++static bool gpt_report_io_stage(const struct os_gpt_copy_report_v1 *out) {
++    if (out->consistency != OS_GPT_NOT_DECIDED_V1) return false;
++    const bool primary_io = out->primary == OS_GPT_SIDE_HEADER_IO_V1 ||
++                            out->primary == OS_GPT_SIDE_ARRAY_IO_V1;
++    const bool backup_io = out->backup == OS_GPT_SIDE_HEADER_IO_V1 ||
++                           out->backup == OS_GPT_SIDE_ARRAY_IO_V1;
++    if (out->pmbr == OS_GPT_PMBR_IO_V1)
++        return out->primary == OS_GPT_SIDE_UNCHECKED_V1 && out->backup == OS_GPT_SIDE_UNCHECKED_V1;
++    return out->pmbr == OS_GPT_PMBR_UNREAD_V1 &&
++           ((primary_io && out->backup == OS_GPT_SIDE_UNCHECKED_V1) ||
++            (backup_io && out->primary == OS_GPT_SIDE_UNCHECKED_V1));
++}
++
++enum os_gpt_copy_status_v1 os_storage_gpt_copy_v1(uint32_t ordinal,
++                                                  struct os_gpt_copy_report_v1 *out) {
++    if (!out || (uintptr_t)out % _Alignof(struct os_gpt_copy_report_v1)) return OS_GPT_COPY_INVALID_V1;
++    *out = (struct os_gpt_copy_report_v1){0};
++    if (!ordinal || ordinal > OS_INSTALL_DISK_LIMIT) return OS_GPT_COPY_INVALID_V1;
++
++    struct os_module_ref_v1 ref;
++    if (os_module_acquire_v1(OS_MOD_STORAGE, OS_MODULE_ABI_V1,
++                             offsetof(struct storage_module_v1, gpt_copy) + sizeof(storage.gpt_copy),
++                             &ref) != OS_MODULE_OK) return OS_GPT_COPY_UNAVAILABLE_V1;
++
++    const struct storage_module_v1 *blk = (const struct storage_module_v1 *)ref.iface;
++    struct os_install_disk_v1 disks[OS_INSTALL_DISK_LIMIT];
++    enum os_gpt_copy_status_v1 result = OS_GPT_COPY_UNAVAILABLE_V1;
++    if (blk->gpt_copy) {
++        const uint32_t count = os_disk_list_v1(disks, OS_INSTALL_DISK_LIMIT);
++        if (ordinal <= count && count <= OS_INSTALL_DISK_LIMIT && disks[ordinal - 1].ordinal == ordinal)
++            result = blk->gpt_copy(&disks[ordinal - 1], out);
++    }
++    if (os_module_release_v1(ref.token) != OS_MODULE_OK) result = OS_GPT_COPY_UNAVAILABLE_V1;
++    if (result == OS_GPT_COPY_OK_V1 &&
++        (out->pmbr > OS_GPT_PMBR_INVALID_V1 || out->primary > OS_GPT_SIDE_ENTRIES_V1 ||
++         out->backup > OS_GPT_SIDE_ENTRIES_V1 || out->consistency > OS_GPT_NEITHER_PASSED_V1))
++        result = OS_GPT_COPY_UNAVAILABLE_V1;
++    if (result != OS_GPT_COPY_OK_V1 &&
++        (result != OS_GPT_COPY_IO_V1 || !gpt_report_io_stage(out)))
++        *out = (struct os_gpt_copy_report_v1){0};
++    return result;
++}
++#endif
++
+ #if OS_SHELL_TOOLS
+ enum os_partuuid_status_v1 os_storage_partuuid_v1(const char *key, uint32_t length,
+                                                    struct os_partuuid_report_v1 *out) {
+diff --git a/src/kernel/shell.c b/src/kernel/shell.c
+index 5deadb35b7e0e812595d46930422a73b55c01c96..8801ab289a24be3d448d4224c1d597e9142da6fb 100644
+--- a/src/kernel/shell.c
++++ b/src/kernel/shell.c
+@@ -424,6 +424,14 @@ static void show_help(struct os_shell *s, const char *query) {
+                    lang == 3 ? "唯讀檢查所選磁碟的 MBR/EBR。\n" :
+                                "read-only MBR/EBR on the selected disk.\n");
+         }
++#endif
++#if OS_GPT_COPY_DIAG
++        if (equal(t->name, "disk") && help_available(t->group)) {
++            put(s, "disk gpt <1..4>: ");
++            put(s, lang == 2 ? "只读核对所选磁盘的 GPT 主备。\n" :
++                   lang == 3 ? "唯讀核對所選磁碟的 GPT 主備。\n" :
++                               "read-only check of primary and backup GPT.\n");
++        }
+ #endif
+         if (!help_available(t->group)) {
+             put(s, help_text(&unavailable, lang)); put(s, "\n");
+diff --git a/src/kernel/shell_tools.c b/src/kernel/shell_tools.c
+index 6675ebd0a30dc21dd9635faa772e72360a30808c..070dcb116621b7e25157a35812fe928ca139d4c9 100644
+--- a/src/kernel/shell_tools.c
++++ b/src/kernel/shell_tools.c
+@@ -20,6 +20,9 @@
+ #if OS_MBR_CHAIN_DIAG
+ #include <os/mbr_diag.h>
+ #endif
++#if OS_GPT_COPY_DIAG
++#include <os/gpt_copy_diag.h>
++#endif
+ #include <os/ext4_probe.h>
+ #include <os/platform.h>
+ #include <os/scheduler.h>
+@@ -629,6 +632,51 @@ static bool mbr_diag(struct os_shell *s, const char *line) {
+ }
+ #endif
+ 
++#if OS_GPT_COPY_DIAG
++static const char *const gpt_sides[] = {
++    "not verified", "passed", "missing header signature", "unsupported layout",
++    "header CRC failed", "invalid header fields", "entry-array CRC failed", "invalid entries",
++    "header read failed (I/O)", "entry-array read failed (I/O)"
++};
++static const char *const gpt_pmbr[] = {
++    "not verified", "protective", "no protective MBR (not a blank-disk check)",
++    "invalid or hybrid", "read failed (I/O)"
++};
++static const char *const gpt_results[] = {
++    "cannot determine", "copies agree", "only primary passed", "only backup passed",
++    "both copies passed but disagree", "neither copy passed"
++};
++
++static bool gpt_diag(struct os_shell *s, const char *line) {
++    const char *prefix = "disk gpt";
++    while (*prefix && *line == *prefix) { ++line; ++prefix; }
++    if (*prefix || (*line && *line != ' ')) return false;
++    _Static_assert(OS_INSTALL_DISK_LIMIT == 4, "disk gpt single digit syntax");
++    if (*line != ' ' || line[1] < '1' || line[1] > '4' || line[2]) {
++        put(s, "Usage: disk gpt <1..4>\n");
++        return true;
++    }
++
++    const uint32_t ordinal = (uint32_t)(line[1] - '0');
++    struct os_gpt_copy_report_v1 r;
++    const enum os_gpt_copy_status_v1 status = os_storage_gpt_copy_v1(ordinal, &r);
++    if (status != OS_GPT_COPY_OK_V1 && status != OS_GPT_COPY_IO_V1) {
++        put(s, status == OS_GPT_COPY_IDENTITY_V1 ?
++               "GPT: disk identity changed; cannot determine.\n" :
++               "GPT: selected disk unavailable; cannot determine.\n");
++        return true;
++    }
++    put(s, "GPT: read-only disk "); decimal(s, ordinal);
++    put(s, "\nProtective MBR: "); put(s, gpt_pmbr[r.pmbr]);
++    put(s, "\nPrimary: "); put(s, gpt_sides[r.primary]);
++    put(s, "\nBackup: "); put(s, gpt_sides[r.backup]);
++    put(s, "\nResult: "); put(s, gpt_results[r.consistency]); put(s, "\n");
++    if (status == OS_GPT_COPY_IO_V1)
++        put(s, "I/O stopped the check; earlier passes are not reported.\n");
++    return true;
++}
++#endif
++
+ static bool partuuid(struct os_shell *s, const char *line) {
+     const char *prefix = "disk partuuid";
+     while (*prefix && *line == *prefix) { ++line; ++prefix; }
+@@ -832,6 +880,10 @@ bool os_shell_tools_command_v1(struct os_shell *s, const char *line) {
+ #if OS_MBR_CHAIN_DIAG
+     } else if (mbr_diag(s, line)) {
+         return true;
++#endif
++#if OS_GPT_COPY_DIAG
++    } else if (gpt_diag(s, line)) {
++        return true;
+ #endif
+     } else if (partuuid(s, line)) {
+         return true;
