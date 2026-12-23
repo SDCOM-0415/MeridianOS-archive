@@ -1,0 +1,21 @@
+b3cb07517330401a843790308197c41d679ae83a c7e223c7ae676d07173aa5189187089ff7036add 244623f17fcc396ac5cc581838fdf26da994e6bd
+6d685c4bd993f21afa830e8d06d80eb3730e592e3cd13be23402cc23cc129a8b  Makefile
+1803461b3fb4a39e097d8b9a6ed9b9449cc02945c8ec677048d1337811ee19f3  docs/decisions.md
+ad3c422c62c97d30d742b65cbe691012cd8397d82b7ac37a4b3fe8b7ba1efd5e  docs/design.md
+d364be9b0f1e43200900e2c5d8f598a645e8921cf06a260337db92b5a0bd344b  docs/roadmap.md
+52d8db54d20e2e9c3847779c39b5d346eeaff6248ffa2e5cb335ad234ef10a61  include/os/ext4_elf.h
+e970ea8c036fa5aba7bd15715bf58b6a1047f4edb3388f1f02023e3d30bc85ca  src/arch/x86_64/early_run.c
+58231d37e79e2835d381f95c2109f303101408c51275d7f5775d488a468aeb8a  src/kernel/ext4_elf.c
+build/run/kernel.map:171: 0001:00018d20       os_ext4_elf_run_sample_v1  0000000000219d20     ext4_elf.c.obj
+build/run/live/kernel.map:142: 0001:00011470       os_ext4_elf_run_sample_v1  0000000000212470     ext4_elf.c.obj
+expect nonzero: make EXT4_RUN_SAMPLE=2 tools-dir
+Makefile:172: *** EXT4_RUN_SAMPLE must be 0 or 1.  Stop.
+expect nonzero: make EXT4_RUN_SAMPLE=1 tools-dir
+Makefile:169: *** EXT4_RUN_SAMPLE=1 requires EXT4_PROBE=1 EARLY_ELF=1 EARLY_RUN=1.  Stop.
+expect nonzero: make EXT4_RUN_SAMPLE=1 EARLY_RUN=1 EXT4_PROBE=0 tools-dir
+Makefile:169: *** EXT4_RUN_SAMPLE=1 requires EXT4_PROBE=1 EARLY_ELF=1 EARLY_RUN=1.  Stop.
+expect nonzero: make EXT4_RUN_SAMPLE=1 EARLY_RUN=1 EARLY_ELF=0 tools-dir
+Makefile:162: *** EARLY_RUN=1 requires EARLY_ELF=1.  Stop.
+clang --target=x86_64-pc-win32-coff -Iinclude -Ibuild/cut-noext4/generated -DOS_SHELL_TOOLS=1 -DOS_EXT4_PROBE=0 -DOS_SHELL_RAMFS=1 -DOS_SHELL_FAT32=1 -DOS_SHELL_LOCALE=1 -DOS_SHELL_INSTALLER=1 -DOS_AHCI=1 -DOS_EDU_MSI=0 -DOS_RP_MSIX=0 -DOS_TRUST_RDSEED=0 -DOS_EARLY_ELF=1 -DOS_EARLY_RUN=1 -DOS_EXT4_RUN_SAMPLE=0 -DOS_IPC_ENDPOINTS=1 -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/cut-noext4/obj/src/kernel/ext4_elf.c.d -c src/kernel/ext4_elf.c -o build/cut-noext4/obj/src/kernel/ext4_elf.c.obj
+clang --target=x86_64-pc-win32-coff -Iinclude -Ibuild/cut-noelf/generated -DOS_SHELL_TOOLS=1 -DOS_EXT4_PROBE=1 -DOS_SHELL_RAMFS=1 -DOS_SHELL_FAT32=1 -DOS_SHELL_LOCALE=1 -DOS_SHELL_INSTALLER=1 -DOS_AHCI=1 -DOS_EDU_MSI=0 -DOS_RP_MSIX=0 -DOS_TRUST_RDSEED=0 -DOS_EARLY_ELF=0 -DOS_EARLY_RUN=0 -DOS_EXT4_RUN_SAMPLE=0 -DOS_IPC_ENDPOINTS=1 -std=c17 -O2 -g -gcodeview -ffreestanding -fno-builtin -fno-stack-protector -mno-stack-arg-probe -mno-red-zone -mno-sse -mno-sse2 -mno-mmx -Wall -Wextra -Werror -MMD -MP -MF build/cut-noelf/obj/src/kernel/ext4_elf.c.d -c src/kernel/ext4_elf.c -o build/cut-noelf/obj/src/kernel/ext4_elf.c.obj
+PASS compile gates, negative configs, no startup/Shell/IPC source changes

@@ -1,0 +1,8 @@
+PASS clean run build, dual firmware smoke, no product diagnostic invocation
+PASS clean default build, dual firmware smoke, no product diagnostic invocation
+PASS host, compile gates and retained failed fixture setup
+PASS exact both firmwares with real CPL3 accounting, TTY and 0 writes/0 flush
+PASS changed both firmwares with real CPL3 accounting, TTY and 0 writes/0 flush
+PASS fault both firmwares with real CPL3 accounting, TTY and 0 writes/0 flush
+PASS private both firmwares with real CPL3 accounting, TTY and 0 writes/0 flush
+PASS 48 actual QEMU screenshots
