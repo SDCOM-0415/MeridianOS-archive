@@ -1,0 +1,88 @@
+{
+  "firmware": "bios",
+  "case": "edu48",
+  "build": "plan",
+  "tcg": true,
+  "retired": [
+    [
+      "0x101023",
+      "0x102023",
+      "0x122021",
+      "0x0"
+    ],
+    [
+      "0x113023",
+      "0x117023",
+      "0x11d023",
+      "0x0"
+    ]
+  ],
+  "qmp_root": {
+    "0000": "8086:29c0",
+    "0008": "1234:1111",
+    "0010": "1af4:1001",
+    "0028": "1234:11e8",
+    "00f8": "8086:2918",
+    "00fa": "8086:2922",
+    "00fb": "8086:2930"
+  },
+  "storage": [
+    "DMA v1: AHCI port=0 64-bit coherent direct; no IOMMU isolation",
+    "AHCI: SATA port=0 model=QEMU HARDDISK sectors=2048 DMA48 flush",
+    "DMA v1: vd0 coherent direct queue; no IOMMU isolation",
+    "VIRTIO-BLK: ready sectors=4096 queue=1024"
+  ],
+  "status": "IOMMU: ACPI=DMAR translation=disabled direct=allowed isolation=none",
+  "plan": "offline",
+  "masters": [
+    "00fa"
+  ],
+  "disk": "disk\nVIRTIO-BLK: PASS lba=2 bytes=512 write/read/compare/restore\nTTY1 OS:/> ",
+  "screen": [
+    1024,
+    768
+  ],
+  "independent_registers": {
+    "0x0": "0x10",
+    "0x8": "0xd2008c222f0606",
+    "0x10": "0xf00f4a",
+    "0x1c": "0x0",
+    "0x20": "0x0",
+    "0x28": "0x0",
+    "0x34": "0x0",
+    "0x90": "0x0",
+    "0xf8": "0x0"
+  },
+  "edu_command": "0x100103",
+  "reads": [
+    0,
+    28,
+    8,
+    16,
+    8,
+    16,
+    32,
+    40,
+    52,
+    144,
+    184,
+    248,
+    32,
+    40,
+    52,
+    144,
+    184,
+    248,
+    28,
+    0
+  ],
+  "pci_writes": [
+    "pci_cfg_write ich9-ahci 00:1f.2 @0x4 <- 0x503",
+    "pci_cfg_write ich9-ahci 00:1f.2 @0x4 <- 0x507",
+    "pci_cfg_write virtio-blk-pci 00:02.0 @0x4 <- 0x503",
+    "pci_cfg_write virtio-blk-pci 00:02.0 @0x4 <- 0x503",
+    "pci_cfg_write virtio-blk-pci 00:02.0 @0x4 <- 0x507"
+  ],
+  "root_scan_positions": 256,
+  "fixture_after": "df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597"
+}

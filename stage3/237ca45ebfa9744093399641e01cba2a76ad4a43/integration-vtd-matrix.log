@@ -1,0 +1,4 @@
+PASS vtd bios:edu48 plan=offline VT-d reads=20 writes=0 direct=True (1024, 768)
+PASS vtd uefi:edu48 plan=offline VT-d reads=20 writes=0 direct=True (1280, 800)
+PASS vtd bios:bridge plan=unsupported-route VT-d reads=20 writes=0 direct=True (1024, 768)
+PASS vtd uefi:bridge plan=unsupported-route VT-d reads=20 writes=0 direct=True (1280, 800)

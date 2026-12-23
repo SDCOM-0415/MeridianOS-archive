@@ -1,0 +1,35 @@
+HEAD, tree, parent, parent tree:
+9c3044b3c8845180d7e1c26bf9c7d9e9f7d5fb43
+5e46ea38a3b9ec8fa7582894590218962c81127c
+31d0b7574ceeae1ca331552a3fcb9d06f6d4e291
+abcfb216b0eb424317819a862cb29fa887a2c906
+Source files:
+4c55383b694a810e12d5584415f0391cebba001aeeab2ba868e9fc6b6b5f8c63  Makefile
+08c050b8bd1f46407fc171778ee84c2798ce879b30dcdeab830ab228fa999bd5  README.md
+f281ca8daa696bde653d1bfc15c7c878df906663f8143a09ad938785968e0f80  docs/bringup.md
+92bc8dc6ca27e0bef20b4a4d5253eac7e701ce876b97d56e57b4479e12c5ebdf  docs/design.md
+0897f987f45e2bbaac811357e566ce7b0717874dc8037565f2b7f20561c464a5  docs/roadmap.md
+312b4cf7fc5c4719ff301a6d18b7b4790fb4609ffe2cfad0d82212c554964af5  include/os/iommu.h
+6dee8026e1b79fac744c43308faced9ca44e0b6ddf0881a28407640ddc82825e  src/arch/x86_64/iommu.c
+91417f60f08aace09c67f3679704b42708d17a81e1d06255d8ab2fb90f712e61  src/arch/x86_64/iommu_registers.h
+ae9fe536eaa2e46cdd713e076c13394f11a5fa8dc7c4de8ce327f1f3aea7f29c  src/arch/x86_64/vtd_plan.c
+e784a75dc36f7841029dd001fc4215407918e92a01fb5f33df01e2dd6242dffd  src/arch/x86_64/vtd_plan.h
+5095c8c437bb405442e45d65a9500794f30bb90b0d93eaa6ee7f0ddf41a040a7  src/kernel/shell_tools.c
+build/default/esp/EFI/BOOT/BOOTX64.EFI: OK
+build/default/live/BOOTX64.EFI: OK
+build/default/meridian-bios.img: OK
+build/default/MeridianOS-x86_64.iso: OK
+build/default/MeridianOS-x86_64-usb.img: OK
+build/default/virtio-test.img: OK
+build/plan/esp/EFI/BOOT/BOOTX64.EFI: OK
+build/plan/live/BOOTX64.EFI: OK
+build/plan/meridian-bios.img: OK
+build/plan/MeridianOS-x86_64.iso: OK
+build/plan/MeridianOS-x86_64-usb.img: OK
+build/plan/virtio-test.img: OK
+build/combined/esp/EFI/BOOT/BOOTX64.EFI: OK
+build/combined/live/BOOTX64.EFI: OK
+build/combined/meridian-bios.img: OK
+build/combined/MeridianOS-x86_64.iso: OK
+build/combined/MeridianOS-x86_64-usb.img: OK
+build/combined/virtio-test.img: OK

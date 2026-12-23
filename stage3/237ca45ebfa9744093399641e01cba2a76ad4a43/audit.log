@@ -1,0 +1,23 @@
+PASS clean build profiles=3, smoke paths=4, default EFI and Live .text unchanged; host 835 scenarios x 2
+PASS default {'ahci': 8, 'blocked': 2, 'boots': 12, 'fixture': 10, 'plans': 0, 'reads': 32, 'restored': 8, 'writes': 0}
+PASS plan {'ahci': 16, 'blocked': 6, 'boots': 26, 'fixture': 22, 'plans': 8, 'reads': 296, 'restored': 16, 'writes': 0}
+PASS combined {'ahci': 0, 'blocked': 0, 'boots': 6, 'fixture': 6, 'plans': 2, 'reads': 80, 'restored': 6, 'writes': 0}
+PASS bios edu48 private pages=8 free=64413 -> 64405 -> 64413 all bytes scrubbed
+PASS bios edu39 private pages=7 free=64413 -> 64406 -> 64413 all bytes scrubbed
+PASS uefi edu48 private pages=8 free=52437 -> 52429 -> 52437 all bytes scrubbed
+PASS uefi edu39 private pages=7 free=52437 -> 52430 -> 52437 all bytes scrubbed
+PASS probe {'ahci': 4, 'blocked': 0, 'boots': 4, 'fixture': 4, 'plans': 4, 'reads': 76, 'restored': 4, 'writes': 0}
+PASS uninstrumented boots {'ahci': 24, 'blocked': 8, 'boots': 44, 'fixture': 38, 'plans': 10, 'reads': 408, 'restored': 30, 'writes': 0}
+PASS pair bios edu48 guest register reads 4 -> 20; writes=0; storage unchanged
+PASS pair bios edu39 guest register reads 4 -> 18; writes=0; storage unchanged
+PASS pair bios iso guest register reads 4 -> 20; writes=0; storage unchanged
+PASS pair bios plain guest register reads 0 -> 0; writes=0; storage unchanged
+PASS pair bios amd guest register reads 0 -> 0; writes=0; storage unchanged
+PASS pair bios cache guest register reads 4 -> 6; writes=0; storage unchanged
+PASS pair uefi edu48 guest register reads 4 -> 20; writes=0; storage unchanged
+PASS pair uefi edu39 guest register reads 4 -> 18; writes=0; storage unchanged
+PASS pair uefi iso guest register reads 4 -> 20; writes=0; storage unchanged
+PASS pair uefi plain guest register reads 0 -> 0; writes=0; storage unchanged
+PASS pair uefi amd guest register reads 0 -> 0; writes=0; storage unchanged
+PASS pair uefi cache guest register reads 4 -> 6; writes=0; storage unchanged
+PASS prior refusals and capture errors retained; valid PNGs: 96
