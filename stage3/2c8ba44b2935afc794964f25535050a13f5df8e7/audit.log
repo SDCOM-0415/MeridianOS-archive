@@ -1,0 +1,7 @@
+PASS bios live 6 unchanged media, zero disk writes/flush, actual QMP frames
+PASS bios worker-cut 4 unchanged media, zero disk writes/flush, actual QMP frames
+PASS bios event-cut 4 unchanged media, zero disk writes/flush, actual QMP frames
+PASS uefi live 6 unchanged media, zero disk writes/flush, actual QMP frames
+PASS uefi worker-cut 4 unchanged media, zero disk writes/flush, actual QMP frames
+PASS uefi event-cut 4 unchanged media, zero disk writes/flush, actual QMP frames
+PASS exact source, native completion and PIT/close separately wake, exclusive join and exact page recovery, 54 real QMP screenshots
