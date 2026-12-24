@@ -1,0 +1,14 @@
+原始日志（逻辑路径）	SHA256	结论
+guest-launch.log	9e6ad95324010501578459fca036409189ae9a7230e4651ecd35edacdbdaec82	通过 8 轮
+stock/build.log	fd5957b38014572ac7e783015228d47e87d2863b26862de6071512f17bfee56c	默认构建通过
+clock/build.log	834383630e8bdedbb80301a9ee990d55093d86d0e14f705596f02c32d9571615	开启构建通过
+writable/build.log	3d5b50b312a849dfc794ee7c0f09617f61cb94b092add171b49fa739b77ff349	可写组合通过
+trimmed/build.log	051e5dd23e2a9419e6d2e717794b0d20d5df21b2e6953701904269788502240d	裁剪构建通过
+first-host/host.log	3a06ffb1e60262b0e0870f79763ff31d9a36baa461330ee102fd71eb29573456	LSan 在 ptrace 环境不可用
+clean-host/host.log	a55b817a04246832dc85bf8c497a199841c4d99a6077e1199cf2a955853d004c	ASan/UBSan 复跑通过
+multisource/host.log	ca8cf8f7dbcf783bdcf7eda676846736f95604b62d5bd8d0869324c9eeab00ef	多来源 1024 轮通过
+receipt/host.log	421dfca0bd3f714087269bd8ceba54d8ed03353429f57493222fd8045f031770	读取结果校验通过
+guests/clock-bios-iso/bios-enabled-iso-serial.log	5eca9bcd2acfa13d3cf41f6da0f4552c1094696e6e9d71b226490e3a0623a603	回复/取消/VT 隔离通过，Live 零写/零 flush
+guests/clock-bios-usb/bios-enabled-usb-serial.log	cb648ce63d364bfda4151744b0fd609ff1b7c13b576c6a4592afcea7844ecab9	回复/取消/VT 隔离通过，Live 零写/零 flush
+guests/clock-uefi-iso/uefi-enabled-iso-serial.log	258a5c14730edf957393c348f42287fb039f4d402b1bfa347f2291c627cfa2fc	回复/取消/VT 隔离通过，Live 零写/零 flush
+guests/clock-uefi-usb/uefi-enabled-usb-serial.log	67620d1e18d5899af691b9ad2f54411a93d097797fcb2a36515c212b2d2c7663	回复/取消/VT 隔离通过，Live 零写/零 flush

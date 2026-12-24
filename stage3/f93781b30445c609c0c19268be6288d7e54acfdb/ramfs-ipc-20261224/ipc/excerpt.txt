@@ -1,0 +1,21 @@
+QEMU 完整启动汇总的关键段：
+PASS clock-bios-iso 6 screenshots; original tested source and media checksums match
+PASS clock-uefi-iso 6 screenshots; original tested source and media checksums match
+PASS clock-bios-usb 6 screenshots; original tested source and media checksums match
+PASS clock-uefi-usb 6 screenshots; original tested source and media checksums match
+PASS stock-bios-smoke 7 screenshots; original tested source and media checksums match
+PASS stock-uefi-smoke 7 screenshots; original tested source and media checksums match
+PASS clock-bios-smoke 7 screenshots; original tested source and media checksums match
+PASS clock-uefi-smoke 7 screenshots; original tested source and media checksums match
+
+bios ISO 串口摘录：
+IPC clock: 910013727 ns (worker reply).
+IPC clock: 1640024740 ns (worker reply).
+IPC clock: cancelled.
+IPC clock: cancelled.
+
+uefi ISO 串口摘录：
+IPC clock: 810012219 ns (worker reply).
+IPC clock: 1810027305 ns (worker reply).
+IPC clock: cancelled.
+IPC clock: cancelled.

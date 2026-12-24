@@ -1,0 +1,72 @@
+[audit.log]
+PASS six supported files; no non-comment VFS header changes 74046fb771acc8eb3e4ff49cd61a954ddb9a0a8a b54d649ff94f84796fa8ea5b977108f2bebd8e27
+PASS host host-single PASS checks=162 multi=0 delete=0 overflow=0
+PASS host host-multi PASS checks=2734352 multi=1 delete=0 overflow=0
+PASS host host-delete PASS checks=2734385 multi=1 delete=1 overflow=0
+PASS host host-limit PASS checks=2734449 multi=1 delete=1 overflow=1
+PASS 36 build configuration cases, including 14 refusals
+PASS clean product default 1020928 10752 bytes free
+PASS clean product enabled 1022976 8704 bytes free
+PASS clean product cut 1011712 19968 bytes free
+PASS external adapter: three Rust objects match enabled probe 1029632 2048 bytes free
+PASS 14 guest runs; 4 normal smoke, 8 production Live, 2 separate API Live; 70 actual framebuffer images
+[host-limit/host.log]
+PASS four sources: independent sets, owner, typed levels, ack, create, append, rename, replace, conditional operations, duplicate behind hole, close, stop
+PASS independent EventSet limit, partial publication recovery and ack failure isolation
+PASS one cross-directory RAMFS rename, four exact endpoint/parent updates
+PASS 32768-step deterministic 4-set model checked revisions, polls and source/set reuse after every operation
+PASS separate revision-exhaustion fixture: retired only the exhausted watcher
+[guests/enabled-bios-smoke/launcher.log]
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+[guests/probe-bios-iso/bios-probe-iso-serial.log]
+TTY1 OS:/> xwatch start
+Two waiters parked.
+RAMFS watcher check OK.
+TTY1 OS:/> echo -o initial > /pair
+TTY1 OS:/> xwatch create
+Two waiters woke and joined.
+RAMFS watcher check OK.
+TTY1 OS:/> echo -o second >> /pair
+TTY1 OS:/> xwatch move
+RAMFS watcher check OK.
+TTY1 OS:/> cat /next
+initial
+second
+TTY1 OS:/> xwatch close
+RAMFS watcher check OK.
+[guests/enabled-uefi-smoke/launcher.log]
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+[guests/probe-uefi-iso/uefi-probe-iso-serial.log]
+TTY1 OS:/> xwatch start
+Two waiters parked.
+RAMFS watcher check OK.
+TTY1 OS:/> echo -o initial > /pair
+TTY1 OS:/> xwatch create
+Two waiters woke and joined.
+RAMFS watcher check OK.
+TTY1 OS:/> echo -o second >> /pair
+TTY1 OS:/> xwatch move
+RAMFS watcher check OK.
+TTY1 OS:/> cat /next
+initial
+second
+TTY1 OS:/> xwatch close
+RAMFS watcher check OK.
+[Live | QMP summaries: meridianboot + meridiantest | writes/bytes/flush | source: *-results.json]
+default-bios-iso: 0/0/0 + 0/0/0
+default-bios-usb: 0/0/0 + 0/0/0
+default-uefi-iso: 0/0/0 + 0/0/0
+default-uefi-usb: 0/0/0 + 0/0/0
+enabled-bios-iso: 0/0/0 + 0/0/0
+enabled-bios-usb: 0/0/0 + 0/0/0
+enabled-uefi-iso: 0/0/0 + 0/0/0
+enabled-uefi-usb: 0/0/0 + 0/0/0
+probe-bios-iso: 0/0/0 + 0/0/0
+probe-uefi-iso: 0/0/0 + 0/0/0
+[pixel-audit.log | first strict assertion failed; excerpt]
+AssertionError: ('bios-enabled-iso-boot.png', ['Meridian OS | TTY1', 'Switch: Alt+F1/F2 or serial Ctrl+] then  ...
+[pixel-audit-recheck.log]
+EARLY BOOT FRAME: prompt present with 14 previous log rows; not a full-screen PASS bios-enabled-iso-boot.png
+PASS actual Live PNG foreground sampled as ASCII using unmodified src/kernel/text.c: 42 frames
+[window-close.log]
+PASS exclusive lock reacquired. QEMU process count: 0
