@@ -1,0 +1,31 @@
+stage	item	sha256	result_or_scope
+build	clean-build.log	1fe627a84a75122de235cc653574bde4f2fba2fb173a3c6ed843d7befa0e0425	PASS default probe all/check/iso; 1026048 B
+compare	raw-first	47c051265e2ba087a0dfa146d8441c4ccc32bac1df99b87d466391f633ca3ad6	FAIL strict raw compare included COFF timestamps
+compare	time-normalized	a0ab91f4c808e2510a57f17d690fa3bb9a75b51506b076ebe565e4b6bb84b45a	PASS 31 identical, 48 timestamp-only, 2 changes
+fixture	manifest	494e42347ef109e0a3370ddece67647e252a8de7285cfa3773d0f83d15193755	compilation inputs and local evidence
+fixture	read-only ISO	b81adbc93201389bf0894a074823b405b2aa4cf9274bf489ba6e49f3780f15ad	instrumentation only; hash before/after identical
+first	runner	3754684a3ea3e3618df8062fb7863276b68c007f6a42664574a9c83c027aa023	raw LF match
+first	session	c04fef6599b78deeaa56a223db9f1355683fa8af8dc44b4ba54d7afce9eaf1f5	FAIL CRLF mismatch after six guest lines; BIOS stopped; no UEFI
+first-bios	result.json	1db9a965f7df7fea25ffe088e94c46477cc4bf12777576e584da39602e4768a3	window not accepted; no frame or normal shutdown
+first-bios	serial.log	67da1a11f0a351b035300281376205493ac577acdbb2dfff7774f52fe81338dd	window not accepted; no frame or normal shutdown
+first-bios	kernel.log	1cdcc31a99add030d9d6f37e2765f4a611aa03422a3d43687054eb6a3cad55b5	window not accepted; no frame or normal shutdown
+first-bios	qmp.log	7f2a71244bcf8d746a50e91507c6602c4d20adcf6833b8a0461779dbaa91807c	window not accepted; no frame or normal shutdown
+first-bios	stderr.log	32d99309e1d10092c669b42d42a43ac0e1035626be6a5a55f5e3e88455177e74	window not accepted; no frame or normal shutdown
+recheck	runner	93454581eb468f3f4e79c78e89a606b5f725d560c707f7fd6358c5cd330c6df9	CRLF/LF matcher; pinned argv
+recheck	preflight	ee3f1e23f6224f8b9de23c031529084d77bc93a72ad60b2ac61940868663b227	PASS no guest
+recheck	session	9f483c5c7446536726ab32b40d8eff0b468e703f2102e1b6ca5b173af9e41664	PASS both, QEMU 0 after release
+recheck-bios	plan	740efe2bfeccd1771db2d762026d46c78a212aa524b3799475db79477a8cd4af	Q35/TCG/256MiB, one CPU, no network or userdata disk
+recheck-bios	result.json	387ae242c72c68a4fbe2960a615800eafa2e578bc65954824a7bde6b7a119466	PASS 6/6; tick/preemptions=16/16,32/16,48/16 twice; zero CD writes and flushes; S5 or ResetSystem rc=0
+recheck-bios	serial.log	1113812aac0f6fe5864fc7ebfda22d0a21965aacee7dce741330743f55e3d2f3	original SHA only
+recheck-bios	kernel.log	3ed46b9942fb152b89c982d2f6770a30cffb46dafc31462e6e19d0c2bf9a3391	original SHA only
+recheck-bios	qmp.log	cb6229a605854b259692f1708c321d016bb75dc15a7e086ea6f1fd5edb276471	original SHA only
+recheck-bios	stderr.log	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	original SHA only
+recheck-bios	returned.png	691d5cc05c956883c0b5bb1f2a9eac9b564d25a97105a51a2bed6c2d648c785d	hash only; PNG frame visually inspected locally
+recheck-uefi	plan	6ed2371872df71d16d8bab0156c46105f1514a2d9e15cf819977735ff3197465	Q35/TCG/256MiB, one CPU, no network or userdata disk
+recheck-uefi	result.json	737a9dcb4badc34d42dd15df12d3d2cf148181a09484acaee57b7b26a7aa3abc	PASS 6/6; tick/preemptions=16/16,32/16,48/16 twice; zero CD writes and flushes; S5 or ResetSystem rc=0
+recheck-uefi	serial.log	91e6e6e2d449728d3af70c2005cdc28405aee2c7966aa4e1214048d5f4672c19	original SHA only
+recheck-uefi	kernel.log	4f329a0ce0ae42433d7b4e588243a8601020e55b7bd3aeb8173483a1ead7135c	original SHA only
+recheck-uefi	qmp.log	68afb53d552b8f05c0efdfa7559dd5dbcf4dec78aeadf4e0cd64730afc7fc241	original SHA only
+recheck-uefi	stderr.log	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	original SHA only
+recheck-uefi	returned.png	2dc1408c32dacaf2791e326808fa925141fdcd5e74a3cff85251d6e148c84812	hash only; PNG frame visually inspected locally
+recheck-uefi	vars.fd	5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e	private immutable source; temporary overlay discarded; source digest unchanged
