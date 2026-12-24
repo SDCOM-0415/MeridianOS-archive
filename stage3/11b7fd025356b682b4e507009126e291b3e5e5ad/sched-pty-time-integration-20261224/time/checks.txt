@@ -1,0 +1,78 @@
+Excerpt · 2026-12-24 UTC · ae488cacf0dcf0938dd2041e2b9aded559033139
+
+[Host and build]
+PASS: 496925 UTC->zone comparisons; 474825 noon samples; 1400 transitions; 44200 civil fields; 247 invalids
+PASS: 8265 real TTY checks (8233 counted UTC samples), two VT environments, three languages, zero mock block-test calls
+PASS: 11395800 UTC hour boundaries against glibc localtime_r using tzdata2026f
+PASS: 5 parent/default/explicit-off build-configuration and preprocessed source comparisons; positive control includes one provider
+PASS: 15 parse-only configuration checks
+Ran 23 tests in 3.419s
+OK
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          34
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00  32768         545
+live/BOOTX64.EFI 1028096 B 9b362a0a2ee7c75da46e6b940805c3c03ad7cee02a8ab5f281d8d80f65fccf85
+esp/EFI/BOOT/BOOTX64.EFI 481280 B bc1bb67479cbb16c41bfde61049c3215b0f82fed65424fad0fb458df14c2bc53
+meridian-bios.img 1048576 B 0cda001cf16f9da4199d471c64ebe38a599ed73568843bd395c9cbf77210309a
+MeridianOS-x86_64.iso 20277248 B 2f04f0990a2fa095d22b97d809fb2a2b1644d5a4b3b5ca78c6c2935d7d754427
+MeridianOS-x86_64-usb.img 67108864 B 3ce20da582a5f22fed1513d2a6d52b4d7365706631f59ba60582f4d6ccb29323
+
+[UTC window]
+2026-12-24T09:03:50,736914908+00:00
+2026-12-24T09:08:37,942315568+00:00
+TCG lock released and reacquired for nonblocking check; QEMU=0
+
+[Commands · external test directory]
+bash harness/rebuild-data.sh; bash harness/compare.sh host-slim
+bash harness/host.sh host-slim; bash harness/hourly.sh host-candidate
+WORKTREE=work/enabled bash harness/build.sh enabled TIME_ZONES=1
+WORKTREE=work/enabled bash harness/build.sh enabled-refresh TIME_ZONES=1
+bash harness/static-check.sh static-candidate; bash harness/media.sh enabled
+bash harness/guest-run.sh preflight; MERIDIAN_VM_WINDOW=approved bash harness/window.sh
+python3 -B harness/review.py evidence; LC_ALL=C python3 -B harness/live-replay.py evidence
+
+[enabled-bios-iso 2026-12-24T09:04:04.552575+00:00…2026-12-24T09:04:43.490762+00:00]
+PASS bios enabled iso 46 fixture and terminal assertions; zero writes/flush
+PASS enabled-bios-iso 46 TTY commands, 14 ordered UTC samples, 18 zoned replies in UTC brackets, 3 expected errors
+QMP before=after (rd_bytes/wr_bytes/wr_operations/flush_operations): meridianboot 1054720/0/0/0; meridiantest 512/0/0/0
+2026-01-15 03:10:03 AM UTC-05:00 STD America/New_York
+2026-01-15 19:10:03 UTC+11:00 DST Australia/Lord_Howe
+15.01.2026 04:10:15 PM UTC+08:00 STD Asia/Shanghai
+
+[enabled-bios-smoke 2026-12-24T09:06:59.008925+00:00…2026-12-24T09:07:16.484181+00:00]
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+
+[enabled-bios-usb 2026-12-24T09:06:11.069588+00:00…2026-12-24T09:06:37.588010+00:00]
+PASS bios enabled usb 46 fixture and terminal assertions; zero writes/flush
+PASS enabled-bios-usb 46 TTY commands, 14 ordered UTC samples, 18 zoned replies in UTC brackets, 3 expected errors
+QMP before=after (rd_bytes/wr_bytes/wr_operations/flush_operations): meridianboot 1044992/0/0/0; meridiantest 512/0/0/0
+2026-07-15 04:10:04 AM UTC-04:00 DST America/New_York
+2026-07-15 18:40:04 UTC+10:30 STD Australia/Lord_Howe
+15.07.2026 04:10:14 PM UTC+08:00 STD Asia/Shanghai
+
+[enabled-uefi-iso 2026-12-24T09:04:45.021719+00:00…2026-12-24T09:06:10.624077+00:00]
+PASS uefi enabled iso 46 fixture and terminal assertions; zero writes/flush
+PASS enabled-uefi-iso 46 TTY commands, 14 ordered UTC samples, 18 zoned replies in UTC brackets, 3 expected errors
+QMP before=after (rd_bytes/wr_bytes/wr_operations/flush_operations): meridianboot 1181696/0/0/0; meridiantest 512/0/0/0
+2026-01-15 03:10:45 AM UTC-05:00 STD America/New_York
+2026-01-15 19:10:44 UTC+11:00 DST Australia/Lord_Howe
+15.01.2026 04:10:56 PM UTC+08:00 STD Asia/Shanghai
+
+[enabled-uefi-smoke 2026-12-24T09:07:19.362766+00:00…2026-12-24T09:08:33.254611+00:00]
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+
+[enabled-uefi-usb 2026-12-24T09:06:38.088665+00:00…2026-12-24T09:06:58.399885+00:00]
+PASS uefi enabled usb 46 fixture and terminal assertions; zero writes/flush
+PASS enabled-uefi-usb 46 TTY commands, 14 ordered UTC samples, 18 zoned replies in UTC brackets, 3 expected errors
+QMP before=after (rd_bytes/wr_bytes/wr_operations/flush_operations): meridianboot 1094656/0/0/0; meridiantest 512/0/0/0
+2026-07-15 04:10:06 AM UTC-04:00 DST America/New_York
+2026-07-15 18:40:06 UTC+10:30 STD Australia/Lord_Howe
+15.07.2026 04:10:14 PM UTC+08:00 STD Asia/Shanghai
+
+[Failures · before retries]
+dpkg-query: no packages found matching tzdata
+==86==LeakSanitizer has encountered a fatal error.
+harness/build.sh: line 30: nOS-x86_64-usb.img: command not found
+AssertionError: shell_tools.c
+TypeError: lines to compare must be str, not bytes (b'typedef long long int int64_t;')
+only completely empty lines omitted; whitespace and all non-empty lines retained
+关闭版预处理文本首次按原始字节比较失败，定位差异的首个 Python 脚本又将 bytes 当作 str。修正后确认 shell_tools.c 只有完全空行的差异，保留所有非空行与空白字符再比较通过。这里只证明预处理结果和编译设置，不声称关闭版二进制相同。6 次 QEMU 均首轮通过。1024×768 英文 help date 的末尾句点会单独折行，内容未截断。

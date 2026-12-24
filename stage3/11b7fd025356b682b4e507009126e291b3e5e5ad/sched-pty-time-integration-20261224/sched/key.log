@@ -1,0 +1,112 @@
+Local kernel candidate 3ec698a1e7112144aba241395b9a0afc3cfdb06f
+Tree 5735e5c0a702ff2a1064d53a0bcb54926485e210
+Parent f93781b30445c609c0c19268be6288d7e54acfdb
+
+[parent]
+Ran 23 tests in 0.223s
+OK
+esp/EFI/BOOT/BOOTX64.EFI 477696
+live/BOOTX64.EFI 1020928
+rc=0 utc=2026-12-24T08:33:59Z
+
+[size]
+Ran 23 tests in 0.412s
+OK
+esp/EFI/BOOT/BOOTX64.EFI 478720
+live/BOOTX64.EFI 1022464
+rc=0 utc=2026-12-24T08:34:38Z
+
+[clean-stock]
+Ran 23 tests in 0.379s
+OK
+esp/EFI/BOOT/BOOTX64.EFI 477696
+live/BOOTX64.EFI 1020928
+rc=0 utc=2026-12-24T08:42:12Z
+
+[capacity]
+Ran 23 tests in 0.139s
+OK
+esp/EFI/BOOT/BOOTX64.EFI 477696
+live/BOOTX64.EFI 1031168
+rc=0 utc=2026-12-24T08:45:17Z
+
+[clean-stock SHA256 / bytes]
+e797c92df722729c37b8dfb1bdde9e09d03673e34a4ce68734d126a033eb098e  477696  build/esp/EFI/BOOT/BOOTX64.EFI
+bf9d97ca08be23b46867386fba46d841ea4eb6e97b39e5a3a67f9d5da3388260  1020928  build/live/BOOTX64.EFI
+39e706c80a1ccad8c1dc529a2b51753da8669e2c48c4f9eb9826821be744f858  1048576  build/meridian-bios.img
+3fe2dc84a2d32d5e16befc89f1ff0b182187e88c4667386556fb747fa6dcfd97  20264960  build/MeridianOS-x86_64.iso
+6318075b422242659380e8aff1aca5f95f87bca14f5e594092ba71bcbe75be2b  67108864  build/MeridianOS-x86_64-usb.img
+
+[host-both | early working tree, LSan FAILED]
+31b06d555ebfe7de28b436b859f2b80471a8b0cabcd0a3ac6f67e7ea9828623c  -
+==52==LeakSanitizer has encountered a fatal error.
+==52==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+rc=1 utc=2026-12-24T08:38:31Z
+
+[host-clean]
+PASS checks=178233 context_switches=10372 stacks_allocated=7759 remaining_idle_stacks=1 heap_blocks=0
+PASS 65,636 deadline pairs x 3 actions across signed and unsigned boundaries
+PASS ASan sink: 4018 reserved claims, 4174 exact timeout/reap/reuse before resumption, 537738 total checks
+
+[weights-clean]
+PASS 1114112 selector comparisons (current/base/wrap-once reference)
+PASS 524288 budget/guard/invalid-event transitions equal parent; unchanged cooperative and 1/2/3 classes
+
+[chains]
+PASS 3 intact 126-deep cycles rejected; 375 single-expired-edge reversals across all worker slots with mixed cooperative and CPU waiters (weights 1/2/3); checks=1581924 context_switches=96009 allocated_stacks=1 heap_blocks=0
+
+[edges]
+PASS 512 rounds: ordinary mutex handoff, repairable-owner exit, semaphore wake/cancel + worker notices, BUSY and unrelated wake rejection; checks=189445 context_switches=11264 allocated_stacks=1 heap_blocks=0
+
+[clock-bridge]
+PASS 1193182/11932 PIT; 6144 ns-boundary and forward/back wall-step joins, timeout=4095 claimed=2049 checked=739193 swaps=67566 idle_stacks=1 heap_blocks=0
+
+[soak]
+PASS 182.050s rounds=43725 reclaimed=6864825 contexts=8176575 checked=149670720 idle_stacks=1 heap_blocks=0
+
+[soak-direct]
+PASS 182.007s rounds=111376 reclaimed=17486032 contexts=20827312 checked=381240093 idle_stacks=1 heap_blocks=0
+rc=0 utc=2026-12-24T08:55:42Z
+
+[probe-1]
+only changed object: ['build/obj/src/kernel/main.c.obj'] of 78
+
+[bios | external caller]
+JOINTEST CPU preemption PASS ticks=3 preemptions=1
+JOINTEST 3 x 126 workers; reclaimed=392 pages=64361/64361
+JOINTEST PASS checks=805
+
+[bios | ordinary]
+PASS bios default ordinary 7 fixture and terminal assertions; zero writes/flush
+
+[bios | production smoke]
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+
+[bios | stock threads]
+SCHED cooperative reclaimed=4
+
+[bios | iso]
+PASS bios default iso 6 fixture and terminal assertions; zero writes/flush
+
+[bios | usb]
+PASS bios default usb 6 fixture and terminal assertions; zero writes/flush
+
+[uefi | external caller]
+JOINTEST CPU preemption PASS ticks=3 preemptions=1
+JOINTEST 3 x 126 workers; reclaimed=392 pages=52386/52386
+JOINTEST PASS checks=805
+
+[uefi | ordinary]
+PASS uefi default ordinary 7 fixture and terminal assertions; zero writes/flush
+
+[uefi | production smoke]
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+
+[uefi | stock threads]
+SCHED cooperative reclaimed=4
+
+[uefi | iso]
+PASS uefi default iso 6 fixture and terminal assertions; zero writes/flush
+
+[uefi | usb]
+PASS uefi default usb 6 fixture and terminal assertions; zero writes/flush

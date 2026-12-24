@@ -1,0 +1,6 @@
+bios-iso	6 条启动/TTY 验证；两盘零写、零 flush；完整摘要前后相同。
+bios-smoke	PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+bios-usb	6 条启动/TTY 验证；两盘零写、零 flush；完整摘要前后相同。
+uefi-iso	6 条启动/TTY 验证；两盘零写、零 flush；完整摘要前后相同。
+uefi-smoke	PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+uefi-usb	6 条启动/TTY 验证；两盘零写、零 flush；完整摘要前后相同。

@@ -1,0 +1,58 @@
+[host01.log]
+tools/check.c:87:17: runtime error: member access within null pointer of type 'const struct os_pty_module_v1'
+[host02.log]
+==44==LeakSanitizer has encountered a fatal error.
+[switch.log]
+../../evidence/switch-default.sha256 ../../evidence/switch-noinput.sha256 differ: char 99, line 2
+[switch-v2.log]
+PASS stale-feature rebuild and default/input restoration
+[host04.log]
+PASS 32768 independent reference batches: mode=8192,8192,8192,8192 accepted=26363 transiently_blocked=11256 invalid=3625 impossible=2780
+PASS 6 groups, 12455538 checks, guard depth=0, simulated parks=5
+PASS 32768 independent reference batches: mode=10923,10923,10922,0 accepted=27679 transiently_blocked=12124 invalid=2344 impossible=2745
+PASS 6 groups, 12511718 checks, guard depth=0, simulated parks=5
+[negative.log]
+PASS 13 invalid configs rejected and 7 legal parsed
+[build-ready.log]
+Ran 23 tests in 1.405s
+OK
+build/live/BOOTX64.EFI 1018880
+[guests/probe2-bios-iso-1/bios-default-iso-kernel.log]
+PTYP 4096 previews + writes + reads, reuse PASS ticks=24
+PTYP final pages before/after=63954/63954 checks=32844
+PTYP all PASS
+[guests/probe2-uefi-iso-1/uefi-default-iso-kernel.log]
+PTYP 4096 previews + writes + reads, reuse PASS ticks=22
+PTYP final pages before/after=51899/51899 checks=32844
+PTYP all PASS
+[guests/probes-bios-iso-1/bios-default-iso-kernel.log]
+PTYP real parked worker: raw threshold and mode change PASS
+PTYP real parked worker: atomic edit, two-ring threshold and retry PASS
+PTYP 4096 previews + writes + reads, reuse PASS ticks=43
+PTYP final pages before/after=63956/63956 checks=32844
+PTYP all PASS
+[guests/probes-uefi-iso-1/uefi-default-iso-kernel.log]
+PTYP real parked worker: raw threshold and mode change PASS
+PTYP real parked worker: atomic edit, two-ring threshold and retry PASS
+PTYP 4096 previews + writes + reads, reuse PASS ticks=125
+PTYP final pages before/after=51901/51901 checks=32844
+PTYP all PASS
+[guests/ready-bios-iso-1/launcher.log]
+PASS bios default iso 6 fixture and terminal assertions; zero writes/flush
+[guests/ready-bios-smoke-1/launcher.log]
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+[guests/ready-bios-usb-1/launcher.log]
+PASS bios default usb 6 fixture and terminal assertions; zero writes/flush
+[guests/ready-uefi-iso-1/launcher.log]
+PASS uefi default iso 6 fixture and terminal assertions; zero writes/flush
+[guests/ready-uefi-smoke-1/launcher.log]
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+[guests/ready-uefi-usb-1/launcher.log]
+PASS uefi default usb 6 fixture and terminal assertions; zero writes/flush
+[guests/stock-bios-smoke-1/launcher.log]
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+[guests/stock-uefi-smoke-1/launcher.log]
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+[full-review.log]
+PASS no verified intervals overlap: 2026-12-24T08:59:34.195899+00:00 - 2026-12-24T09:02:58.970391+00:00
+PASS 12 runs and 52 decoded framebuffer PNGs

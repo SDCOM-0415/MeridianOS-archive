@@ -1,0 +1,34 @@
+原始日志	SHA256	结论
+bios-iso/bios-default-iso-kernel.log	67a70adfb786cfbf359307eb26a21f277d146a4dacb403fd0507eb1bfd3555b9	对应窗口 bios-iso 通过
+bios-iso/bios-default-iso-qmp.log	63a4de328421721c7ada920ebab745d44e3fe4e81c3694068d392c0e75d50354	对应窗口 bios-iso 通过
+bios-iso/bios-default-iso-serial.log	94be92e625e6b8dad5366e566572233895a19a6f819602e579d2739d67e3d515	对应窗口 bios-iso 通过
+bios-iso/bios-default-iso-stderr.log	ef5fdb33bd1c7df32f04cfda44532637de86224728506424f71eaaddd3299b51	对应窗口 bios-iso 通过
+bios-iso/run.log	153834d2e27e57be817a0c831c1143574b0c2ddc43b971f61db6bec25b44ba3a	对应窗口 bios-iso 通过
+bios-smoke/qemu-bios-kernel.log	6d52ce9c76462f49d6b7ec9cd7df5d50533ee23c30da340ee804815e77a28ca5	对应窗口 bios-smoke 通过
+bios-smoke/qemu-bios-launch.log	0cff0596d6b26e44d1f159f05a532602cdf1a05a1692a514369f0cdf30773078	对应窗口 bios-smoke 通过
+bios-smoke/qemu-bios-qmp.log	988f2fa1e13023ac261f8a1bda8c28d8a1a949000f9bbd2ca91469099aeff201	对应窗口 bios-smoke 通过
+bios-smoke/qemu-bios-serial.log	f591419f7492e2a55dbde18cce471c32063e7be41e3de4d622dde48931063975	对应窗口 bios-smoke 通过
+bios-smoke/qemu-bios-stderr.log	75ad04bbe036cab817945f98aa581306697597136251127ff5f22d9a0a79e1dc	对应窗口 bios-smoke 通过
+bios-smoke/run.log	e734871ed795df29d5247e957677b35f6c522f73fdd4cc987d94876913b58931	对应窗口 bios-smoke 通过
+bios-usb/bios-default-usb-kernel.log	67a70adfb786cfbf359307eb26a21f277d146a4dacb403fd0507eb1bfd3555b9	对应窗口 bios-usb 通过
+bios-usb/bios-default-usb-qmp.log	ad63d3f148ae4278a9b530d31212d276bd3fedfc5e022006ddb9f355c4ab0ad8	对应窗口 bios-usb 通过
+bios-usb/bios-default-usb-serial.log	93faba54c9ab3fc4ac1e0e20f20b56914345e6c80f82b77b093120a4f6b0846d	对应窗口 bios-usb 通过
+bios-usb/bios-default-usb-stderr.log	a821b20be0b9d7398a688093a824c6bef1f21c17e0e079075df454f6f29c1c8d	对应窗口 bios-usb 通过
+bios-usb/run.log	646b3ab21fcda9ec7b1a948cb454ccb3f40023cda559190f3b642575d514f51e	对应窗口 bios-usb 通过
+uefi-iso/run.log	322da05e60bfde69c516b75b96f6095211d885b2db0cbfb3972791ade396cac1	对应窗口 uefi-iso 通过
+uefi-iso/uefi-default-iso-kernel.log	609b51232c5c5d61057930d893044bbf7d42a0715b71a80eb43ec6b14fb281c5	对应窗口 uefi-iso 通过
+uefi-iso/uefi-default-iso-qmp.log	2a4d32557bc2e9272e80d60264f278cc95ad55a6bb06afbc2e2c246df2406426	对应窗口 uefi-iso 通过
+uefi-iso/uefi-default-iso-serial.log	66869b45e50877dbb3a34bf1886a3260220c49c8d72951cb37823a11407e39fd	对应窗口 uefi-iso 通过
+uefi-iso/uefi-default-iso-stderr.log	b251931963f02fc0614c997231c828883c7e171da1984b9738338210ba92b68e	对应窗口 uefi-iso 通过
+uefi-smoke/qemu-kernel.log	443358625dd9e2f0ad773016d1bca86cc574739f7dc3f6246abe465fd2ca7faf	对应窗口 uefi-smoke 通过
+uefi-smoke/qemu-launch.log	73a8427697d2049b47c2c3ed2c8e5f6a38d3ebbb746886ba981b403d4e43af6b	对应窗口 uefi-smoke 通过
+uefi-smoke/qemu-qmp.log	482bfb0675c778b4bb6a7112ff79ee86ca1535c08c8f2178bde9685d0afa7a47	对应窗口 uefi-smoke 通过
+uefi-smoke/qemu-serial.log	feb21a60b47b6f46e4261d7b41b2fe41163f4c0726aaa1cd2bdb49e52d2a0a99	对应窗口 uefi-smoke 通过
+uefi-smoke/qemu-stderr.log	81d6b2727d66487a8cc4f6b744f09194919f80ff5c39630618e2e13a3b1e24b1	对应窗口 uefi-smoke 通过
+uefi-smoke/run.log	79b27582c00d663870baab7554bbc986328f2548311f30f0bf5ba8245a6ee507	对应窗口 uefi-smoke 通过
+uefi-usb/run.log	bb56bb7178dceca5c2ce29cc3e8c7653066b45b5169f2616ce05b91cff07ec54	对应窗口 uefi-usb 通过
+uefi-usb/uefi-default-usb-kernel.log	ea5e7f5cadff081cb0fd2b96985e2fc38877aabedf279b2e3447f0cd5dd2a87d	对应窗口 uefi-usb 通过
+uefi-usb/uefi-default-usb-qmp.log	35f4fb6cb4fc537c2be279dc6f09e3bc542fed9e00225d132a32885965aa6d78	对应窗口 uefi-usb 通过
+uefi-usb/uefi-default-usb-serial.log	55eb178c5187c3c94a167c2c791dd275e233aebdd36faa77b2670161e7eec705	对应窗口 uefi-usb 通过
+uefi-usb/uefi-default-usb-stderr.log	d482ee5170dfb00ba75abd8cf638aff301eeec5711945225c20414cba17fbc7b	对应窗口 uefi-usb 通过
+window.log	09b42968558530ad96180c0eef7fd15a29fbc462085857b99f7c41613e492436	6/6 首轮通过
