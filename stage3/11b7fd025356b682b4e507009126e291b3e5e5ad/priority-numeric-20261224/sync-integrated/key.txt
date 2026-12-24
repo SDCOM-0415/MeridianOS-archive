@@ -1,0 +1,14 @@
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+PASS ordinary/mixed ownership x return/explicit exit: all 4 caught before handoff or join, exactly one held key reported
+PASS admission, invalid contexts, stale IDs, no-dispatch poll, immediate reap, exit tie, idle timeout, retry
+PASS 3-way cycle rejection; overdue edge removal for reverse join and competing join before next dispatch
+PASS 1024 late-delivery rounds: claim protected vs timeout + replacement before resume, swaps=5664
+PASS 128 preemptible worker timeout/retry rounds at weights 1/2/3
+PASS 32 x 126 workers across four groups; exhaustion, expiry, out-of-order exact reclamation
+PASS finite deadline adjacent to saturation, legacy forever at saturated tick
+PASS checks=178233 context_switches=10372 stacks_allocated=7759 remaining_idle_stacks=1 heap_blocks=0
+PASS 65,636 deadline pairs x 3 actions across signed and unsigned boundaries
+PASS ASan sink: 4018 reserved claims, 4174 exact timeout/reap/reuse before resumption, 537738 total checks
+PASS 512 rounds: ordinary mutex handoff, repairable-owner exit, semaphore wake/cancel + worker notices, BUSY and unrelated wake rejection; checks=189445 context_switches=11264 allocated_stacks=1 heap_blocks=0
+PASS 3 intact 126-deep cycles rejected; 375 single-expired-edge reversals across all worker slots with mixed cooperative and CPU waiters (weights 1/2/3); checks=1581924 context_switches=96009 allocated_stacks=1 heap_blocks=0

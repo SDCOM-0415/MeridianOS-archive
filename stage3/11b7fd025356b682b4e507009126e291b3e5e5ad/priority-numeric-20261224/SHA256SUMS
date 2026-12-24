@@ -1,0 +1,17 @@
+839413214d42350b1fb7a690f4044dbe6c4efb8270b6a8bc50932acc7279b971  ./README.md
+38f03459164ad5b4d2b9249cfda35998f70a42370536a9e5a2930c92c40f400b  ./fat32-nt-experiment.md
+96f1288eeb97c3a302af94f433dd105782410b5041b1874110a40ba7dcc1e2f6  ./numeric/README.md
+e70c4ac4c30e5c1d26dcc2634a711e65061d5c3f969ec869bca1471afd7bc049  ./numeric/artifacts-SHA256.tsv
+1255f3dd5a4df8aeb4b7ae0e173e7f4aebcc7ea6ffa955be8e584394ae86ebca  ./numeric/integration-key.tsv
+c29af187c8aadf9f8403df95ba36478c9127da18c57daee6a1f7c514470b5531  ./numeric/integration-sha256.tsv
+a21fa3c918e17be4366cef8e0ebd5cbbd9f2b440de31cde8707ab82c22a305c5  ./numeric/integration.md
+310f8fa2a666f0f835a485ce9feabd1d22064434e6165a8e564dff9b4783d720  ./numeric/key.tsv
+2299d8fbd34445ae6be0a56e889bac7f440c2ac3f0367f95316840de6ae94749  ./numeric/raw-log-sha256.tsv
+282a79639d4e4cc38c2c131abea146cbba2ab30c6c47a939fbea74299c412f4b  ./numeric/routes.tsv
+e1f318e653bab195336c70103ac0c98ec29ab635b7f86a142bd3447f44d14319  ./numeric/screens.tsv
+3ee76f5c9a7a6461a969f51233c712ece56df70c9578667645150577b8cd9d0c  ./sync-independent/README.md
+dd37502d58fff82c6ab44c58fcebf4c8548bbd3570c42e716d51cf7a06345d3a  ./sync-independent/key.log
+8a9aa55864b6f214304f85d733e5943d7695efccdd63612018193fed49a51b8c  ./sync-independent/raw.tsv
+10c4bf145ead978ec103e0be5e04fdea8dcd19a1cf426430c5c8c106c57d73c9  ./sync-integrated/README.md
+fef5cfe40a24f7fa6be1eebaec758460d0f03147df69d79469ba4554346da905  ./sync-integrated/key.txt
+5bfc2292ec6d085667a8f036bf7baac852dc3743286dabed248eeb2017d4c7a1  ./sync-integrated/raw-sha256.tsv

@@ -1,0 +1,12 @@
+原始记录	SHA256	结论
+bios-iso/bios-enabled-iso-kernel.log	67a70adfb786cfbf359307eb26a21f277d146a4dacb403fd0507eb1bfd3555b9	bios-iso 通过
+bios-iso/bios-enabled-iso-qmp.log	243d88284097b5f9f8c11792a0a12ccec73b7931502a2692d2e95565ce6aa29a	bios-iso 通过
+bios-iso/bios-enabled-iso-serial.log	eb3fdd32395133f3647ac44fc8122a7e7a8059c1b405310d461239789e6ac102	bios-iso 通过
+bios-iso/bios-enabled-iso-stderr.log	75ad04bbe036cab817945f98aa581306697597136251127ff5f22d9a0a79e1dc	bios-iso 通过
+bios-iso/run.log	887d97fb166c06811ec22d6475988f136e09c023cf22158ab09d256cbe89f424	bios-iso 通过
+uefi-iso/run.log	afa5568e6f8b43f0f8f48d998f2255abd53583137092a2ca138cc8d4c86ea207	uefi-iso 通过
+uefi-iso/uefi-enabled-iso-kernel.log	609b51232c5c5d61057930d893044bbf7d42a0715b71a80eb43ec6b14fb281c5	uefi-iso 通过
+uefi-iso/uefi-enabled-iso-qmp.log	706c9fae859bbe9f434d25a527f169d82c9d876e7445817a625535e967a1d414	uefi-iso 通过
+uefi-iso/uefi-enabled-iso-serial.log	e032787e09fd7fc44121eb74bacd7216ecbb43aaf4b8a22b2ceed818cc300691	uefi-iso 通过
+uefi-iso/uefi-enabled-iso-stderr.log	b24d0a08866296cf7bfdc303066d184e15faeea72da1fe6096f9457211ef88fe	uefi-iso 通过
+window.log	21e4b9355d0f41a48a009bbf24da8d62c07dfe85d349b71cfc6a9860fd505a7d	2/2 首轮通过，7 个构建物前后不变

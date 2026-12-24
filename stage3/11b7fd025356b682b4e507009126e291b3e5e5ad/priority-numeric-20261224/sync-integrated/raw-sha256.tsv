@@ -1,0 +1,15 @@
+原始记录	SHA256	结论
+bios-smoke/qemu-bios-kernel.log	6d52ce9c76462f49d6b7ec9cd7df5d50533ee23c30da340ee804815e77a28ca5	双固件 smoke 2/2
+bios-smoke/qemu-bios-launch.log	0cff0596d6b26e44d1f159f05a532602cdf1a05a1692a514369f0cdf30773078	双固件 smoke 2/2
+bios-smoke/qemu-bios-qmp.log	c64cc52c16d2e7202d44b368a5287a379a7686d2af8931dfc044cc4476cc1fa8	双固件 smoke 2/2
+bios-smoke/qemu-bios-serial.log	ae170236767322b41d2e80d860552af5be7efed0f42a8cfc38630b1b1a349c84	双固件 smoke 2/2
+bios-smoke/qemu-bios-stderr.log	75ad04bbe036cab817945f98aa581306697597136251127ff5f22d9a0a79e1dc	双固件 smoke 2/2
+bios-smoke/run.log	e734871ed795df29d5247e957677b35f6c522f73fdd4cc987d94876913b58931	双固件 smoke 2/2
+uefi-smoke/qemu-kernel.log	443358625dd9e2f0ad773016d1bca86cc574739f7dc3f6246abe465fd2ca7faf	双固件 smoke 2/2
+uefi-smoke/qemu-launch.log	73a8427697d2049b47c2c3ed2c8e5f6a38d3ebbb746886ba981b403d4e43af6b	双固件 smoke 2/2
+uefi-smoke/qemu-qmp.log	cc5fd738db3cfbcd7aa8a005d7ae044c6712cc0a67f2dcc67f5ad2dcb34a0ad6	双固件 smoke 2/2
+uefi-smoke/qemu-serial.log	98e2a179558fff76729ea0ccb01a8ee286de0a517a478bd9b26b65b3dbaf5314	双固件 smoke 2/2
+uefi-smoke/qemu-stderr.log	81d6b2727d66487a8cc4f6b744f09194919f80ff5c39630618e2e13a3b1e24b1	双固件 smoke 2/2
+uefi-smoke/run.log	79b27582c00d663870baab7554bbc986328f2548311f30f0bf5ba8245a6ee507	双固件 smoke 2/2
+window.log	85ce6d730941912c8a6cc7a79f2170428b3f72b1ea4be83d755a7eee432b4d4d	双固件 smoke 2/2
+recheck.log	0655fee1a9099facae1b039dc2826d8562023f9c464567310165fbb164460ffb	七组宿主用例通过

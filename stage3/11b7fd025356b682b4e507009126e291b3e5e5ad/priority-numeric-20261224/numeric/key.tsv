@@ -1,0 +1,38 @@
+source	excerpt
+fmt1-analysis.log	First draft disassembly matches; timestamps and three KiB literals reordered. Source placement corrected. Original raw controls retained.
+fmt2-default.log	COFF shell.c only ignored offset 4..7 (TimeDateStamp) 1798110998 1798111000 digest over bytes 0:4 + 8:end 2c8f546cdeb3e4251b09622d0d6fb7653a55bcbef494e8d0f669c6224f0f20c6
+fmt2-default.log	PASS shell.c default: stripped COFF (except timestamp) including text, literals, symbols and relocations identical; no opt-in strings
+fmt2-default.log	COFF locale.c only ignored offset 4..7 (TimeDateStamp) 1798110998 1798111000 digest over bytes 0:4 + 8:end 86c2a374c07f4649c43368e935b2352de924ce49da58a6f4827ffc807685220e
+fmt2-default.log	PASS locale.c default: stripped COFF (except timestamp) including text, literals, symbols and relocations identical; no opt-in strings
+fmt2-default.log	COFF shell_tools.c only ignored offset 4..7 (TimeDateStamp) 1798110998 1798111000 digest over bytes 0:4 + 8:end 539c635e07e9ece82cd29dc5df88fa4913088b92a50c926bdb0991d60bf93c45
+fmt2-default.log	PASS shell_tools.c default: stripped COFF (except timestamp) including text, literals, symbols and relocations identical; no opt-in strings
+num1-enabled.log	Ran 23 tests in 0.102s
+num1-enabled.log	build/live/BOOTX64.EFI 1026048
+num1-enabled.log	build/esp/EFI/BOOT/BOOTX64.EFI 480256
+num1-host.log	KiB total=1,000,004 used=4 free=1,000,000
+num1-host.log	KiB total=1.000.004 used=4 free=1.000.000
+num1-host.log	KiB total=18446744073709551612 used=0 free=18446744073709551612
+num1-host.log	PASS zones=1 locale=1 counted=32844 interactive=76 warnings=6 reads=once no-disk-double-calls
+num1-host.log	KiB total=1,000,004 used=4 free=1,000,000
+num1-host.log	KiB total=1.000.004 used=4 free=1.000.000
+num1-host.log	KiB total=18446744073709551612 used=0 free=18446744073709551612
+num1-host.log	PASS zones=1 locale=0 counted=32840 interactive=72 warnings=4 reads=once no-disk-double-calls
+num1-host.log	PASS zones=0 locale=1 counted=3 interactive=3 warnings=0 reads=once no-disk-double-calls
+num1-preflight.log	PASS read-only check of locked executable, both firmware and boot harness
+num1-preflight.log	PASS Live 1026048 remaining 5632 installed 480256 before 480256
+num1-preflight.log	PASS matching exact patch, host matrix, source, config, epoch and version
+num1-preflight.log	PASS image digest, optional strings and paths: enabled
+review.log	PASS local guest script syntax only, no launch
+review.log	PASS policy and contribution files byte-identical to reviewed local SDK source; earlier separate local commit ID not in this integrated history
+review.log	PASS 11 non-ASCII characters in added messages covered by 504 existing glyphs
+window1.log	LOCK RELEASED and reacquisition verified; guest status=0
+zones-base.log	Ran 23 tests in 0.336s
+zones-base.log	build/live/BOOTX64.EFI 1025536
+zones-base.log	build/esp/EFI/BOOT/BOOTX64.EFI 480256
+bios.iso.serial	KiB total=256,028 used=152 free=255,876
+bios.iso.serial	KiB total=256.028 used=152 free=255.876
+bios.iso.serial	KiB total=256028 used=152 free=255876
+bios.iso.serial	Invalid NUMBER_GROUP. Using none.
+bios.iso.serial	NUMBER_GROUP 无效。使用 none。
+bios.iso.serial	NUMBER_GROUP 無效。使用 none。
+bios.iso.serial	24.12.2026 07:20:41 PM UTC+08:00 STD Asia/Shanghai

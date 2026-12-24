@@ -1,0 +1,3 @@
+用例	结论
+bios-iso	35 项；各 VT 格式、原 free 无分组、无效值回退，两个盘零写与零 flush
+uefi-iso	35 项；各 VT 格式、原 free 无分组、无效值回退，两个盘零写与零 flush

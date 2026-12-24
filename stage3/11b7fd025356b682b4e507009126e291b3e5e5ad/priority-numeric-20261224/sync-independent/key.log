@@ -1,0 +1,90 @@
+[preflight + source + build]
+4241201369223dea5afb7535eac7f36615a562d5
+11b5b521c8f2fce00efd1b5340bad35df9a2a91b
+c355b489535d051c5e58dc204ecbfe5825a48232
+PASS 180 relative paths (no remote link or fragment check); 3 scheduler items still open
+Meridian OS tools: tools-20261222-gnu-rm @ f3a1cfb25e45ccb2795ba2ca961be5f6f23e22da
+Ran 23 tests in 0.393s
+OK
+esp/EFI/BOOT/BOOTX64.EFI 477184
+live/BOOTX64.EFI 1019904
+meridian-bios.img 1048576
+MeridianOS-x86_64.iso 20260864
+MeridianOS-x86_64-usb.img 67108864
+b404c72db1c9bba755b8a669dc74ec1addd3b3fbd8e0f0ea025b82aeb553bc51  esp/EFI/BOOT/BOOTX64.EFI
+4f3ac05c5c2a905619cdf2fade7794714b0d23814ebf5931b2d54c7755bc088e  live/BOOTX64.EFI
+975c475e1a19ea19a44d65fceb5ac216f9d58c5a951d84b222ec7ad6fe23a78f  meridian-bios.img
+df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597  virtio-test.img
+2b2a05758f4655c95379791918cb5d16d63adee6932e55c87715c69184fe9e69  MeridianOS-x86_64.iso
+0bd28a556ed8c1dff5584aa84f95150493494dc68a540a7f75a1f019952eade6  MeridianOS-x86_64-usb.img
+
+[host: final clean rerun]
+PASS product matrix: 128 owner/waiter/deadline cases; coop, 1/2/3 ticks, absolute tie, timeout and slot reuse
+PASS real C/Rust product calls, simulated HAL: 22892 checks, 1256 stack switches, 1 idle stack, 0 worker heap blocks
+PASS ASan/UBSan oracle: 163840 decision points; 16449 eligible edges, 2814 extended snapshots; 99429 non-mutex matching-key fixtures rejected
+PASS 262144 guard/tick/restart/invalid transitions across 4 classes; checks=974854
+PASS ordinary/mixed ownership x return/explicit exit: all 4 caught before handoff or join, exactly one held key reported
+PASS ASan sink: 4018 reserved claims, 4174 exact timeout/reap/reuse before resumption, 537738 total checks
+PASS 512 rounds: ordinary mutex handoff, repairable-owner exit, semaphore wake/cancel + worker notices, BUSY and unrelated wake rejection; checks=189445 context_switches=11264 allocated_stacks=1 heap_blocks=0
+PASS 3 intact 126-deep cycles rejected; 375 single-expired-edge reversals across all worker slots with mixed cooperative and CPU waiters (weights 1/2/3); checks=1581924 context_switches=96009 allocated_stacks=1 heap_blocks=0
+PASS 1114112 selector comparisons (current/base/wrap-once reference)
+PASS 524288 budget/guard/invalid-event transitions equal parent; unchanged cooperative and 1/2/3 classes
+PASS Clang COFF: struct thread 232 B; all prior member offsets unchanged.
+vs reference wave9, COFF objects (excluding 4-byte timestamp) 3 of 78 differ: sched_policy.rs.obj sync.rs.obj scheduler.c.obj
+sched_policy.rs.obj reference .text 211 candidate 354 delta 143
+sync.rs.obj reference .text 6530 candidate 6560 delta 30
+scheduler.c.obj reference .text 7602 candidate 8066 delta 464
+
+[failed external checks; subsequent fix]
+../tests/model.c:117:1: error: control reaches end of non-void function [-Werror=return-type]
+PASS 262144 guard/tick/restart/invalid transitions across 4 classes; checks=974854
+probe-1: strict object equality failed, 47 different COFF objects.
+build/obj/src/kernel/scheduler.c.obj stamp-only 56104 56104 64862700b7fd2c6b 648627002afe2c6b
+first probe same/stamp-only/other Counter({'stamp-only': 46, 'same': 31, 'other': 1})
+only changed object: ['build/obj/src/kernel/main.c.obj'] of 78
+build/obj/src/kernel/scheduler.c.obj 88e7dd7bcb1f18b2cdddf59d9925613b46c3628425662a492a0f92c98679a279
+build/obj/src/kernel/sched_policy.rs.obj c39227835fbcd72c7de6040bf72e5f13d216e933f4cf716cc8d9e1b9e1f8397e
+build/obj/src/kernel/sync.rs.obj cd3e44284c2aac8d5acb207976a6b5b7dcd10e7ff2ed2f2d70e0ce1829edf849
+
+[bios smoke]
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+
+[uefi smoke]
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+
+[bios ordinary]
+PITTEST case=0 weight=1 after=1 order=0 PASS
+PITTEST case=1 weight=2 after=1 order=1 PASS
+PITTEST case=2 weight=3 after=1 order=1 PASS
+PITTEST case=3 weight=1 after=1 order=0 PASS
+PITTEST case=4 weight=1 after=1 order=0 PASS
+PITTEST case=5 weight=3 after=1 order=12 PASS
+PITTEST case=6 weight=1 after=1 order=1 PASS
+PITTEST 7 cases, 15 reclaimed; pages=64375/64375
+PITTEST PASS checks=179
+PASS bios default ordinary 7 fixture and terminal assertions; zero writes/flush
+
+[uefi ordinary]
+PITTEST case=0 weight=1 after=1 order=0 PASS
+PITTEST case=1 weight=2 after=1 order=1 PASS
+PITTEST case=2 weight=3 after=1 order=1 PASS
+PITTEST case=3 weight=1 after=1 order=0 PASS
+PITTEST case=4 weight=1 after=1 order=0 PASS
+PITTEST case=5 weight=3 after=1 order=12 PASS
+PITTEST case=6 weight=1 after=1 order=1 PASS
+PITTEST 7 cases, 15 reclaimed; pages=52400/52400
+PITTEST PASS checks=178
+PASS uefi default ordinary 7 fixture and terminal assertions; zero writes/flush
+
+[bios iso]
+Files: RAMFS (lost on reboot).
+PASS bios default iso 6 fixture and terminal assertions; zero writes/flush
+
+[uefi iso]
+Files: RAMFS (lost on reboot).
+PASS uefi default iso 6 fixture and terminal assertions; zero writes/flush
+PASS 6/6 guests, 28 local screen checks. No pictures included.
