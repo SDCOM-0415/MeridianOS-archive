@@ -1,0 +1,90 @@
+record	sha256	result
+initial/compile.log	db8df4909b61c9b5e126ee1f0acfb1f746803e77190f420cb53438e57a70e6df	PASS · 宿主对象
+initial/run1.log	6c9599cc576f6fb5cc76965a83a073d20f99775c9623529b0d15bfdcc905dec3	FAIL · 宿主 PCIe 替身原型写错，rc=1
+initial/run2.log	1a25217f418bd84772ab703fde39dad813e630d64db9f0d1c42bd5796558b4ee	旧版错误复现 · RAMFS 2251 / FAT32 2319
+initial/candidate1.log	dada00cc16d98f56dd743411a4416cfea82f2a71d51ef10eedb56aba70e66444	首版 PASS · 2263 / 2331
+initial/extra1.log	65a0f7b5d21da2d68444b4804f2c58d23742b64c9f3daf2ea0adbba0599153eb	扩展对照 · 旧 17441 / 17511；首版 17489 / 17558
+initial/extra2.log	eeca84d02d66f230390afb4c6e52110c0031f98ee2e85b29d7b73f2615933afa	扩展对照 · 旧 20758 / 21134；首版 20806 / 21181
+initial/syntax1.log	a50c4ec17d954f73551067600f6ee6b51acafabd69451c2b50d7e807862cf1bf	PASS · 首版开关组合
+initial/freeze.log	5e18efbb4a086a6775ef4f96d81c35df44f71d57697fe65accf0d660ed8e78e3	PASS · 首版五文件
+initial/stage.log	7d1419e9a081c4a96ece26d1c95866407f635ab5b4741820e963dae725399c0e	PASS · 首版本地树
+initial/build-all.log	ab2d540d07a2485cf229f8895e39ee3a1ef95bd605941714840435a554f797be	FAIL · 默认通过，紧布局超 512 B，rc=2
+initial/tight/live/BOOTX64.EFI	dd4c465cd941d249b9a992eb8c05d58eaaf169d3eab42a1aec77d7d48b0405f4	FAIL · 1032192 B，未制作介质
+pair.log	3733cf603f570a7e178db8c0b039caba32d7aee263195af0b75743787aeaeb03	PASS · 旧版错误复现；新版 RAMFS 20806 / FAT32 21181
+syntax.log	bfab68cbd4cbb0e1668db9c475f87d92a1dc54cf27c406841dc1228acc134445	PASS · 开关组合及宿主分支
+freeze.log	1fe02e176fba0cbaa098887aeed5f3ee248cceb46aee9914f96810b41174b720	PASS · 五文件改动
+stage.log	09cbcdfa1730867f8d4177355a7117865a3447fb2859a8e45fc5263a2edc8d09	PASS · 最终本地树
+build-all.log	79ec8f7a87f288c32566f89eb25e60df87dc17a7a71e280e1a5979a17d803fe7	PASS · 两种配置，未提高上限
+static-check.log	2b60aca9c9ab35447996732575b64b40fc034ab40b5f1e70c6c0c315987e9d9e	PASS · 介质五处、PDB、COFF 与私有布局
+initial/check-host.log	9904c8987a0dd69d11570babc445d62034fb3425d9ccd318d481db910e573052	PASS · 19 项宿主工具
+initial/check-pin.log	1b458f32c7169841b45357cdcbd10e30820661d1bb76a5a536c88bdb74731967	PASS · 11 项工具文件
+initial/default/check-tools.log	1b458f32c7169841b45357cdcbd10e30820661d1bb76a5a536c88bdb74731967	PASS · 复制后再核验
+initial/default/tools.log	f7cda347c4e92214fdb55a6aa7d2ee3594f34aeba7dfbd74e5db1a7f8ada6455	PASS · tools
+initial/default/build.log	ad8402cdfdca0b6c6029c654b07b150701ff162ee2c4cf26e0ead1ca64398892	PASS · all check iso usb
+initial/default/steps.log	5ec22a62140a31abbdb4a02e4c8d38cb1299eb8f135bb0112cfedba3323284ae	PASS · 来源、配置及摘要
+initial/tight/check-tools.log	1b458f32c7169841b45357cdcbd10e30820661d1bb76a5a536c88bdb74731967	PASS · 复制后再核验
+initial/tight/tools.log	581b7be4f9a14654570ebf638b316516bdaadb29d3726cc6a09e93f065fb9e54	PASS · tools
+initial/tight/build.log	fe92ca09a821fe9b8729d13f554e0bc8ec145e5f6fbcf185539be94e91ff93d1	FAIL · check 通过；BIOS layout 超限
+initial/tight/steps.log	1e0896f4b7bb35c252123de7ac8a81dfe8af51b0f30dbe36caffe33ce58df75b	FAIL · check 通过；BIOS layout 超限
+final/check-host.log	9904c8987a0dd69d11570babc445d62034fb3425d9ccd318d481db910e573052	PASS · 19 项宿主工具
+final/check-pin.log	1b458f32c7169841b45357cdcbd10e30820661d1bb76a5a536c88bdb74731967	PASS · 11 项工具文件
+final/default/check-tools.log	1b458f32c7169841b45357cdcbd10e30820661d1bb76a5a536c88bdb74731967	PASS · 复制后再核验
+final/default/tools.log	1dcfc28f4c1a54bca6093d22dc0fbb3d40ee58bb08ce2a8d3662184d1632c36e	PASS · tools
+final/default/build.log	5262ee6b8e4b139eae3e517623b9455182d040d2632c493d547dc3226bf55e2b	PASS · all check iso usb
+final/default/steps.log	68e26ca1bbb92e48e6cd06a7334989349a59fd63381203704cd124aaea6a0cd8	PASS · 来源、配置及摘要
+final/default/esp/EFI/BOOT/BOOTX64.EFI	3ed905dd8d519836bfaa8ebe82ac03775517c4944f00c911297858fce4f66d7c	477184 B · 静态核验
+final/default/live/BOOTX64.EFI	8c05644c510cd7e2fcee42d1b2def3b465efe8ef4220748042629fc739439dfa	1019904 B · 静态核验
+final/default/kernel.pdb	7662d153f49acb49003e20bdfaa15b9a76b95449ff9970e25890ddf3665f09d7	1028096 B · 静态核验
+final/default/live/kernel.pdb	d2d6f221d818f2e304accd10bf60067fc443709fee6e5fe60f68737b1f3086e7	1064960 B · 静态核验
+final/default/meridian-bios.img	1d7fba1d1bd83b3d7b084ff771aac7d90f97de8c0baaa64a8a4ed0312672812a	1048576 B · 静态核验
+final/default/MeridianOS-x86_64.iso	dc0a00e7251ed1d867c4cfc89a6f04c3f86bfa2597185e79eb8397d66002a149	20260864 B · 双固件启动
+final/default/MeridianOS-x86_64-usb.img	d8717a4ff8aea8a2424ecca98b80e65750c7ef0a9304c6c20b2e1254c6145ffd	67108864 B · 静态核验
+final/tight/check-tools.log	1b458f32c7169841b45357cdcbd10e30820661d1bb76a5a536c88bdb74731967	PASS · 复制后再核验
+final/tight/tools.log	b77ce0b33e50e1d37391445d618e4e0aee1740a17e3fe5b6b4ffc2490acd1d48	PASS · tools
+final/tight/build.log	4b998488db0a39e03ce2c1275d2fd8d6facce38398c58b840664570d712fb47c	PASS · all check iso usb
+final/tight/steps.log	9090e491b6f398259149ab123b945254d93fc055e48d75c8d8ec8466708884e3	PASS · 来源、配置及摘要
+final/tight/esp/EFI/BOOT/BOOTX64.EFI	b672d42ccfbf48909fe663cd215c706536d9c7d9d42e5ce0db5a8a8df76e4a4d	483328 B · 静态核验
+final/tight/live/BOOTX64.EFI	b06db1c0b929fef6578725360d093e9b3a0c0fdcf7a4a5986b550bc5fdb45ec4	1031680 B · 静态核验
+final/tight/kernel.pdb	2c7e8962109c6674c880e05e1699b7b8a038128ddf734447185e746c3df2a86d	1040384 B · 静态核验
+final/tight/live/kernel.pdb	2b2019b99adcb3de8b2781bace894456251df922160cd813d72aeccae7e457a0	1077248 B · 静态核验
+final/tight/meridian-bios.img	57a40476859b724c98e69f497a5b2ece0d32d029bd304376b787d07b6e4e2212	1048576 B · 静态核验
+final/tight/MeridianOS-x86_64.iso	7515851fb0cab8270888a2edf338f7ecea70778345259bbf8893913d4cb04438	20285440 B · 静态核验
+final/tight/MeridianOS-x86_64-usb.img	bba0ce48256004e098c50f179acba1e0cfcac5d68e5c4e09a05ede1e035fce23	67108864 B · 静态核验
+probe/host-plan.log	1c93246690d3b885404b98bc9b392ef6d3f2a29886e51a8c70d2d88c5d32d5a6	PASS · 389 B COM1 预演
+probe/decoder-check.log	aa6eec70ea0b783d3accc235a898d1834ba20f463de6841165b26bc2be29aa75	PASS · 既有 PNG 光标与字体校准
+probe/preflight.log	51548a7a54dda9a385a8f2e7cc740c5880ba4896b2a4aa35bfa36da06e670e67	PASS · 来源、产物、固件、计划
+probe/session.log	83befa86f76bc38de668ce193ea7d904d36be288fba8714a6ed6fbe89c10f1aa	PASS · 默认 Live ISO 2/2，首轮，无重试
+probe/bios/result.json	188f9972a683a7f79d82500ce7c06cf9c91a703e312f8dddb2e94c19e2cfb60e	PASS · 18 段与两张画面逐项匹配，rc=0
+probe/bios/serial.log	6ecef88f672e29400d852a032c0b0209961cbb1fb697caed496c72159aceef9a	PASS · 交互 389 B 匹配
+probe/bios/kernel.log	7ca38a56a3c99cff2f1b440c7b96c80b39e87045c16b2be4a76b3aa9376e5e81	PASS · 无串台，Power: ACPI S5
+probe/bios/qmp.log	cb19ccf943a989201cc212b8937b02c316f428d04efe0c09243168a9eb397dbb	PASS · 两次只读统计与两张 PNG
+probe/bios/stderr.log	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	空 · 无错误
+probe/bios/insert.png	407522a001e2c155828ab996ba180ea534e3446c92acfcf30892674606c8a5ea	原帧目检及逐像素 PASS · 行10 列23
+probe/bios/submitted.png	855805bc91f97a4dd76c324b0e54c7e3cc3282ddf614cd0de01fc1b95e206f98	原帧目检及逐像素 PASS · 行12 列22
+probe/uefi/result.json	dae430f8180ca78a2790756976d852f2211e41777af2c1bb09bd66fd5fbd9e5a	PASS · 18 段与两张画面逐项匹配，rc=0
+probe/uefi/serial.log	cd0d48d64e095ecb10a4172aa6780ab32d9ced56692c4f6d61d3df59ecda0871	PASS · 交互 389 B 匹配
+probe/uefi/kernel.log	f2036654ed62f57d5cb21c4fcb3ddc4ea05dbdf294aafcc474012f8d4feeeebb	PASS · 无串台，Power: UEFI ResetSystem shutdown
+probe/uefi/qmp.log	53ce56f0dff85d36c6f0f7b3b96439f1a68a8b494253149f882fe95186dc3d53	PASS · 两次只读统计与两张 PNG
+probe/uefi/stderr.log	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	空 · 无错误
+probe/uefi/insert.png	27dacb72a658da781d7848b2328f78b57cb2cc6008a1290b70d2ced9452de1cd	原帧目检及逐像素 PASS · 行10 列23
+probe/uefi/submitted.png	5e3f9404315464870290d6e536603685e058b91163f07dca506650b0ac759ae1	原帧目检及逐像素 PASS · 行12 列22
+host.c	11c6ffe246ed93623f4ce9d77a67cf633ccb741334ee9f790150038ad464111c	仓外测试输入或门控摘要
+check.sh	5d6adf2698e94f5bf1846118e695301fa7e72511d6cad9f90767ce87b99c4085	仓外测试输入或门控摘要
+build.sh	ecf413ed546aea3b76efe7e45d16363f29855d145ac72ebd61c69cf44f13be92	仓外测试输入或门控摘要
+guard.py	830a5820809f256670e00dac27b7820c4be24074060e98ac20321ff5a6b87f6f	仓外测试输入或门控摘要
+static-check.py	ac12d40f13ecae6564f5112eb461d3ce478b3340064fd608f0954241b0137385	仓外测试输入或门控摘要
+probe/host-plan.c	cac8c56481dd672250d458eefa01103e74dde1acf2c3a32991992cee318a4424	仓外测试输入或门控摘要
+probe/steps.py	aff4001bc4a3a2484889f1d45a31a90c8b7e677e69cbd15bc03d8dae2d4e5cc3	仓外测试输入或门控摘要
+probe/scanout.py	37c9e0095685e91df8810eedaa526a13fb59897336c1df91ce3b3b56269fdae4	仓外测试输入或门控摘要
+probe/preflight.py	333e45bb6f42e6cdb382ea52755d274311436878762f2404755e7b033b1c0827	仓外测试输入或门控摘要
+probe/approved-window.sh	be4e9409c6637b4288a6f679b2c7eb4bc857449646bedc688ca92a4aa5cd7d04	仓外测试输入或门控摘要
+probe/runner.py	345eec327c4e6d9981dc456883493ef8115ded41095bc2b84d260dfb5409280d	仓外测试输入或门控摘要
+probe/bios-plan.json	971f2cef311797c47c9350d060b550b66c369fb0011911aa0925bff7939a628b	仓外测试输入或门控摘要
+probe/uefi-plan.json	958a46f2f07f461de4f4c0c61b3c7b3080debb1f7ca6d07677a50fa829b9771d	仓外测试输入或门控摘要
+probe/prior-power-assertion/runner.py	8d8b80c1fc5c9b40ea77f3ee1bfb5579f544214ff2417529741add0767c523bc	未执行 · 关机断言更正前
+probe/prior-power-assertion/approved-window.sh	8c0fe1095f37af62f331c00966d0c4f5d9edd6934b551430216a329fd9c86cd0	未执行 · 关机断言更正前
+runtime/qemu-system-x86_64	d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067	固定运行材料
+runtime/bios-256k.bin	fc6d2ea888862e6b26d53fb877ab712324726eb8f44eb6baf076c64a31f1c3fb	固定运行材料
+runtime/vgabios-stdvga.bin	88277c3ebff60fe83696d99d44b7eee4426112ee1763c87347c30a5b75781932	固定运行材料
+runtime/OVMF_CODE_4M.fd	624e06de18b4fa535e90db7160d00d3d07d206422b89999bf1e27d920264e4e0	固定运行材料
+runtime/OVMF_VARS_4M.fd	5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e	固定运行材料
