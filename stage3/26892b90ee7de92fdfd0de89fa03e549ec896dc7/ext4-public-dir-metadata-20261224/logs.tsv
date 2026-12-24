@@ -1,0 +1,30 @@
+record	SHA256	verdict
+base-on	3ed2501390157782d3614ae4dbec0589be4ca4707c29205ddb2ad068c1f56b66	PASS parent DIR Live
+base-rsc	2e6f932760a84e6db15a21d4d5b17f0b538a3ebfb225b8abd37438afd425d433	PASS parent RSC Live
+base-both	e772af02564ecffa212c003a19587e3658015d24c1c46c09bc8154790ddd1a3f	PASS parent DIR+RSC Live
+fixture1	7b009970ebee8a75b43072589ec5dfb4b93640261283a748b1b1a09ddff2c16c	PASS 60 variants; sparse GPT
+modes	06bb4a328d6942a9023a3059963e2293a27be9e5efc299268022794c528ebba4	PASS 8192 inode mode samples
+on1	be0d900f1f8bf4e7df0697aa92a484f9adeec0b4d14ae586276e9f96fec3d3bc	PASS draft DIR Live 1028608 B; superseded
+host1	b9dfc46f94cafaea68784dedb8fef944531cb62705ade8ff77bcb69b0300c684	FAIL external C harness: report symbol collision
+host2	db0ddd5ccd3b04819b0be31ac1315a755e070722a796807d638766eccebf7208	PASS draft host after harness rename
+draft-rsc	82c988a8daeae720980367faf73f97a4cfcf89fa876994c1b865e217b8be216b	PASS draft RSC Live only
+draft-both	5a88fd2482b32701dfc0691d1f517705502c2ada1180fcc580bf48b15c8e368d	FAIL draft DIR+RSC Live 1034240 B > cap; never booted
+size1	ac57029a40629ff0f8f7afd0ea929a322071a503daba1b9f2365f558d354ad19	FAIL Rust s/z undefined len_mismatch_fail; discarded
+variant1	05e40df36f25e9edeeb85ddb6f0bfb999723108fee65c80257d34efbe963485a	EXPLORATORY 7 variants, 3 and 7 remove extra import only by changing existing copies; discarded
+csize1	15e7519481381852ac0207a0274b297c02e36475e989f8b806982461ccd857db	FAIL path-sensitive debug section comparison
+csize2	9b5548661bf0a3c4c220c52bc7a9819a90ad406c6c46d0308c7c82e9237525cd	PASS comparison fixed; O2 exceeds limit, Os/Oz 512 B spare in draft
+both2	61994109e3e04abbf8c263b04e7f536f93d20c5186d43f248c4e92df70e2c01a	PASS final code DIR+RSC 23 checks, iso usb; before doc-only edits
+csize-final	ef259f56c811b35217e4ba53e50e772c324cd6ab2b8ac890172d6bfbbd2755f3	PASS comparison: O2 too large, Os/Oz 1024 B spare
+host3	2d211e43b4cda7f048c0948cd99f0745b62e2209356fed6540907ab22e3e644c	PASS final code: 4 x 8346 calls / 712468 assertions per run
+rsc-legacy1	550fee59cbd9a2bbd2e0764f2d80c9b16c9cc453f079bec9b15b83dee3035019	PASS combined path: 3 x 222 checks / 60847 assertions per run
+final-rsc	fde4f06035fe6f8350fc68bc8b19172e46b9416de5872237809accbe0c2a8aaa	PASS RSC 23 checks, iso usb
+final-off	f213e680ef227bf00d3391b231f087f8c47cd7614e073eb7ef93a4e238139ff7	PASS default 23 checks, iso usb
+final-on	fcbd83c6d50053a0ae534f32b725c39622a259de676f8fc4aa37dcd1a993e2e3	PASS clean DIR 23 checks, iso usb
+matrix	1ad1c060056d1835500f825087651593fd3674c78b6a0e4aaa520436f593feb8	PASS all 4 size and symbol checks
+docs	92206b709f30b1d523ff897ec14af0d581af02d3f7ce553689bdb90d445cdee0	PASS doc links, fences, headings, existing checkbox state
+layout	b068adc1d7b213f917d16a315da701a979106a4b52b035fa1fec302e5c063c1e	PASS ordinary and installed identical across flags; parent differences limited to RSDS and inner cksum
+flags1	c0af5ee56e664036529325697e6b77432310f7141dbccf5b17d7b6e4b790693f	FAIL harness counted pre-existing Oz targets
+flags2	7ce81f9586ae380f195593765e43ddfe961c081318a6f30be2909d16c2abc2bd	PASS corrected optimization scope and 4 expected config rejections
+preflight1	6784daa914ba19ff189bc22ac7345c37401da8da15e4574d75083db8aa1fca6a	PASS pinned hashes, 4 media and argv checks without launch
+window1	748fb607c84bdb3bd21743dd18f311269267cd3808c19c3ee9599d1f455fdf73	PASS 4 QEMU Live boots; 13 commands each; lock released
+guest-audit1	b1f10e6503cd36f8aa98930d0da9f7237c2b3e26b4a6c5c783d2849c55b6bd4c	PASS 52 exact replies, 17 samples per guest, PNG hashes rechecked
