@@ -1,0 +1,21 @@
+case	runs	rc0	rc2	sha256	result	scope
+bad-input	36	0	36	9d378743d59257354960a32f72b8f4ab75ab8dc28ac4bca0715b9c33b7465e62	PASS	frozen case records
+canonical	32	0	32	624bdd79a69345bcba19b414170ac9fa0d5fa7037a5d02f41287a892cf63de43	PASS	frozen case records
+contents	30	0	30	dbe0a6a7f8c6642efb26b0389bdd413cf9a418a3ae228066b2491f4eaeafc2ab	PASS	frozen case records
+digest-literal	36	0	36	6a486fb6742c1e7b11ebd894e3de171809f82c3da43b91eb1e8f328441ffef62	PASS	frozen case records
+membership	40	0	40	279ce8b7c204d84cc40fde335ed36b266922e995b0280dc5bbee43258c550a04	PASS	frozen case records
+origin-goal	26	0	26	caed3f4e6de0be70bd28bbce68fbfef1359bc62fb0491655787cc2a3578fa401	PASS	frozen case records
+pass	10	10	0	3517a3c03d498561b2546949207227461675c82ad7302a86953b56f9a576db3b	PASS	frozen case records
+version-literal	40	0	40	2848b6b23150aedd2575f990e0314e8264f452cf4e53c8b57f233d9d82c91fae	PASS	frozen case records
+frozen-all	250	10	240	ebb2660bf88792f1fcae1c44b667234626d11c156588d5337623e6b6cc05e63e	PASS	combined logs: label, NUL, rc byte, trace byte, merged output
+frozen-snapshots	-	-	-	8363d31f096d51956c90cc9ea7b02725462a56ab8a815cf8c26128ace4ccb36b	PASS	before=after; excludes atime
+frozen-trace-recipe	-	-	-	cd9b9aa3e1d26e492e87642ab83c960f24a55b2c7f70538736cd5a7da9886f61	PASS	single expanded recipe after parse guard
+readme-pair	2	1	1	a08ca4094f4f7f3582318e5b9997926c75181adbfd51a94b1454e13aab87893b	PASS	concatenated output; no build dependencies
+compatibility	-	-	-	69a8f53fb8e71851a0eeef1c86573f363cefbb69730e981b176ed670a11a0985	PASS	seven selected config records and dry command outputs
+stage-producer	-	-	-	1e4283babc28696ea95d03b45b651f69819c552024052ecf02e36071482ff3e9	PASS	unchanged full producer recipe
+draft-1	2	0	2	102dd146767c47e739234343bc22a235ae79d5fb99225c60c9ce6386df8b34ee	FAIL	same trace for valid and malformed; unterminated shell string
+draft-2	66	6	60	fe281ce627e3ef2f4bae9c4ccf5ac0431c3103a1cee94976607c08d29a52fb8a	AUDIT_FAIL	interleaved xtrace; exit codes expected
+draft-3	148	10	138	82cee5a97dc3bc0b039333ffb1aa3d109e6d1fb6118da18d5d3d13766e93e5f5	AUDIT_FAIL	interleaved xtrace; exit codes expected
+draft-3-repeat	148	10	138	250e4ab86ae23bbcc25d77429abc650dcdb768cd00b147f2dd72e5781d8f9268	PASS	restricted PATH and make trace; before whitespace discovery
+draft-4	26	3	23	05d3f5657464a9685bb53359a61440cf03b540393b6fbf4d612ec2b50d840bea	FAIL	three false accepts after Make normalized leading whitespace
+fixed-precommit	250	10	240	0a56750e998aa3c7bd2a6eb87b6e16904b4c52c16d836b59e32ebd1972a61039	PASS	environment-only inputs; same six candidate files as frozen
