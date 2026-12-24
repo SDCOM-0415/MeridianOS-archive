@@ -1,0 +1,46 @@
+run	raw_SHA256	result
+audit-1	673a5ae65ea8fa7ff0801cf94794e8d52ce0a12f1b093429e3291ac5e8c9730a	PASS source/object inspection
+audit-2	35fa882cd7f6b40db6d4ac75b9bed3f59485bf27adeff621c2e09687df78c9d0	FAIL audit: baseline os_panic matched broad filter
+audit-3	4db994af4c0326bb598ee45860cec1cbe1983eb3108341061e564cc85be37972	FAIL audit: clang COFF timestamp differed
+audit-4	5f276e8fc419839157d4cc2ff6faaeb999b39a5ffef1bf056de8fe05d0350475	PASS source/object inspection
+audit-symbols	1f761a7ffa841dd04f15790d8b7e843a23b552dbc43276e77dffe5bcbfb84ba1	PASS source/object inspection
+default-diff	076d5902082b7ab6e32a2ad6bdc92fac19161322e004d9dea35ea8c5336cc397	PASS source/object inspection
+default	2ae244972d4a6cff247b2bcbc3ff8fe557e6cb46ad1c9cc901a7ddf0c5decbf5	PASS all check iso usb: 23 Python + 5 native
+early-1	c25c064041f4dfeca4f93efd559fbbad3919a0c708c61297a569100df2b813c3	FAIL draft -D warnings: MAX_KEYS dead_code
+early-2	79b236a9dc19c9b075b2834dfac7b911eafc7ca1fdf3fc7f12e6a0b371c2ea93	PASS draft object builds after bounded key array
+env	825035a1a478d0b06552e353474cc35c2b7ff6d42a534c6b439beb01206370f7	INFO environment / SHA256
+guest-live	c5f306a5706626f05546d94369b1620729c30b3a4fef6d150d4487871a7015f4	PASS 6 Live boots; see guests.tsv
+host-1	de2b113f1c2ea5ca2fcc41edd9bdc977c12d6e6b89250ee12063fb6b74ba4220	PASS draft external host tests
+host-2	7c1e8cac86a3c4212b19f3d390dc296c77ac75fdd3f03372a8d22f64195407e6	PASS draft external host tests
+host-3	7c1e8cac86a3c4212b19f3d390dc296c77ac75fdd3f03372a8d22f64195407e6	PASS draft external host tests
+host-final	cee939510ccb6f8d4444d801153b8e4509d3898ba92bf0b820824b7d61e2e49a	PASS external host tests
+host-off-1	21f045a994bd6e4113ce3150064dce455cddf7d0d2c35df9acf8c2b99ec31539	PASS external host tests
+host-times-3	ae5d01f183dc1392ebae83f5f0ac9ea6a837bed637ba3b96a6c43e2c5260ffbf	PASS draft external host tests
+host-times-final	9b37b1faaccafe134976649ba8ec0c4b9cbb21e5e9716bbe288bcab4644ee881	PASS external host tests
+pages	ef42ad38d9df24a21328acda374b18c7cfc8c4ec984d42e6e5b105a60e5d0782	PASS all check iso usb: 23 Python + 5 native
+parent-default	86f342482bdf226ee3bf21685122db12264006d8d583c98e7fb61369c5b6a16f	PASS all check iso usb: 23 Python + 5 native
+parent-refresh	e35f2a9494059d70fc3fd4572f20163099b70f839d49cbc5df70de227370b12b	PASS all check iso usb: 23 Python + 5 native
+parent-times	c55d9a790a54aeb5152a322dd71750b0d7a6cfcb1e92cac262eb2c9a495ade75	PASS all check iso usb: 23 Python + 5 native
+parent	9df65f328dde8daf99c4842fd0f31f339662f243e0ce9135d4b5f2dc028a706f	PASS all check iso usb: 23 Python + 5 native
+pins	15d9abc6bb07afc851b4d8f6710f6e63001185ed83d785b36318a269e0e5d1b3	INFO environment / SHA256
+preflight-guest-all	a1e7ea3364d7fd5f8533fb0bb5353276b3e8cf72af2b15d172ae720e04411530	PASS static media pins; no VM
+preflight-guest-pages	81169622fd336df6487c14ceff990f2556bbb916a913c0a91194b9a97a16ba0b	PASS static media pins; no VM
+preflight-pages	c0d0185f0f73c39ec67aec75741ce28abfb87cfe5d959682a7d5b9364590faec	PASS draft all/check/iso/usb; low headroom
+probe-diff	159e367ddeb1e778430fd840c3bd8da9c411192a9495daab678b166011341fd5	PASS source/object inspection
+probe	80cd97c5cf7029d28122837d7561db060c7fa24c0a7ad456abf3054733c4292e	PASS all check iso usb: 23 Python + 5 native
+size-2	960fc300d985efbb9cc4db195632e50513d8cc215e00f09a02affbcabacfc2a5	PASS draft Live relink 1030144 B
+size-3	c2756c0b0a4a23187c8e1494c261072c983191cc489804d28bf6548e30670b1d	PASS draft Live relink 1030144 B
+size-4	cdd91dccb33cdb66a2328f4e15db3bbb24815b7d97a394478421eb8fbecea7f6	PASS draft Live relink 1027072 B
+size-5	738021c0bff9f33d401cd42d736dbeb12298f2b93da27ac9b23c153850264ada	PASS draft Live relink 1026048 B
+size-6	d6ab8c1e8ed9de389e12851050f2fcea9219c198046332cb7a265473c544a454	PASS draft Live relink 1026048 B
+size-7	d9b3d65b260911aabf29c65def6f1c2ef5fb2514b87208bcb066c466bc8d90c4	PASS draft Live relink 1026048 B
+size-8	93d9b28b74835ed722e851dc10bcd62617bc8429728e8a5e7e2db352c03d0ea1	PASS draft Live relink 1026560 B
+size-9	388a3700ad6c278131447e8ff01cc1b5d69565c406223820a85817bbc16673c9	PASS draft Live relink 1026048 B
+size-budget	2dd97a0d4e9759f094b8275214ebeef92d5c2121e7f877877a7eb1f455c74489	PASS PAGES static size / undefined-symbol check
+size-off5	114cefcfc6181914e6b6783f4a0c2095285085edd882ffbf51ef68ea48f37a64	PASS exploratory default VFS object size
+size-off6	c4f2cc00146e3800c4a1836bd724ce48477dc5bd853c839838b6dc263fcb334e	PASS exploratory default VFS object size
+size-off7	e4c4f679ced6c85c964845f5fbc61bf5c31ac52d1dc37db64786bf9f7966f252	PASS exploratory default VFS object size
+size-options-2	5bf08a373462031cad5c2143b77c38cbaa4316add03c983a94445a180834ee01	REJECT exploratory compiler alternatives: unresolved hosted dependencies
+size-options	f9a5c6d786dbdbc858b6c894c289196fc21426049b27daaef4fa6b0984a370ca	REJECT exploratory compiler alternatives: unresolved hosted dependencies
+src-refresh	867ec948982d1c3bf5f8e9f3715844da4290a425a30374214de1e6ef472ddc86	PASS all check iso usb: 23 Python + 5 native
+src-times	df74eb405e28bfb826dd60ecaee4bcc3936b3552302defc6621a88008e043c9c	PASS all check iso usb: 23 Python + 5 native
