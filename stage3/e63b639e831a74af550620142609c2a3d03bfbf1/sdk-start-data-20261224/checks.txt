@@ -1,0 +1,26 @@
+PASS docs=3 bad-tail/duplicate/prefix/unknown/truncations/empty/size/unaligned/non-ASCII/no-NUL/no-partial-output
+PASS ABI fields C17, C++17, Rust raw: 121654 args 144740 named EACH, Rust safe 352700, hits 31093 misses 37094
+PASS all version rejections=65535 count pairs=4225 valid matrix+generated=8321 explicit invalid cases=16684
+PASS lines old=6687 explicit=25011 success=8356 empty=149 short-output=8207 init-failure=8356 invalid=23342 old-NUL=1
+PASS sdk-lines plus manual and pkgconf sysroot identical; both README entry points resolved
+EXPECTED error[E0515]: cannot return value referencing local variable `p`
+EXPECTED error[E0506]: cannot assign to `p[_]` because it is borrowed
+PASS bare dist and sysroot each: C/C++/Rust combined + 3 standalone ET_REL no program headers, no unresolved; 2 borrowed lifetime rejections
+PASS parent plus isolated patch yields exact candidate tree
+PASS fixed-version dry-run identical all check iso usb; sdk-arena sdk-scope
+PASS incremental parent->candidate in same output matches clean build
+PASS original six symbols, abi.h, bytes.h, binding, two archive members, three template objects and old-use legacy.o unchanged
+EXPECTED old pkgconf main version=1 but no start_data_abi; checked query rejects
+EXPECTED new callers and old archive rejected by explicit nm, template leaves no output
+PASS forced source and header each rebuild only start_data.o; delivery hashes identical
+PASS BUILD.md fences, bash -n, added links 1
+PASS docs/roadmap.md fences, bash -n, added links 1
+PASS sdk/BUILDING.md fences, bash -n, added links 0
+PASS sdk/SYSROOT.md fences, bash -n, added links 5
+PASS sdk/examples/lines/README.md fences, bash -n, added links 0
+PASS packaged SYSROOT.md 5
+PASS packaged BUILDING.md 0
+PASS packaged README.md 0
+PRE-FAIL dry-host: error: constant `START_DATA_ABI_V1` is never used
+PRE-FAIL dry-host2: error: comparison of integer expressions of different signedness: 'int32_t' {aka 'int'} and 'unsigned int' [-Werror=sign-compare]
+PRE-FAIL dry-bare: AssertionError
