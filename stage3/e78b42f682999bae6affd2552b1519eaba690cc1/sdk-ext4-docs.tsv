@@ -1,0 +1,6 @@
+item	sha256	result
+README.md	88bdc587724d90bbd240cfd4bf49a2d3aa2fa1ea556ec56ab2cbb8da9f3dba95	PASS 5030 B; 21 local links, 8 anchors, 2 fence pairs
+docs/design.md	39d3f07127c515746b6d9354ddf59d7c688dc7f3a49a822d470e248a683259c0	PASS 157426 B; 72 local links, 12 anchors, 2 fence pairs
+git-diff-U0	2aebeb8f6bbc3ec1508ae21e762b9f1ac95a3471af686bfb453a8ccc6e9fb76e	PASS 2 files; 2 insertions, 2 deletions
+host-lexical-checker	a7f2ebfeefdaae9cd0efa50f3b1867404ed398e3fb2c0e70d2edb54aaeac0eba	PASS external Python 3 checker; no repository code executed
+frozen-check-log	0ac7876ff360c9bea67dc7f678444cfbb76d7ea6545c0b62be8d951e593a6cc2	PASS 18 lexical assertions across 7 files; external URLs skipped
