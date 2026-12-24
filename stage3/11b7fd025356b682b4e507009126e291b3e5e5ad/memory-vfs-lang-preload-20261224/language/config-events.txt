@@ -1,0 +1,25 @@
+3A-4 / S3-CONFIG 补验：显式语言采用不消费订阅事件
+2026-12-24 UTC｜本地隔离 x86-64 容器｜仅宿主、未再启动客机
+单项候选 4002c25df56b3ed87eff3459518de98b869ffa35，树 3b2e36ff7b3905107f0f092e3ce7ab0675c305cb
+父提交 0fc3efe09885b1d396bbf56c4249a87c7f5b4fa4。源码未改，不代表最终集成树。
+测试 UTC：Thu Dec 24 09:33:41 UTC 2026 至 Thu Dec 24 09:34:07 UTC 2026
+外部测试命令：nice -n19 bash event-scope/run.sh monitor-02
+Rust 1.85.1，config.rs 与 event_set.rs 启用 os_config_events，配置启用 os_config_import；
+GCC 14.2.0，CONFIG_LANGUAGE=1 CONFIG_SNAPSHOT=1 CONFIG_IMPORT=1 CONFIG_EVENTS=1 EVENT_SETS=1 SHELL_TOOLS=0。
+实际 Rust 模块表、配置、事件集、RAMFS、VFS；真实 C 服务表子集、Shell 与两路 TTY。仅可信夹具向 RAMFS 写 /PROFILE。
+设置盘与调度上下文由夹具替代，嵌套保护只计数；仅非阻塞轮询，未测并发、阻塞唤醒、定时器、账户、磁盘持久化或自动重载。C 消费路径受 ASan/UBSan 检查；不含 Rust、服务表对象和 LSan。
+
+结论：稳态 128 轮，每轮三次配置发布、两次失败导入。订阅事件可合并，旧代次确认不能清除未处理通知。每轮附加一个独立 FIFO 完成项，显式采用语言后轮询仍可恰好读到一次。
+稳态外还有一次无效导入、初始化和停启/移除/重建检查。每次语言命令后另一终端核对；128 次模拟释放成功后报告错误及一次停用均保留现有语言。只读命令不改快照，不绑定、不确认、不消费订阅，不经过设置盘。
+下列 bridge updates 是对事件服务的调用尝试（含已有级别复核和已移除来源），不是新增通知个数。
+PASS steady: 384 valid RAMFS imports, 257 rejected; 128 coalescing cycles; 256 stale and 128 current ACK; 128 unrelated FIFO completions preserved
+PASS lifecycle: pending -> closed, stop/start, stale ACK, remove/rebind, close/reopen; 4 binds, 1167 polls, 522 bridge updates (390 READABLE, 2 CLOSED, 130 clear attempts)
+PASS consumer: 518 lang system attempts (129 expected failures), opposite-VT query after each; no watch/ACK/snapshot mutation; config leases 2718/2718; storage fixture load/save/live 1/0/0
+PASS harness: 2613/2613 host guard entries/exits, max depth 2; only polling, no real scheduling, device access, users, or persistence
+
+失败：脚手架首轮把旧 main 重命名后遗漏非 void 函数显式返回，-Werror 拒绝编译。改为只复用原夹具主函数之前的辅助代码，并逐字核对，未更改产品。
+error: control reaches end of non-void function [-Werror=return-type]
+
+SHA-256｜完整原始记录不附带
+e2425ee89e0f7dee8682edebf590d9ea46e3f2d6d8601d34e3314b818a0a2127  monitor-01.log
+2df0d72a5457ffb0ffd1b3840abe84eeb8007a5d3f71ef48d4749c5c7d7621af  monitor-02.log

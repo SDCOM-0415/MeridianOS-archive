@@ -1,0 +1,71 @@
+Full log SHA-256 / local record name (not retained here) / outcome
+5783dec0657172b1eb7955fcf01548b50e0de624adf25ab53efc7e1de4044dad  batch-01.log  PASS candidate input trees, pinned firmware and products preflight
+3c66f141b812ad1c81cc26ba782edac9d421ac0c202639d4f5341e16bd84094e  default-n1.log  PASS candidate, inline, all check iso usb
+b89e503bb977688d7ea5a7ae369be8fa47cdd9f59cd0f30e299bf23abcb8b1a9  default01.log  FAIL intermediate inline-node stack frame: __rust_probestack
+5b2729eddc8a5e333408d072d58513f94cb12884d688c771056b363497d6024c  default02.log  PASS intermediate staging by reference; Live=1020928
+16d2030feebe766d92f88f11e8d8b33be8e59e79c40824e682e65c61aedd7722  enabled-n1.log  PASS candidate, pages, all check iso usb
+0219fbffeb0bacc5bad92597fb55074a25b3e2323b48ab02ef0cf68a21eac403  enabled01.log  FAIL intermediate size optimization: unresolved memcmp, copy_from_slice len_mismatch_fail
+66570553bb6662436684c20042b550c6590d00630f99dcf1e051cf307f42cc63  enabled02.log  FAIL intermediate -O2 Live=1033216 > 1031680
+1122af1fa1439ec7239a040a94a7cc6b27e0cadc156543286b0683e1b08ea72a  enabled03.log  PASS intermediate deduplicated volatile scrub; Live=1027072
+623772beaa0791495b99d6995ae247f2734d7a8421c3846f2fb8be817c685b40  flag-negative.log  PASS negative: 2/off/1+RAMFS disabled all rejected
+67a70adfb786cfbf359307eb26a21f277d146a4dacb403fd0507eb1bfd3555b9  guests/g1-default-bios/kernel.log  PASS g1-default-bios
+d759ab14bcbbaa6a1d8de47ee6647f1b6b9f38b38072f0cf4964164d1bd041b1  guests/g1-default-bios/qmp.log  PASS g1-default-bios
+2f01447bf1de92a6967a6b0892f3b06dfeb715e80c7c922d68cae34b50c35c9f  guests/g1-default-bios/serial.log  PASS g1-default-bios
+48e11b05d03436899538266eca706019e7f68043c31bc21b774d0ab810537863  guests/g1-default-bios/stderr.log  PASS g1-default-bios
+609b51232c5c5d61057930d893044bbf7d42a0715b71a80eb43ec6b14fb281c5  guests/g1-default-uefi/kernel.log  PASS g1-default-uefi
+4acdc7b1e5107fb268e174461714e9268b78c1ebf679d05dbe733c47eccacf0c  guests/g1-default-uefi/qmp.log  PASS g1-default-uefi
+396c498997db10df4666ff6f6a4a338315febc19b5cbdf95c9ad1893b9b2c45d  guests/g1-default-uefi/serial.log  PASS g1-default-uefi
+48e11b05d03436899538266eca706019e7f68043c31bc21b774d0ab810537863  guests/g1-default-uefi/stderr.log  PASS g1-default-uefi
+67a70adfb786cfbf359307eb26a21f277d146a4dacb403fd0507eb1bfd3555b9  guests/g1-enabled-bios/kernel.log  PASS g1-enabled-bios
+e0a5fd51c2a7d7f5db9562cef1c9347444a27fabaea56d8b839ff6ca72fb7a7c  guests/g1-enabled-bios/qmp.log  PASS g1-enabled-bios
+789d91a51079ebcd32f68ca26b94ebd67f705dd030523a9825b7f19ffb4f8e07  guests/g1-enabled-bios/serial.log  PASS g1-enabled-bios
+48e11b05d03436899538266eca706019e7f68043c31bc21b774d0ab810537863  guests/g1-enabled-bios/stderr.log  PASS g1-enabled-bios
+609b51232c5c5d61057930d893044bbf7d42a0715b71a80eb43ec6b14fb281c5  guests/g1-enabled-uefi/kernel.log  PASS g1-enabled-uefi
+6efe872bba0d313d0a55442af7ec27a6ef4af09b05b90a2226346934975cacfa  guests/g1-enabled-uefi/qmp.log  PASS g1-enabled-uefi
+2caf843fbf18abb663d0d19bc43021d5866b3c63fc4bae17e7753eb4506b59fd  guests/g1-enabled-uefi/serial.log  PASS g1-enabled-uefi
+48e11b05d03436899538266eca706019e7f68043c31bc21b774d0ab810537863  guests/g1-enabled-uefi/stderr.log  PASS g1-enabled-uefi
+67a70adfb786cfbf359307eb26a21f277d146a4dacb403fd0507eb1bfd3555b9  guests/g1-probe-bios/kernel.log  PASS g1-probe-bios
+7a652e11f0f33bbd6e9a6ba49b106f8a251ac795d22c744afbe217c4a1cad9fd  guests/g1-probe-bios/qmp.log  PASS g1-probe-bios
+c0b6a33f4e16e6b9d463ff12962623d7c87d3962c4854d1d0fe51421a0e4f487  guests/g1-probe-bios/serial.log  PASS g1-probe-bios
+48e11b05d03436899538266eca706019e7f68043c31bc21b774d0ab810537863  guests/g1-probe-bios/stderr.log  PASS g1-probe-bios
+609b51232c5c5d61057930d893044bbf7d42a0715b71a80eb43ec6b14fb281c5  guests/g1-probe-uefi/kernel.log  PASS g1-probe-uefi
+569e9d0c89f96b31b699b90b693b7ce1f3ff24dc2eab4ad4a7160cb81747705d  guests/g1-probe-uefi/qmp.log  PASS g1-probe-uefi
+1aa3f18121304b393c20ad0fe6c7eb0d4b029e8e50dfeb2dbbe868470c2e75cc  guests/g1-probe-uefi/serial.log  PASS g1-probe-uefi
+48e11b05d03436899538266eca706019e7f68043c31bc21b774d0ab810537863  guests/g1-probe-uefi/stderr.log  PASS g1-probe-uefi
+7fa95f9ebdcfb5cf78013e3e2273dff468d41edd4153688171ae1d706bbf31b9  host-final1.log  PASS current tree full + old provider prefix
+8245717f71d382b873e5dff500cf586f9a2846c377df7da75b9e95698eacc942  host01.log  FAIL environment: LSan unsupported under ptrace; no LSan result
+54c44adfcfe7a9c560ae3849b57b90345c35446b4a56844a6526346ba954fe17  host02-retained-bin.log  PASS intermediate rerun, detect_leaks=0, checks=726997
+9ac35cf89df503d940775d019ee9a9fba55e78455a351edae7f54bf33fadd29f  lock-recheck.log  PASS guest count zero and exclusive lock reacquired/released
+db6bb54432339d31854d66294b745b9549c2f221c721fbd8dc829a7c0282d597  prep.log  PASS pinned tools
+1348a0dad17c2c6d1a9fb90dbf888dec55c759fd88d54774c7a3646be20aeef0  probe-n1.log  PASS test adapter only, all check iso usb
+a3a6669c6a68b6e38fbb575e2b803407eec536ab5b952d1c97866e5a3da2fe15  static-preflight.log  PASS diff, watchfile patch coexistence, 44 distinct translated glyphs
+1db2fe4240dcbb7857315dc73edb4778053997497e0cc954abe0a825a520ede6  window01.log  PASS
+
+Artifact SHA-256 / variant / filename / bytes (artifacts not retained)
+e3bd03a3397803bdceff2df047a3390d79ab88bfb63e0adee427338868b16b22  default  esp/EFI/BOOT/BOOTX64.EFI  476672
+600341cffb75c2ab4cdccde4f4e9a9dfe207600d2dbbb1fa3be7b941ba829a29  default  live/BOOTX64.EFI  1018368
+b3c2d63599425b23f5f2909a462a3bee46c67620222af91b56747080cd248b89  default  MeridianOS-x86_64.iso  20260864
+822715d4b5c73994ea88fa0205887f0ff0531e614b99fa65c7074428c69d8328  default  MeridianOS-x86_64-usb.img  67108864
+2d9cb6729b3f7676ba2c6a7ac6339c31fba56543bd60793a0ffd5d2609e08c2e  enabled  esp/EFI/BOOT/BOOTX64.EFI  480768
+8ff7960945b14d1d445753df2cc3da36abfd8124c82fb49cd252d5a9ce372268  enabled  live/BOOTX64.EFI  1026560
+88ea35a88331bbfd4f6fba28a5ca7d8ec6bcd6128ea1ff3512eb37dd704abe10  enabled  MeridianOS-x86_64.iso  20277248
+db98c589d20c701aef269e90d9d3ba9066422ca711ab0ef10cd752e6a454232d  enabled  MeridianOS-x86_64-usb.img  67108864
+7daa17c1997fa1c93644ff236e7a42f4e739003b107a1077628c22c1cf068bde  probe  esp/EFI/BOOT/BOOTX64.EFI  481792
+40715048b4892fabe60e61338412ce3aab226478d524e2f5bf075b8c5b2ea646  probe  live/BOOTX64.EFI  1029632
+26b9089bed356ead1dbdbdb73d6f1620f9e6ff83c3b7190a3c82b95787ef2501  probe  MeridianOS-x86_64.iso  20281344
+7a19b96cda57bdd2cf2547cdc10f6ac2eb65e915dc25f4a972955b97e5f9e3e7  probe  MeridianOS-x86_64-usb.img  67108864
+
+PNG SHA-256 / local-only screenshot (direct QMP PNG; not retained here)
+9fe9535c8e86ad492b6469bb8c5d21c490f8968203b9017fd278b814db14a6c7  g1-enabled-bios.png
+3eb28bb7e78992979f830c86d1c96a01e65452260277a3294be4bd8c6ede4629  g1-enabled-uefi.png
+d9a34156630db8b9a18ddafbb970bf25ceb94162ad903a791f10f0f0472e3055  g1-probe-bios.png
+b72fc3c34c1c4fbd2804242920caecc894b212f9a336f50f280ae8af917cabc2  g1-probe-uefi.png
+
+Local test helpers / SHA-256 (not product code)
+17c7c402082bf00b9a166f76a4c07811c5b793ceffd46b60f97775b4652ee547  guest.py
+3f1c3bf7bc58ea31407b9819662dfd4ffb67fd14a253ba14e081c34cee708d1e  host.c
+a1ecb5b928764e6dd71ad158b16c3d852735a06a90067fd7f4cf845b72a68d43  host.sh
+fc1b076655d11754a952beb2c2b0e5364cf3ce61707f2703deef04043956f440  provider.c
+6e478d3ab120ceb393e36be2d83c93092ac8cbe296cd09e3b49367e2679e66aa  probe.inc
+c8d98cf46bc6611a53ecddaebc63933ccc50b11bf54e049baf640597236bebee  instrument.py
+4b227c2f6a2fb9fee106bff1b8ca8fa41280f8e053becb08e8cebf003e05b2d4  build.sh

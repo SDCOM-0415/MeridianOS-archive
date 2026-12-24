@@ -1,0 +1,102 @@
+Excerpt · 2026-12-24 UTC · 4002c25df56b3ed87eff3459518de98b869ffa35
+
+[Host and build]
+baseline-03 · PASS full: 1558 checks; config leases 1553/1553, 1166 nested, 1553 snapshot calls; storage fixture load/save/live 1/2/3
+baseline-tools-02 · PASS full: 1563 checks; config leases 1557/1557, 1166 nested, 1557 snapshot calls; storage fixture load/save/live 1/2/3
+disabled-01 · PASS full: 1558 checks, 0 lang system; config leases 1553/1553, 1166 nested, 1553 snapshot calls; storage fixture load/save/live 1/2/3
+exact-native · PASS full: 2728 checks, 396 lang system; config leases 2332/2332, 1945 nested, 2332 snapshot calls; storage fixture load/save/live 1/2/3
+exact-tools · PASS full: 2733 checks, 395 lang system; config leases 2336/2336, 1551 nested, 2336 snapshot calls; storage fixture load/save/live 1/2/3
+PASS missing: 3 checks, 1 lang system; config leases 0/0, 0 nested, 0 snapshot calls; storage fixture load/save/live 1/0/0
+PASS short: 3 checks, 1 lang system; config leases 0/0, 0 nested, 0 snapshot calls; storage fixture load/save/live 1/0/0
+PASS version: 3 checks, 1 lang system; config leases 0/0, 0 nested, 0 snapshot calls; storage fixture load/save/live 1/0/0
+PASS null: 3 checks, 1 lang system; config leases 2/2, 2 nested, 0 snapshot calls; storage fixture load/save/live 1/0/0
+PASS init-failure: 6 checks, 2 lang system; config leases 2/2, 2 nested, 2 snapshot calls; storage fixture load/save/live 1/0/0
+PASS: six files, no new ties to storage, power-on, import, events or replacement; glyph, Markdown and milestone scope
+PASS: 20 configuration parser cases
+PASS: 5 parent/default/explicit-off build-configuration and preprocessed source comparisons; positive control enables only locale adoption flag, no new object
+Ran 23 tests in 0.135s
+OK
+El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          34
+El Torito boot img :   2  UEFI  y   none  0x0000  0x00  32768         542
+PASS build iso-pe equals its actual linked Live PE
+PASS build eltorito-pe equals its actual linked Live PE
+PASS build usb-pe equals its actual linked Live PE
+PASS build bios-cd.img BIOS Live PE starts at 18432, exact 1020416 bytes
+PASS build MeridianOS-x86_64-usb.img BIOS Live PE starts at 16896, exact 1020416 bytes
+live/BOOTX64.EFI 1020416 B 174589bb1127442ec606e18b7c0bfecf8f620f9f0b5d18aac7ad240d3ae3722a
+esp/EFI/BOOT/BOOTX64.EFI 477184 B 7fbac64ae3e025ea622488ce88179f82e7f72b81c6c43b88574ad79c0afc5232
+meridian-bios.img 1048576 B 47113b2ad40180fe6da851575729d59f3dd5bd3c7384e34d34e23c06269611b3
+MeridianOS-x86_64.iso 20264960 B d67cd7481da6a40aaaa3d5e3bfeaeb01d92ee0fab3a3af82d58845746a8e43ad
+MeridianOS-x86_64-usb.img 67108864 B 22c998f648a43fc515c85ee14471876d6ef74bd94e4db16fc8af393642d721b0
+
+[UTC window]
+2026-12-24T09:27:09,424003874+00:00
+2026-12-24T09:30:37,068316332+00:00
+TCG lock released and reacquired for nonblocking check; QEMU=0
+
+[Commands · external test directory; dev build flags]
+make --no-print-directory -j1 VERSION=dev CONFIG_LANGUAGE=1 all check iso usb
+make --no-print-directory VERSION=dev CONFIG_LANGUAGE=1 smoke-bios
+make --no-print-directory VERSION=dev CONFIG_LANGUAGE=1 smoke-uefi
+WORKTREE=work/enabled nice -n19 bash harness/build.sh enabled CONFIG_LANGUAGE=1
+nice -n19 bash harness/media.sh enabled; nice -n19 python3 -B harness/source-check.py work/enabled
+TREE=work/enabled REUSE_RUST=1 nice -n19 bash harness/locale-host.sh exact-native 1 native
+TREE=work/enabled REUSE_RUST=1 nice -n19 bash harness/locale-host.sh exact-tools 1 tools
+nice -n19 python3 -B harness/default-preprocess.py
+bash harness/guest-run.sh preflight; MERIDIAN_VM_WINDOW=approved bash harness/window.sh
+python3 -B harness/review.py evidence; python3 -B harness/live-replay.py evidence
+
+[enabled-bios-iso 2026-12-24T09:27:11.351632+00:00…2026-12-24T09:27:33.423171+00:00]
+PASS bios enabled iso 24 fixture and terminal assertions; zero writes/flush
+PASS enabled-bios-iso 24 commands; 4 VT transitions; help en/CN/TW; 2 rejected; adopt zh-CN→en (VT2 PS/2), zh-TW→en and en→en (VT1 COM1); counters stable
+QMP before=after (rd_bytes/wr_bytes/wr_operations/flush_operations): meridianboot 1048576/0/0/0; meridiantest 512/0/0/0
+TTY2 OS:/> lang
+当前语言: zh-CN (简体中文)。可选: en, zh-CN, zh-TW。
+TTY2 OS:/> lang system
+System language: en (English). Not saved.
+TTY2 OS:/> env LANG
+LANG=en
+TTY2 OS:/> lang
+Language: en (English). Options: en, zh-CN, zh-TW.
+scratch SHA-256 before=after: df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597
+
+[enabled-bios-smoke 2026-12-24T09:29:47.849873+00:00…2026-12-24T09:30:02.254590+00:00]
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+
+[enabled-bios-usb 2026-12-24T09:27:54.692588+00:00…2026-12-24T09:28:28.347387+00:00]
+PASS bios enabled usb 24 fixture and terminal assertions; zero writes/flush
+PASS enabled-bios-usb 24 commands; 4 VT transitions; help en/CN/TW; 2 rejected; adopt zh-TW→en (VT2 PS/2), zh-CN→en and en→en (VT1 COM1); counters stable
+QMP before=after (rd_bytes/wr_bytes/wr_operations/flush_operations): meridianboot 1037312/0/0/0; meridiantest 512/0/0/0
+scratch SHA-256 before=after: df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597
+
+[enabled-uefi-iso 2026-12-24T09:27:34.562177+00:00…2026-12-24T09:27:53.466388+00:00]
+PASS uefi enabled iso 24 fixture and terminal assertions; zero writes/flush
+PASS enabled-uefi-iso 24 commands; 4 VT transitions; help en/CN/TW; 2 rejected; adopt zh-CN→en (VT2 PS/2), zh-TW→en and en→en (VT1 COM1); counters stable
+QMP before=after (rd_bytes/wr_bytes/wr_operations/flush_operations): meridianboot 1181696/0/0/0; meridiantest 512/0/0/0
+scratch SHA-256 before=after: df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597
+
+[enabled-uefi-smoke 2026-12-24T09:30:04.059739+00:00…2026-12-24T09:30:35.459256+00:00]
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+
+[enabled-uefi-usb 2026-12-24T09:28:30.933040+00:00…2026-12-24T09:29:47.136428+00:00]
+PASS uefi enabled usb 24 fixture and terminal assertions; zero writes/flush
+PASS enabled-uefi-usb 24 commands; 4 VT transitions; help en/CN/TW; 2 rejected; adopt zh-TW→en (VT2 PS/2), zh-CN→en and en→en (VT1 COM1); counters stable
+QMP before=after (rd_bytes/wr_bytes/wr_operations/flush_operations): meridianboot 1094656/0/0/0; meridiantest 512/0/0/0
+TTY2 OS:/> lang
+目前語言: zh-TW (繁體中文)。可選: en, zh-CN, zh-TW。
+TTY2 OS:/> lang system
+System language: en (English). Not saved.
+TTY2 OS:/> env LANG
+LANG=en
+TTY2 OS:/> lang
+Language: en (English). Options: en, zh-CN, zh-TW.
+scratch SHA-256 before=after: df8f6474387f89f86a7da508343c180804b8bb10525fed66e99aab4ccfc69597
+
+[Harness failures before product changes; rechecked above]
+undefined reference to `os_vfs_replace_ramfs_if_current_v1'
+Assertion `!strcmp((char*)current.hostname,"second")' failed.
+expected <env HOSTNAME
+second
+TTY2 OS:/> > vs <env HOSTNAME
+HOSTNAME=second
+TTY2 OS:/> >
