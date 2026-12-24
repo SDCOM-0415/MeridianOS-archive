@@ -1,0 +1,40 @@
+[default host all/check/ISO/USB]
+Ran 23 tests in 0.215s
+OK
+Live PE 1019904 B; BIOS cap 1031680 B; spare 11776 B
+
+[default bios QEMU standard smoke]
+QEMU firmware: BIOS
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+Captured and validated: 7 x 1024x768 PNG (local only)
+
+[default uefi QEMU standard smoke]
+QEMU firmware: UEFI
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+Captured and validated: 7 x 1280x800 PNG (local only)
+[default] 7 immutable build artifacts SHA256 verified after smoke
+
+[both host all/check/ISO/USB]
+Ran 23 tests in 0.148s
+OK
+Live PE 1023488 B; BIOS cap 1031680 B; spare 8192 B
+
+[both bios QEMU standard smoke]
+QEMU firmware: BIOS
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+Captured and validated: 7 x 1024x768 PNG (local only)
+
+[both uefi QEMU standard smoke]
+QEMU firmware: UEFI
+QEMU accelerator: tcg (/dev/kvm is missing)
+QEMU accelerator (verified): tcg
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+Captured and validated: 7 x 1280x800 PNG (local only)
+[both] 7 immutable build artifacts SHA256 verified after smoke
+

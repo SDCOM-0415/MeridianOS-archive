@@ -1,0 +1,5 @@
+case	UTC	ISO_read_B	scratch_read_B	written_B	writes	flush	SHA_same
+w1-stock-bios	11:44:05-11:44:17	1046528	512	0	0	0	yes
+w1-stock-uefi	11:44:17-11:44:35	1181696	512	0	0	0	yes
+w1-probe-bios	11:44:38-11:45:08	1052672	512	0	0	0	yes
+w1-probe-uefi	11:45:08-11:45:20	1181696	512	0	0	0	yes
