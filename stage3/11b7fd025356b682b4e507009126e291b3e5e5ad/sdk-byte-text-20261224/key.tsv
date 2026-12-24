@@ -1,0 +1,18 @@
+record	excerpt
+text1-clean.log	PASS both clean builds and preview: linked hashes identical
+text1-clean.log	PASS both clean builds and preview: dist hashes identical
+text1-clean.log	PASS both clean builds and preview: template hashes identical
+text1-paired.log	PASS same-path system plan unchanged
+text1-paired.log	PASS same-path others plan unchanged
+text1-paired.log	PASS incremental parent to new package matches clean stage; all four template outputs identical
+text1-paired.log	PASS all four old symbols and original member byte-identical; exactly two extension exports
+text1-paired.log	EXPECTED old archive: both extension references unresolved after -r; rejected by explicit nm check
+text1-paired.log	PASS matching new archive resolves all references; exactly the clean merged result
+text1-paired.log	PASS -W byte_text.c rebuilt only extension compile plus archive and restored all five package digests
+text1-a-verify.log	PASS copied C, C++, Rust examples and Rust struct handoff separately and jointly linked without unresolved symbols
+text1-a-verify.log	PASS memmove model=40425 left=8924 right=8924 plus zero/null
+text1-a-verify.log	PASS strcopy each C/Rust model=617400 ok=178360 short=89180 unterminated=349860; tails unchanged
+text1-a-verify.log	PASS null/zero probe, short, invalid precedence, early NUL with SIZE_MAX, 25 exact allocations through 65537
+text1-a-verify.log	PASS bundled C remove, C++ add, Rust compact including binary zero, full and failure rollbacks
+text1-a-verify.log	PASS Linux x86_64 caller against actual merged bare object and C/C++ ASan+UBSan rebuild with host Rust
+text1-b-verify.log	PASS Linux x86_64 caller against actual merged bare object and C/C++ ASan+UBSan rebuild with host Rust
