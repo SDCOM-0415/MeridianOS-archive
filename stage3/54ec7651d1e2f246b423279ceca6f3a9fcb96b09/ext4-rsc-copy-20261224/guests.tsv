@@ -1,0 +1,8 @@
+start_utc	case	result	QMP_samples	ISO_read_B	data_reads	data_read_B	writes_both	flush_both	SHA_before_after	local_PNG_sha256
+12:55:49	stock-bios-virtio-64M	PASS	3	1101824	2	1024	0	0	same	-
+12:55:57	stock-uefi-virtio-64M	PASS	3	1249280	2	1024	0	0	same	-
+12:56:20	probe-bios-virtio-64M	PASS	3	1101824	374	1870336	0	0	same	cd08be67eaf5886077019d307b594a1c6036a555de995cdb6ac0305d81827c79
+12:56:29	probe-uefi-virtio-64M	PASS	3	1249280	374	1870336	0	0	same	82ead6b134b03dc2ba5b200a532fa56625fbfe7989af4eb9959fba71d4ee43ff
+12:56:51	probe-bios-ahci-64M	FAIL capacity	2	1101824	0	0	0	0	same	-
+12:59:28	probe-bios-ahci-128M	PASS	3	1101824	374	1870336	0	0	same	cd08be67eaf5886077019d307b594a1c6036a555de995cdb6ac0305d81827c79
+12:59:33	probe-uefi-ahci-128M	PASS	3	1249280	374	1870336	0	0	same	82ead6b134b03dc2ba5b200a532fa56625fbfe7989af4eb9959fba71d4ee43ff
