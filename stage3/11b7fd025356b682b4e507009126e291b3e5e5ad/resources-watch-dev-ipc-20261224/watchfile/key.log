@@ -1,0 +1,79 @@
+# 实测提交与树
+26ff38bb79fe33af5d7db609b79b6665d5ada07d
+944b22b5af1779bdbc88d7ba8be30e163f425545
+base: 11b7fd025356b682b4e507009126e291b3e5e5ad
+candidate.patch sha256: 44bcb36c1388119af598c3763309f04f27d60df57c658edf307274f43d0a17bc
+prior multi-watch patch sha256: 147d9f1fcfc5853f4c1d471281ba9465ac94ddb24e407eaa4b802227db0d280c
+mixed.patch sha256: efcd56e48f41024e9d8d36580b80bb20d1103847e09ffdc46000b768798073ae
+
+# 原始校验摘录
+PASS host-default PASS checks=588 acquired/released=0/0 delivered=0 multi=0
+PASS host-enabled PASS checks=598545 acquired/released=7706/7706 delivered=1235 multi=0
+PASS host-no-locale PASS checks=559852 acquired/released=7693/7693 delivered=1235 multi=0
+PASS host-mixed PASS checks=638839 acquired/released=9331/9331 delivered=2052 multi=1
+PASS base11 ordinary 477696 Live 1020928 spare 10752
+PASS default ordinary 477696 Live 1020928 spare 10752
+PASS enabled ordinary 480768 Live 1027584 spare 4096
+PASS cut ordinary 473088 Live 1011712 spare 19968
+PASS independent combination patch efcd56e48f41024e9d8d36580b80bb20d1103847e09ffdc46000b768798073ae
+PASS mixed ordinary 481792 Live 1029632 spare 2048
+PASS two default PE executable sections identical to 11b7fd0; flags/locale/doc checks
+PASS enabled-bios-smoke actual frames 7 2026-12-24T09:16:41.247087+00:00 2026-12-24T09:17:02.325695+00:00
+PASS enabled-bios-iso actual frames 4 2026-12-24T09:13:48.806769+00:00 2026-12-24T09:14:46.711613+00:00
+PASS enabled-bios-usb actual frames 4 2026-12-24T09:15:00.847427+00:00 2026-12-24T09:15:16.048665+00:00
+PASS enabled-uefi-smoke actual frames 7 2026-12-24T09:17:06.358329+00:00 2026-12-24T09:18:18.473443+00:00
+PASS enabled-uefi-iso actual frames 4 2026-12-24T09:14:47.004047+00:00 2026-12-24T09:15:00.605001+00:00
+PASS enabled-uefi-usb actual frames 4 2026-12-24T09:15:23.739251+00:00 2026-12-24T09:16:39.852264+00:00
+PASS two ordinary smoke and four Live operation sets; 30 PNG frames, 16 foreground checks
+PASS only CodeView debug identifiers, embedded ordinary image with its matching cksum differ; 8 20 bytes
+PASS refusal RAMFS_WATCH_SHELL= Makefile:539: *** RAMFS_WATCH_SHELL must be 0 or 1.  Stop.
+PASS all 58 new UI non-ASCII characters in the existing bundled subset
+PASS en/zh-CN/zh-TW, current language at delivery, no settings writes, locale refs 9581/9581
+PASS production parser/TTY: help; malformed, relative, protected, directory and component limits; 127-byte vs 128-byte line
+PASS missing/short/partial provider, 32 bind refusals, release failure, EventSet exhaustion, transient capacity, late ack and service stop
+
+# 失败与复核，按发生顺序（去掉本地绝对路径）
+host-mixed: FAIL line=125 step=0: !strstr(text[i],"RAMFS file changed: ")
+window.log: FileNotFoundError: [Errno 2] No such file or directory: 'records/guests/enabled-bios-iso'
+host-mixed-r2: WITNESS before a rejected write:
+RAMFS file changed: /a
+TTY2 OS:/>
+PASS two TTYs, create/append coalescing, no unrelated or rejected writes, editor, input completion, cancel, reset
+
+# QEMU 只读 Live：最终计数，与首次提示符时相同
+enabled-bios-iso, 29 checks: meridianboot wr_bytes=0 wr_operations=0 flush_operations=0 meridiantest wr_bytes=0 wr_operations=0 flush_operations=0
+enabled-bios-usb, 29 checks: meridianboot wr_bytes=0 wr_operations=0 flush_operations=0 meridiantest wr_bytes=0 wr_operations=0 flush_operations=0
+enabled-uefi-iso, 29 checks: meridianboot wr_bytes=0 wr_operations=0 flush_operations=0 meridiantest wr_bytes=0 wr_operations=0 flush_operations=0
+enabled-uefi-usb, 29 checks: meridianboot wr_bytes=0 wr_operations=0 flush_operations=0 meridiantest wr_bytes=0 wr_operations=0 flush_operations=0
+PASS exclusive lock reacquired. QEMU process count: 0
+
+# SeaBIOS、OVMF 原版 smoke 摘录
+PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+
+# OVMF ISO 串口的操作与回显节选
+TTY1 OS:/> watchfile /pair
+RAMFS watch on.
+RAMFS watch busy.
+TTY2 OS:/> watchfile /pair
+RAMFS watch busy.
+TTY2 OS:/> echo -o initial > /pair
+TTY2 OS:/> echo -o second >> /pair
+TTY2 OS:/> watchfile off
+RAMFS watch off.
+RAMFS file changed: /pair
+TTY1 OS:/> echo -o third >> /pair
+RAMFS file changed: /pair
+TTY1 OS:/> watchfile off
+RAMFS watch off.
+TTY1 OS:/> echo -o fourth >> /pair
+TTY1 OS:/> watchfile /pair
+RAMFS 文件更新: /pair
+TTY1 OS:/> watchfile off
+TTY1 OS:/> watchfile /pair
+RAMFS 檔案更新: /pair
+TTY1 OS:/> watchfile off
+
+# 真实画面字模行号摘录（从 0 开始）
+PASS bios-enabled-iso-subscriber.png {"RAMFS file changed: /pair": [18, 25], "RAMFS watch busy.": [16], "RAMFS watch off.": [27], "RAMFS watch on.": [14], "TTY1 OS:/> cat /pair": [30], "TTY1 OS:/> echo -o third >> /pair": [23], "TTY1 OS:/> hostname": [4, 19], "fourth": [34], "initial": [31], "second": [32], "third": [33]}
+PASS uefi-enabled-iso-locales.png {"Language: en (English). Live session only.": [34], "RAMFS 文件更新: /pair": [21], "RAMFS 檔案更新: /pair": [30], "one": [36], "two": [37], "已保存到 RAMFS。": [20], "已儲存到 RAMFS。": [29], "已关闭 RAMFS 文件通知。": [23], "已启用 RAMFS 文件通知。": [18], "已啟用 RAMFS 檔案通知。": [27], "已關閉 RAMFS 檔案通知。": [32]}

@@ -1,0 +1,5 @@
+固件与介质	检查数	实际回复	两盘读写
+bios-iso	28	6	零写、零 flush；两盘 SHA256 不变
+bios-usb	28	6	零写、零 flush；两盘 SHA256 不变
+uefi-iso	28	6	零写、零 flush；两盘 SHA256 不变
+uefi-usb	28	6	零写、零 flush；两盘 SHA256 不变
