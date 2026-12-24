@@ -1,0 +1,17 @@
+record	excerpt
+trial.log	error[E0463]: can't find crate for `rustc_std_workspace_core` which `compiler_builtins` depends on
+sdk1-verify.log	PASS sdk1-a 14 handoff files; ELF64 ET_REL/AMD64 entry=0; 11 symbols including three versioned template calls, none unresolved; host and ABI checks
+sdk1-verify.log	OBJECT sdk1-a 5200 275ea7ce7b3d32c286daa92c582d61f3b0ff854a0ccfdc049b93f9bc2f6a4e27
+sdk1-verify.log	PASS 14 staged files and all four linked/object outputs reproducible
+sdk1-a-host.log	PASS trace=0 patterns=97656 checks=314817 success=43692 short=21846 NUL=151623 arena-full=97651 bad-arena=5; 65536 boundaries and canaries
+sdk1-a-host.log	PASS two host-local cleanup-report controls after real reset; primary error preserved
+sdk1-a-host.log	PASS trace=1 patterns=97656 checks=314817 success=43692 short=21846 NUL=151623 arena-full=97651 bad-arena=5; 65536 boundaries and canaries
+sdk1-b-host.log	PASS trace=1 patterns=97656 checks=314817 success=43692 short=21846 NUL=151623 arena-full=97651 bad-arena=5; 65536 boundaries and canaries
+sdk1-a-archive-reject.log	U meridian_memcpy_v1
+sdk1-a-archive-reject.log	U meridian_memset_v1
+sdk1-controls.log	PASS expected rejection archive; no incomplete final object
+sdk1-controls.log	PASS expected rejection nm; no incomplete final object
+sdk1-controls.log	PASS expected rejection rust; no incomplete final object
+sdk1-unchanged.log	PASS same-path default plan unchanged
+sdk1-unchanged.log	PASS same-path sdk plan unchanged
+sdk1-unchanged.log	PASS bare README caller merge reproducible
