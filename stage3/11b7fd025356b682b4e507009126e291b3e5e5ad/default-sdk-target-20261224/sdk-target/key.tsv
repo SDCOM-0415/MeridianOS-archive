@@ -1,0 +1,31 @@
+record	excerpt
+link1-a-component.log	PASS 9 + 18 handoff files, all four settings copied twice, three archives, both byte-library members and four legacy template objects identical
+link1-a-component.log	PASS previous C, C++, Rust, Rust return ABI and all five merged control objects byte-identical
+link1-a-component.log	ELF64 ET_REL x86_64 entry=0 phnum=0 retained-relocations unresolved=0 docs.o 3848 1a85b728d12bed8be004eee0e06cc01b56e2d77d8b7ce153758bc1ca7b0219da
+link1-a-component.log	ELF64 ET_REL x86_64 entry=0 phnum=0 retained-relocations unresolved=0 normalize.o 5200 275ea7ce7b3d32c286daa92c582d61f3b0ff854a0ccfdc049b93f9bc2f6a4e27
+link1-a-component.log	PASS SDK documented flags and four config paths, eight static outputs checked
+link1-a-component.log	PASS memmove model=40425 left=8924 right=8924 plus zero/null
+link1-a-component.log	PASS strcopy each C/Rust model=617400 ok=178360 short=89180 unterminated=349860; tails unchanged
+link1-a-component.log	PASS null/zero probe, short, invalid precedence, early NUL with SIZE_MAX, 25 exact allocations through 65537
+link1-a-component.log	PASS bundled C remove, C++ add, Rust compact including binary zero, full and failure rollbacks
+link1-a-component.log	PASS byte API against configured bare merged object and host C/C++ ASan+UBSan rebuild with host Rust
+link1-a-implicit-reject.log	ld.lld: error: SDK components require explicit initialization and cleanup
+link1-a-lines-host.log	PASS README C caller and five invalid/oversize contracts
+link1-a-lines-host.log	PASS trace=0 patterns=97656 checks=314817 success=43692 short=21846 NUL=151623 arena-full=97651 bad-arena=5; 65536 boundaries and canaries
+link1-a-lines-host.log	PASS two host-local cleanup-report controls after real reset; primary error preserved
+link1-a-lines-host.log	PASS trace=1 patterns=97656 checks=314817 success=43692 short=21846 NUL=151623 arena-full=97651 bad-arena=5; 65536 boundaries and canaries
+link1-a-negative.log	PASS all 12 named nonempty section controls explicitly rejected
+link1-a-negative.log	PASS expected rejection implicit; no incomplete final object
+link1-a-negative.log	PASS expected rejection archive; no incomplete final object
+link1-a-negative.log	PASS expected rejection nm; no incomplete final object
+link1-a-negative.log	PASS expected rejection rust; no incomplete final object
+link1-clean.log	PASS both clean builds and preview: linked hashes identical
+link1-clean.log	PASS both clean builds and preview: dist hashes identical
+link1-clean.log	PASS both clean builds and preview: template hashes identical
+link1-paired.log	PASS same-path system plan unchanged
+link1-paired.log	PASS same-path sdk plan unchanged
+link1-paired.log	PASS incremental package upgrade; three static archives, both members and four legacy component outputs unchanged
+link1-paired.log	PASS incremental clang.rsp c,cpp,ld
+link1-paired.log	PASS incremental cxx.rsp cpp,ld
+link1-paired.log	PASS incremental rustc.rsp rs,ld
+link1-paired.log	PASS incremental component.ld ld
