@@ -1,0 +1,53 @@
+sha256	raw-log	result
+ca863fc4f866ff12b08871690b70da83f42ad6674a3196e0fe56d8ed5ffaf148	baseline.log	FAIL parent Live +512 B; guard rejected
+0dec86a9e97dc2ab4e01f883da0ed88d290fb55675511129955f10a92038662f	fit1-after.log	STOP on fit1-plans comparison after host/fixture success
+483dc44c9ef6f68ae7529700d1afe9fc4b2be8bcb17f61f7432ed730a96cf729	fit1-bench.log	PASS
+e148b0adb4270e9ea3a2e33144a18d14193f65c8e84df664897f15faae004867	fit1-combo.log	PASS
+863643355bfcca57e956433cea2ad44120a30c4627eb6dd972e15075418f253a	fit1-common.log	PASS
+98d5df7f6c6f44c61f40b4b3d51697f0792fe63bb7ed5ca49e9b560fe6fa1184	fit1-env.log	INFO tool versions
+a6029c848735b6a8acf38c7318acd172e11d747896e81772ad94df2688d798d7	fit1-host.log	PASS
+b129fdc595a05887ee0ee941ee1630312906792727e96c4f16930f41e0923fc7	fit1-main.log	STOP after successful build on fit1-switch comparison
+8c46da6ed1079c96e2e5d0e2d2d21c7f05574218a9e6a7dd173002a14ef2d7a8	fit1-paired.log	PASS
+fb6fb5390169c8593e1e578245d8f0a88138030baf80252a444ab55bf7ce8347	fit1-plans.log	FAIL cross-directory PYTHONPATH; see fit1-common
+7b285a71296ec902a843df3cda5063ab8fe52e2286f849804e02bbca4ee81196	fit1-post.log	PASS
+729de4acc6aa948312fd8170a2f18339eb7a2f049cda4e3a42e58901d72ae4cd	fit1-preflight.log	PASS
+4547948f72cc5649f56d1ac22adfabb0eca24e3b2663150575496cbb6364a695	fit1-probe.log	PASS
+f95dfc77f3b3d9494ce9e316113f22ef9e64b525553dd683d73e06a424ce0c71	fit1-switch.log	FAIL cross-profile assumption; see fit1-paired
+add1030185452dd8a3b80fdae2012eb82373abe3b0692c3b9690a070ab812bb4	guests/fit1-combo-bios-iso-1/args.json	PASS route, see run.json
+67a70adfb786cfbf359307eb26a21f277d146a4dacb403fd0507eb1bfd3555b9	guests/fit1-combo-bios-iso-1/bios-enabled-iso-kernel.log	PASS route, see run.json
+8994f9c514a1119ed1db5e2f5e0fcd27288e41abc74c385997404cc8f35cc820	guests/fit1-combo-bios-iso-1/bios-enabled-iso-qmp.log	PASS route, see run.json
+d20030350c0b517233db578217ce41139ac6b0a5dc11c59777ea230da7180e92	guests/fit1-combo-bios-iso-1/bios-enabled-iso-results.json	PASS route, see run.json
+6ae7c49da1fa1837c8ae4a9e361cef0fc39467271a0c0c8943a99027df321dd5	guests/fit1-combo-bios-iso-1/bios-enabled-iso-serial.log	PASS route, see run.json
+43e0da9508df24eb62bb29083571779ccd4f5836dccc998e23d1e7fa229f7771	guests/fit1-combo-bios-iso-1/bios-enabled-iso-stderr.log	PASS route, see run.json
+6a42c092bc7cc2091a4c207f34509bbffa7d318d307010b7957532489a6cfa0d	guests/fit1-combo-bios-iso-1/launcher.log	PASS route, see run.json
+defe1598d6ee153f75d73b2bf47e6b9ec2105268165ce6bdc582a6697487f672	guests/fit1-combo-bios-iso-1/run.json	PASS route, see run.json
+1c5b55d1be19ca6980e907d5d40802875a232e926d233ab3fb8d623794b28594	guests/fit1-combo-uefi-iso-1/args.json	PASS route, see run.json
+fd5d84f892734fff0d8cb6b74a5c94d5d45d7c4e548a9bfe552f1510bb62767f	guests/fit1-combo-uefi-iso-1/launcher.log	PASS route, see run.json
+d4b6e63398a13762e5200777ca6696c5fb2b7e5463161ee802662f7e66d883e4	guests/fit1-combo-uefi-iso-1/run.json	PASS route, see run.json
+609b51232c5c5d61057930d893044bbf7d42a0715b71a80eb43ec6b14fb281c5	guests/fit1-combo-uefi-iso-1/uefi-enabled-iso-kernel.log	PASS route, see run.json
+e4538cd470cecec2a74ce87119c6d6f55806064a5514823ad638165de5c550e5	guests/fit1-combo-uefi-iso-1/uefi-enabled-iso-qmp.log	PASS route, see run.json
+d3ee85ce853b961b69976b39b1eaf5c9c726bc6559dc5e31329d528fbcffb7d3	guests/fit1-combo-uefi-iso-1/uefi-enabled-iso-results.json	PASS route, see run.json
+d63c8be7ddb514fa231e3089f5946d5bf073808f23c52c02d13d425ff2f346db	guests/fit1-combo-uefi-iso-1/uefi-enabled-iso-serial.log	PASS route, see run.json
+120450fa8247e5483374db6db693f719baf8100fd2efcf620b1de02bf6594bd3	guests/fit1-combo-uefi-iso-1/uefi-enabled-iso-stderr.log	PASS route, see run.json
+7cd79eec579c05e14e66adf2bc9ac9ae1eec3a593deb0d001d13a1feb1592d44	guests/fit1-probe-bios-ordinary-1/args.json	PASS route, see run.json
+676d59ab5f246efc1c92c5128edbdaf68a32ee54d0eef6d24ed3fd547b853e19	guests/fit1-probe-bios-ordinary-1/bios-enabled-ordinary-kernel.log	PASS route, see run.json
+4079fc31eebd325c43b60b5ccd1807288b45c8359ade8e9c835a4c25bd3b4a83	guests/fit1-probe-bios-ordinary-1/bios-enabled-ordinary-qmp.log	PASS route, see run.json
+8671d4f1330617caa560f451990bdec4047bf9c0b0c0f534abb675ee02ba09ad	guests/fit1-probe-bios-ordinary-1/bios-enabled-ordinary-results.json	PASS route, see run.json
+dbf36c394ff2af5ed6197301ccb65c6123d7d19363e409573becca504d4588a6	guests/fit1-probe-bios-ordinary-1/bios-enabled-ordinary-serial.log	PASS route, see run.json
+463a9a619cd778dc95ac61e3ef0609724dc5176c158f8b2428481c635f88ff6c	guests/fit1-probe-bios-ordinary-1/bios-enabled-ordinary-stderr.log	PASS route, see run.json
+a5ef86f5aced18281fd34fc7c91fd43d4303d2bc18605636cab713700536fd33	guests/fit1-probe-bios-ordinary-1/launcher.log	PASS route, see run.json
+bc49cd97910476c224991668d157577cf0ccf9d6e45c2f306dc8003446a441ab	guests/fit1-probe-bios-ordinary-1/run.json	PASS route, see run.json
+a1d1b6ad4f70866d54c23c8fe739aa8b1de4876106fd2969d57d8ffa1c79d786	guests/fit1-probe-uefi-ordinary-1/args.json	PASS route, see run.json
+c9d0445486dd8c38f4c15d351b951663556561247c80a8c04f5d04dbe8d9cf10	guests/fit1-probe-uefi-ordinary-1/launcher.log	PASS route, see run.json
+ac845d817893fd0691559b720e29d9c28df717959f311ed15b5bdeaac67f564d	guests/fit1-probe-uefi-ordinary-1/run.json	PASS route, see run.json
+df25544a187ec1ce84190baf870cccb74077b376fa8aa5a212d54fc61f89b852	guests/fit1-probe-uefi-ordinary-1/uefi-enabled-ordinary-kernel.log	PASS route, see run.json
+2d3426c22f5c04197d90926ef42cb29ac1c941012939d495317e8a9b193c0e66	guests/fit1-probe-uefi-ordinary-1/uefi-enabled-ordinary-qmp.log	PASS route, see run.json
+01de91a19a2b628bbc1500a0e3a2b708ab8ad4345d9dbbb7c39da11ca64bf9dd	guests/fit1-probe-uefi-ordinary-1/uefi-enabled-ordinary-results.json	PASS route, see run.json
+e3b4fa5278ff86a0b70082d587b5f8f5681120972f3ffe1571dec8491484c3fd	guests/fit1-probe-uefi-ordinary-1/uefi-enabled-ordinary-serial.log	PASS route, see run.json
+38e854ae1d53f01ed911d476f5023107bf5b2e94ba6792bc7702433967fb6fab	guests/fit1-probe-uefi-ordinary-1/uefi-enabled-ordinary-stderr.log	PASS route, see run.json
+9957856a9b9993b009fa017050bca8c6a51731156d476b098495976b8616cde0	source.log	OK source checkout
+914c9ecdd196e4a45529d0a3c160c237e49ffe33507161592f5f2335f86f7d36	symbol-proof.log	PASS
+109ef87cc5fc5b620871eaadf6c472a175521db1883855398c8d6484cd2c4500	try-ipc-s.log	FAIL all-symbol comparator; two Rust helpers, see symbol-proof
+1bcdb725afb6475e488aa07888c8dc8f58b5de9184478fc5320667250730a5c6	window1.log	PASS
+db6bb54432339d31854d66294b745b9549c2f221c721fbd8dc829a7c0282d597	parent/wave4-retry-tools.log	PASS tools
+3c8699e0713dd19a3bf06d2bdf45bc79efa602ef451e2288406448d6ff680432	parent/wave4-retry-build.log	FAIL Live +512 B

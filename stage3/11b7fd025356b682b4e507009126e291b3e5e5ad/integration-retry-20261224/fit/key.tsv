@@ -1,0 +1,23 @@
+record	excerpt
+baseline.log	bios_image.py: error: PE exceeds the BIOS payload limit (1031680 bytes)
+symbol-proof.log	PASS exact 14 IPC C ABI functions, identical 8 dependencies and 2 additional mangled Rust core::iter zip helpers
+fit1-paired.log	PASS six switched objects; separate baseline for each profile; dual stable and equal to the clean final build
+fit1-common.log	PASS dual build plan 316 lines; only ipc.rs gains -C opt-level=s
+fit1-host.log	PASS 16384 two-VT decisions: cool=2109 full-window=1105 charged=6628 successes=1735 cancelled=5016 failures=6629
+fit1-host.log	PASS final starts=10129 joins=10129 parks=8553 complete event-pool refills=16474 no pending timers
+fit1-bench.log	CPU 2 runs=24 min=14.482 median=21.715 max=41.575 ms per complete 16384-decision host model
+fit1-bench.log	CPU s runs=24 min=18.954 median=30.628 max=72.124 ms per complete 16384-decision host model
+fit1-bench.log	Median s / O2 ratio: 1.4104
+fit1-combo-bios-iso-1	TTY-checks=23 writes=0 flush=0 sample-ns=710010710,1530023081,3680055515,5250079199,5830087949
+fit1-combo-uefi-iso-1	TTY-checks=23 writes=0 flush=0 sample-ns=760011465,2350035451,4490067734,6010090665,6290094889
+fit1-probe-bios-ordinary-1	TTY-checks=23 writes=0 flush=0 sample-ns=2170032735,3670055364,6630100018,8490128077,8880133961
+bios-enabled-ordinary-kernel.log	INITQ PASS held 3/4 real sets, failed, rolled back, idle, busy on immediate retry
+bios-enabled-ordinary-kernel.log	INITQ PASS independent VT2 worker sample and full refill
+bios-enabled-ordinary-kernel.log	INITQ waited without automatic start ticks=100
+bios-enabled-ordinary-kernel.log	INITQ PASS manual VT1 recovery, one sample, no stale receipt, full refill
+bios-enabled-ordinary-kernel.log	INITQ timing completed=514 total_ticks=22 max_ticks=3 yields=1028 max_yields=2
+bios-enabled-ordinary-kernel.log	INITQ PASS 512 additional worker samples, pages=64228/64228 checks=6711
+fit1-probe-uefi-ordinary-1	TTY-checks=23 writes=0 flush=0 sample-ns=2010030322,2760041636,4780072109,6310095190,6590099414
+uefi-enabled-ordinary-kernel.log	INITQ timing completed=514 total_ticks=6 max_ticks=1 yields=1028 max_yields=2
+uefi-enabled-ordinary-kernel.log	INITQ PASS 512 additional worker samples, pages=52253/52253 checks=6711
+window1.log	LOCK RELEASED and reacquisition verified; guest status=0

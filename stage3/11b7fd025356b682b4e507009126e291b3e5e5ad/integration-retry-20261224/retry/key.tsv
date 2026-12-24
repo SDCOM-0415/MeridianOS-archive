@@ -1,0 +1,27 @@
+轮次	关键摘录或核对结果	磁盘统计	本地实帧数	范围
+guard2-managed-bios-iso-1	TTY: 23 checks, 5 samples 870013124..6940104694 ns	两介质零写、零 flush；SHA256 不变	5	正式双开 Live
+guard2-managed-bios-smoke-1	PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic	-	7	原版冷启/复位
+guard2-managed-bios-usb-1	TTY: 23 checks, 5 samples 1110016745..6760101979 ns	两介质零写、零 flush；SHA256 不变	5	正式双开 Live
+guard2-managed-uefi-iso-1	TTY: 23 checks, 5 samples 860012973..6180093229 ns	两介质零写、零 flush；SHA256 不变	5	正式双开 Live
+guard2-managed-uefi-smoke-1	PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic	-	7	原版冷启/复位
+guard2-managed-uefi-usb-1	TTY: 23 checks, 5 samples 710010710..5450082217 ns	两介质零写、零 flush；SHA256 不变	5	正式双开 Live
+guard2-probe-bios-ordinary-1	TTY: 23 checks, 5 samples 1890028511..6970105147 ns	两介质零写、零 flush；SHA256 不变	5	受控外置普通镜像：886 次校验，100 PIT tick，页 64214/64214
+guard2-probe-uefi-ordinary-1	TTY: 23 checks, 5 samples 1920028964..7070106655 ns	两介质零写、零 flush；SHA256 不变	5	受控外置普通镜像：886 次校验，100 PIT tick，页 52239/52239
+guard1-managed	bios_image.py: error: PE exceeds the BIOS payload limit (1031680 bytes)	-	-	首版按原限制拒绝
+guard2-codec	PASS opt-in=0 65536 little-endian copies, all offsets 0..16, both canaries intact	-	-	宿主
+guard2-codec	PASS opt-in=1 65536 little-endian copies, all offsets 0..16, both canaries intact	-	-	宿主
+guard2-plan	PASS all 4096 directed four-node graphs x 4 rotations, acyclic=543 cyclic=3553	-	-	宿主
+guard2-plan	PASS 25 order runs, success, 12 failed starts, 12 in-flight cancellations, 24 stop retries, 156 reverse confirmations, history, release	-	-	宿主
+guard2-host	PASS 3/4 event-set pressure, rollback, same-VT cooldown 99/100, VT2 independent, start/cancel/health cannot refund, window 2999/3000	-	-	宿主
+guard2-host	PASS 16384 two-VT decisions: cool=2109 full-window=1105 charged=6628 successes=1735 cancelled=5016 failures=6629	-	-	宿主
+guard2-host	PASS final starts=10129 joins=10129 parks=8553 complete event-pool refills=16474 no pending timers	-	-	宿主
+guard2-switch	PASS final plan/policy .obj equal to initial pure, repeated managed equal, only managed references retry and adjusts shell text	-	-	宿主
+guard2-parse	PASS 11 expected invalid configurations and 4 target-specific flag checks	-	-	宿主
+guard2-probe-bios-ordinary-1	INITQ PASS held 3/4 real sets, failed, rolled back, idle, busy on immediate retry	-	-	外置夹具 COM2
+guard2-probe-bios-ordinary-1	INITQ PASS independent VT2 worker sample and full refill	-	-	外置夹具 COM2
+guard2-probe-bios-ordinary-1	INITQ PASS manual VT1 recovery, one sample, no stale receipt, full refill	-	-	外置夹具 COM2
+guard2-probe-bios-ordinary-1	INITQ PASS 64 additional worker samples, pages=64214/64214 checks=886	-	-	外置夹具 COM2
+guard2-probe-uefi-ordinary-1	INITQ PASS held 3/4 real sets, failed, rolled back, idle, busy on immediate retry	-	-	外置夹具 COM2
+guard2-probe-uefi-ordinary-1	INITQ PASS independent VT2 worker sample and full refill	-	-	外置夹具 COM2
+guard2-probe-uefi-ordinary-1	INITQ PASS manual VT1 recovery, one sample, no stale receipt, full refill	-	-	外置夹具 COM2
+guard2-probe-uefi-ordinary-1	INITQ PASS 64 additional worker samples, pages=52239/52239 checks=886	-	-	外置夹具 COM2
