@@ -1,0 +1,26 @@
+record	excerpt
+arena1-a-borrow.log	PASS rejected live-reset E0502 no metadata output
+arena1-a-borrow.log	PASS rejected backing-reuse E0499 no metadata output
+arena1-a-borrow.log	PASS rejected escape E0515 no metadata output
+arena1-a-borrow.log	PASS rejected move E0505 no metadata output
+arena1-a-borrow.log	PASS rejected slot-private E0616 no metadata output
+arena1-a-borrow.log	PASS rejected trait-Clone E0277 no metadata output
+arena1-a-borrow.log	PASS rejected trait-Copy E0277 no metadata output
+arena1-a-borrow.log	PASS rejected trait-Send E0277 no metadata output
+arena1-a-borrow.log	PASS rejected trait-Sync E0277 no metadata output
+arena1-a-model.log	PASS safe Rust caller forbids unsafe; README ok/invalid/full, 256 live pairs with failed allocations, reset, end-of-borrow reuse
+arena1-a-model.log	PASS model base mod 4096 = 0; allocate with offsets 1..63
+arena1-a-model.log	PASS paired model cases=33192 ok=20363 invalid=18618 full=27399 simultaneous=3245; actual alignment, no writes on errors, reset reuse and canaries
+arena1-a-model.log	PASS Linux model using bare-linked wrapper + archive and host Rust with C ASan/UBSan
+arena1-a-stage.log	PASS exact old archive, C v1 exports, header and raw Rust binding; five packaged files
+arena1-a-stage.log	PASS no_std docs (borrowed and raw) and model linked with exact C arena archive; zero unresolved
+arena1-clean.log	PASS both clean builds and preview: package hashes identical
+arena1-clean.log	PASS both clean builds and preview: objects hashes identical
+arena1-clean.log	PASS nine compile-time refusal outcomes identical
+arena1-paired.log	PASS same-path system plan unchanged
+arena1-paired.log	PASS same-path others plan unchanged
+arena1-paired.log	PASS sdk-lines dry plan only stages the new binding in sdk-arena, no template content change
+arena1-paired.log	PASS incremental handoff upgrade; archive, C header, raw binding identical
+arena1-paired.log	PASS refreshing only safe wrapper copies it once; no library rebuild
+preview-layout.log	combined-model base_mod_4096 2368
+preview-layout.log	host-model base_mod_4096 32

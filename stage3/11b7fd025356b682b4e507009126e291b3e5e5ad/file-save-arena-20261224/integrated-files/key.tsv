@@ -1,0 +1,7 @@
+用例	结论
+wave9-default-bios	8 个阶段；双 VT 末槽、可恢复满盘、取消、释放，通过
+wave9-default-uefi	8 个阶段；双 VT 末槽、可恢复满盘、取消、释放，通过
+wave9-enabled-bios	8 个阶段；双 VT 末槽、可恢复满盘、取消、释放，通过
+wave9-enabled-uefi	8 个阶段；双 VT 末槽、可恢复满盘、取消、释放，通过
+bios-smoke	PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+uefi-smoke	PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
