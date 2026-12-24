@@ -1,0 +1,23 @@
+log	excerpt
+preview-isolation.log	AssertionError: ('c-head', {'arena.h', 'scope.h'}, ['scope.h'])
+root1-a-example.log	PASS verbatim docs reusing old C17/C++17/no_std; 3 input and 1 merged object bit-identical to sdk-lines; nm -u empty; read-only sysroot unchanged
+root1-a-host.log	PASS README C caller and five invalid/oversize contracts
+root1-a-host.log	PASS trace=0 patterns=97656 checks=314817 success=43692 short=21846 NUL=151623 arena-full=97651 bad-arena=5; 65536 boundaries and canaries
+root1-a-host.log	PASS external host driver linked the exact three-language component; only the host C driver is instrumented
+root1-a-isolation.log	PASS actual Clang includes only copied SDK, local example header and builtin resource headers; lld selected exactly the three sysroot members; ELF64 REL entry=0 phnum=0
+root1-a-isolation.log	PASS expected rejection: c-head-missing (no object)
+root1-a-isolation.log	PASS expected rejection: cpp-head-missing (no object)
+root1-a-isolation.log	PASS expected rejection: rust-binding-missing (no object)
+root1-a-isolation.log	PASS expected rejection: wrong-core (no object)
+root1-a-isolation.log	PASS expected rejection: bytes-archive-missing (no object)
+root1-a-isolation.log	PASS expected rejection: scope-archive-missing (no object)
+root1-a-isolation.log	PASS expected rejection: arena-archive-missing (no object)
+root1-a-isolation.log	PASS expected rejection: implicit-hook (no object)
+root1-a-isolation.log	PASS omitted -lbytes leaves both references unresolved despite ld -r success; mandatory nm gate catches both
+root1-a-stage.log	PASS 24 files; same headers, archive members, Rust bindings, target config, docs, template; no extra distro, tool cache or Rust compiler required
+root1-clean.log	PASS root1-a exact clean checkout, sysroot and all examples match preview; no source mutation
+root1-clean.log	PASS root1-b exact clean checkout, sysroot and all examples match preview; no source mutation
+root1-paired.log	PASS same-path sdk make -n unchanged
+root1-paired.log	PASS same-path system make -n unchanged
+root1-paired.log	PASS same-path incremental old SDK directory and all four project objects unchanged
+root1-paired.log	PASS incremental sysroot from old targets; no recompilation, archive rebuild or Rust compiler; exact clean file set on repeat
