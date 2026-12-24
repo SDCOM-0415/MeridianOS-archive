@@ -1,0 +1,30 @@
+stage	item	sha256	result_or_scope
+host	host-first.log	4468b624f7aa412bdb8c0983ed52777835308be577b8ea13f2491e3d09074c7f	PASS 6×(2 accepted,111 fallback,26 synthetic UEFI,15 read,1032 pointers)
+compare	compare.log	51e760d830e181d8eabc9faf98adf8149a4e1dedbbce43f4f6ca2e68aa281d87	FAIL generated include files not requested by first comparison build
+compare	compare-final.log	d3707b2d89cdc5a523cda6c7976f25c7051ad9f4afc103ff2c246f35a83efb05	PASS parent resource archive and three generated tables byte-identical
+build	build-all.log	d11ca21462f6f0b2b9ff4640160d4ef830c652ecb7f2d5fab50949244ea530e3	PASS five clean all/check/iso/usb configurations
+build	read	95f2ba940fdcb2f5c3d6544225657cd47be08f54d068b82d3347c81c76c247a4	PASS BIOS Live=1024000 spare=7680
+build	resources	ee1efea5cbed6da814e4770f053a51b2ba5a6d838c10058260814c7648099d61	PASS BIOS Live=1021952 spare=9728
+build	ext4	0a88d8ad50080a78064f42fe7a7d487c642cf9d45ed92e21e57ce47158a96d26	PASS BIOS Live=1026048 spare=5632
+build	default	d353a39fa6956fab0818dbe00a0376917c0425d9e0110b28aad2e62b3d4ebf0e	PASS BIOS Live=1019904 spare=11776
+build	tight	6a98a8cf1ea7df0c8ab025bcef661f92ba81980a377969a6e7ba6252acc4c19b	PASS BIOS Live=1031680 spare=0
+qemu	media.iso	4b6dacfc0bd97b90d2c725ef5e8b4956d09759072412507e662ca80fca4fdf41	hash only; same clean build; normal resources only
+qemu	session.log	f784248f9aa92281c3f82d170067ff958bb9b66cd2c557b04b5e8fdbf7cdcbb9	PASS BIOS then UEFI; clean release
+qemu	runner.py	c6f00ce6afa57738559ad58f4aa8050ddab4bc40467866ac82214f335416c8da	hash only; original ISO and CRLF assertions
+qemu	preflight.log	3586b3800aff91f01837c4ea1583747bb74263ef15f7a8b3c0b7c239f2412fde	PASS static; no VM before authorized window
+host-plan	host-plan.log	bb4f4608621aaf9b4c8ca2ef533ebb0d57d65cefbe1077ab46f3fddf2a0bcf62	PASS canned CRLF/no guest; test-only parser checks
+bios	plan	c8abe096420d4fd92fc695d2732431c76755e6c5b586576ce409c1ea9b0cb948	q35 TCG one vCPU 256 MiB; read-only optical; network/disk absent
+bios	result.json	df2d843a77bc3081f7aa59e91d59b3cc5ecc6cf7677165a883d140e433a64aae	PASS verified package 38145 B, media glyph+messages; reads=1095680, writes/flush=0; shutdown rc=0
+bios	serial.log	baa280bbc141d83df91902f348cf617747a4cea57bb71d32afc4919e236aae6b	full original only hashed
+bios	kernel.log	3a404775e13336b780c0eb36d646becdf03fda2c25fcdc7ab730b08ba16a3340	full original only hashed
+bios	qmp.log	28beef1ee056f3afd9e6dd4ba374e30a69c8bd76199eb5ed143f11da5de8fd9b	full original only hashed
+bios	stderr.log	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	full original only hashed
+bios	zh-help.png	f8bad6f767812f55d62c14facc4010e4d72d31a0ee7979087209e12a56546183	hash only; local image inspected
+uefi	plan	af15f219ba07518f87eab2d8bc20fb94b01b9bf209beb9b9cfb7417e84f5f2a3	q35 TCG one vCPU 256 MiB; read-only optical; network/disk absent
+uefi	result.json	9b17526ff01796f5bb4535bc0bdb5125b506704c0333b4b41f50004977a33daa	PASS verified package 38145 B, media glyph+messages; reads=1249280, writes/flush=0; shutdown rc=0
+uefi	serial.log	8a361cf0e26b8f3f824b9b808140a635c533424b6ccb68566f4b4be44d69c5e8	full original only hashed
+uefi	kernel.log	f260bf5af6f5658b9698efbbfcd604ea3856c396a056ebb482de957ddc7f37fd	full original only hashed
+uefi	qmp.log	d8e341c3e3ad740c0834e6b105499db1ee493dc52ba26c400b0972274d522b3d	full original only hashed
+uefi	stderr.log	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	full original only hashed
+uefi	zh-help.png	cede263ca6245f22e698ca6aa1f5150687d6814c39e10ece6a5f27c53392f2b7	hash only; local image inspected
+uefi	vars.fd	5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e	private original unchanged; temporary overlay discarded
