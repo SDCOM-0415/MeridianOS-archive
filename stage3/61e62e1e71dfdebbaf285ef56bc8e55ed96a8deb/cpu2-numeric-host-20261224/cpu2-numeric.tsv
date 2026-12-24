@@ -1,0 +1,17 @@
+stage	item	sha256	result_or_scope
+harness	host.sh	53eb00267e7a426c13972267d459301fcbe5795a9521c8ceff749bff3bdd1861	local only
+harness	compare.py	52554c8496cc2adee95468c48c61552e1003b4349120fe47a20e5306694a57cf	local only
+harness	probe.c	cecf1dad32ce90fe1c00b6e71c1f64e11d8f0b61f903006c847be3b7259a8b15	local only
+harness	full/probe.c	012799a0d8b4ec79788e5fa34e77fd5a35cb078ffe71c4ef1c2f395f4371ed0e	local only
+initial	gcc-O2.log	5d81afe2c3c07d69829f17f918a144ed10618141741142ae476d899896a72ce1	PASS fresh=512 recycled=510 transfers=197376 pairs=196864 nonTop=689408 sticky=196864 negative=8 edges=32768
+initial	gcc-O0.log	08b283cb0424b9b84656229d702a1d12a9bd45cf629fdd361a6101fc5477264d	PASS fresh=512 recycled=510 transfers=197376 pairs=196864 nonTop=689408 sticky=196864 negative=8 edges=32768
+initial	clang-O2.log	5611341bbc75d947ef090a39c3d42a0682f16c41eb583346a97efdf43bc8f542	PASS fresh=512 recycled=510 transfers=197376 pairs=196864 nonTop=689408 sticky=196864 negative=8 edges=32768
+initial	clang-O0.log	d50398c69108347ad14ee93d7d23f4872e0481885fc13c14a558dab00baa027e	PASS fresh=512 recycled=510 transfers=197376 pairs=196864 nonTop=689408 sticky=196864 negative=8 edges=32768
+initial	compare.log	b520abeb77aac0a857c3e882397038488a5fbf73509a791f1f7517d562b67a75	PASS .text + clean image + 3 relocation sites/targets; no FP init symbol in host executable
+expanded	gcc-O2.log	b65aa907546aea114fa286cfef5c26a4d1e211684ae828b0650b71ca4934c2ef	PASS fresh=4096 recycled=4094 transfers=1579008 pairs=1574912 nonTop=5519360 sticky=1574912 negative=8 edges=262144
+expanded	gcc-O0.log	9344dbbf28ffb45f77f87240144d8ba7c3f8b838779fdf91f71c5f285757af95	PASS fresh=4096 recycled=4094 transfers=1579008 pairs=1574912 nonTop=5519360 sticky=1574912 negative=8 edges=262144
+expanded	clang-O2.log	59acfc1f125e337aec0efff4c664c2fe653be4ebd6e781e1801b0244c7cafa01	PASS fresh=4096 recycled=4094 transfers=1579008 pairs=1574912 nonTop=5519360 sticky=1574912 negative=8 edges=262144
+expanded	clang-O0.log	f27e59de16f2246550729797a01dc2a21eafc5a07251d7038993fa5f92e0aa12	PASS fresh=4096 recycled=4094 transfers=1579008 pairs=1574912 nonTop=5519360 sticky=1574912 negative=8 edges=262144
+expanded	compare.log	4d071481883f3aab0ca682ae6807a1c841ba66ec54d40f73194f2d6635651a68	PASS .text + clean image + 3 relocation sites/targets; no FP init symbol in host executable
+bytes	COFF context text size 170	0dd74481d80e90589cde76ed71bc1174e889d00815a50fb8ccafa26ea25ae3b2	COFF = 8 ELF objects before relocation
+bytes	COFF clean FX data size 512	0165d211ca23a12125d75a4438e7587ca673e07c8e48e2e3c677c3e79ea66058	COFF = 8 ELF objects before relocation
