@@ -1,0 +1,26 @@
+log	excerpt
+pc1-a-example.log	PASS verbatim docs reusing old C17/C++17/no_std; 3 input and 1 merged object bit-identical to sdk-lines; nm -u empty; read-only sysroot unchanged
+pc1-a-example.log	PASS no optional pkgconf/pkg-config lookup during direct packaging or manual link phase
+pc1-a-host.log	PASS README C caller and five invalid/oversize contracts
+pc1-a-host.log	PASS trace=0 patterns=97656 checks=314817 success=43692 short=21846 NUL=151623 arena-full=97651 bad-arena=5; 65536 boundaries and canaries
+pc1-a-host.log	PASS external host driver linked the exact three-language component; only the host C driver is instrumented
+pc1-a-metadata.log	PASS 23 previous files byte-identical (all three v1 archives, C/C++ headers, Rust files, caller sources and linker settings); 3 literal metadata files and 1 revised guide
+pc1-a-metadata.log	Package 'meridian-bytes', required by 'virtual:world', not found
+pc1-a-metadata.log	PASS controlled fallback v2 is discoverable without --env-only and rejected with an empty selected PKG_CONFIG_PATH
+pc1-a-metadata.log	Package 'meridian-scope' has version '1', required version is '>= 2'
+pc1-a-metadata.log	Package 'meridian-arena' has version '1', required version is '>= 2'
+pc1-a-metadata.log	Package 'meridian-bytes' has version '1', required version is '>= 2'
+pc1-a-metadata.log	PASS ascii three isolated v1 queries, text_abi=1 and three incompatible >=2 rejections
+pc1-a-metadata.log	PASS ascii package response files, header ABI assertions, CLI docs, exact old objects, no unresolved references and read-only handoff unchanged
+pc1-a-metadata.log	PASS unicode three isolated v1 queries, text_abi=1 and three incompatible >=2 rejections
+pc1-a-metadata.log	PASS unicode package response files, header ABI assertions, CLI docs, exact old objects, no unresolved references and read-only handoff unchanged
+pc1-a-metadata.log	PASS ASCII and space/UTF-8 roots have byte-identical response files and ET_REL components
+pc1-a-stage.log	PASS 27 files; same headers, archive members, Rust bindings, target config, docs, template; no extra distro, tool cache or Rust compiler required
+pc1-a-stage.log	PASS no optional pkgconf/pkg-config lookup during direct packaging or manual link phase
+pc1-clean.log	PASS pc1-a exact clean checkout, sysroot and all examples match preview; no source mutation
+pc1-clean.log	PASS pc1-b exact clean checkout, sysroot and all examples match preview; no source mutation
+pc1-paired.log	PASS same-path sdk make -n unchanged
+pc1-paired.log	PASS same-path system make -n unchanged
+pc1-paired.log	PASS same-path incremental old SDK directory and all four project objects unchanged
+pc1-paired.log	PASS upgraded 24-file parent sysroot to 27 files equivalent to the new clean handoff
+pc1-paired.log	PASS incremental sysroot from old targets; no recompilation, archive rebuild or Rust compiler; exact clean file set on repeat
