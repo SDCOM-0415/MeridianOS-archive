@@ -1,0 +1,32 @@
+普通 Live ISO 冷启回归：PASS 2/2（2026-12-25 UTC）。
+候选 1a0ad32e1ef8138bf3f7cbc8850cd0d09019cc1d，tree 9dde802bc728560f08bc8453454e151f3bb34128。
+默认构建，原样 ISO SHA-256 942924e9ccc936f16d57a9a069934f493b4fb5d5753187cca947afea14ff7f22；两次退出后复核不变。
+SeaBIOS → OVMF 串行，Q35 TCG，1 vCPU、256 MiB，无网无硬盘，仅只读光盘；UEFI 使用只读 CODE 和私有 VARS 快照。
+两端均见 MM: self-test passed；TTY: virtual consoles ready count=2。
+两端 COM2 均见 MODULE unavailable id=6 status=-7（无 DATA 的 Live 环境下可选 FAT32 未初始化），正常使用 RAMFS。
+COM1 共同关键段（仅归一化换行）：
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> version
+Meridian OS dev (TTY ABI v1)
+TTY1 OS:/> write A.TXT fresh
+TTY1 OS:/> cat A.TXT
+fresh
+TTY1 OS:/> shutdown
+Shutting down...
+
+bios: 退出码 0；Power: ACPI S5 PM1a=0x0000000000000604 PM1b=0x0000000000000000；光盘启动后与关机前 rd_bytes=1046528，wr_bytes/wr_operations/flush_operations=0/0/0。
+QMP PNG 1024×768，实图目视含 TTY1、fresh 独立行及返回提示符，仅留摘要。
+SHA256 bios/serial.log bb7b170c334125aee62e45f573b1c66bc6dc01a7df1ee8760ee47b7cacae5b19
+SHA256 bios/kernel.log 7ca38a56a3c99cff2f1b440c7b96c80b39e87045c16b2be4a76b3aa9376e5e81
+SHA256 bios/qmp.log 060dcdff9a5cd88bfed71e0b8744831ce4c10489ce74eae86a962bdca91a5aaf
+SHA256 bios/stderr.log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+SHA256 bios/ramfs.png d53fa697e7ce8f72acd7073a9022f2f619350d3709825bd92deffc335d7dedcf
+uefi: 退出码 0；Power: UEFI ResetSystem shutdown；光盘启动后与关机前 rd_bytes=1181696，wr_bytes/wr_operations/flush_operations=0/0/0。
+QMP PNG 1280×800，实图目视含 TTY1、fresh 独立行及返回提示符，仅留摘要。
+SHA256 uefi/serial.log 498a392d19d8c1ab5665ad96b9c025fc09c6973ebd12917205166a2b898bf51c
+SHA256 uefi/kernel.log f2036654ed62f57d5cb21c4fcb3ddc4ea05dbdf294aafcc474012f8d4feeeebb
+SHA256 uefi/qmp.log 22a5f58aa5a1260989cbc6481c7aff8a136692b9c6cd8f66ca460a696e1c5617
+SHA256 uefi/stderr.log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+SHA256 uefi/ramfs.png 82d26d8b0f44b20ebf5f4189e2187ec4f23aba5271c82a01a2d57011d3ef6df9
+SHA256 run.log 07af55ef50d6451aaef2773467d7bfe1deaabba24ef74dea59a9ef2b615c3e24
+仅覆盖普通 Live 启动、易失 RAMFS 命令、显示及正常关机，未在客机验证 DATA 路由、挂载或模块重启；非安装盘、USB、tight 启动或真机验收。
