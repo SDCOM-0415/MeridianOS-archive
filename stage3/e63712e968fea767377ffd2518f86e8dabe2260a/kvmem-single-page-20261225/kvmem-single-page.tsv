@@ -1,0 +1,17 @@
+item	result	metric	sha256
+build_baseline_tight	PASS	BIOS Live 1031680 B	4f6f379debc2fbb9a4a60ca81b97b9fefb2ad63cc940d8d343e1243c2e70ec11
+build_first_candidate_tight	FAIL	BIOS Live 1032192 B, exceeds 512 B	53f15a4cc25f058057d8feef9ed868faac5b991f5aad27955fbc6dbe4e47a3d4
+build_final_tight	PASS	BIOS Live 1031680 B, 23 checks	e80689d65fcafdf8eda4d59272c9c1e8c14cbfeec47ed3ee5bb8a7ee23aaaba3
+build_final_default	PASS	BIOS Live 1019904 B, 23 checks	f05647ab968581a9be2797469371c7f1a104d7cf1d3d772b20b671d32f93cdc6
+host_target	PASS	51 rounds each old/new	670038bb0b4b02aff1d402b8b6909d4be36d3532d336eae1d41c9c2a9eb050c5
+host_regression	PASS	8192 model steps per NX configuration	069027f251cb7715b520e52b539e64edf833b46354144ad2c6cfb931378247ea
+default_iso	PASS	both firmware, unchanged	dac6c929e13f28358c1376e1cb5244d871299c314c76a626c2107bcf7c7bba21
+qemu_run_log	PASS	2/2, shutdown clean	44c1b012af60b6c9538be05a106e022cb4a016c0954be03a9082f0192455cb95
+bios_serial.log	PASS	stock Live ISO, zero CD write/flush	ff2475a01a422b8b439267c030fed7249fc57a67d14444a1450204839e495c94
+bios_kernel.log	PASS	stock Live ISO, zero CD write/flush	7ca38a56a3c99cff2f1b440c7b96c80b39e87045c16b2be4a76b3aa9376e5e81
+bios_qmp.log	PASS	stock Live ISO, zero CD write/flush	1b72b3bc299f9249ed36b0764d99b6cf3fbcc4ec4181ae4f60772e4b24c5b719
+bios_screen.png	PASS	stock Live ISO, zero CD write/flush	f045aebbdb455fef339b3b35dfa7d596efd12f0d69a30082f25e8fdabc4ed06b
+uefi_serial.log	PASS	stock Live ISO, zero CD write/flush	c4042ff136e961ea9179e89a125daba3726c3e818b88d8d3426d9fc28dae3a0c
+uefi_kernel.log	PASS	stock Live ISO, zero CD write/flush	f2036654ed62f57d5cb21c4fcb3ddc4ea05dbdf294aafcc474012f8d4feeeebb
+uefi_qmp.log	PASS	stock Live ISO, zero CD write/flush	252ed90d54a3a26778143e765189aa929589de4b4356df5769dc8bb288b9d021
+uefi_screen.png	PASS	stock Live ISO, zero CD write/flush	1fbaa495eeaa7274a6728e02f16995b7cbb8970ce3f2176026b0536dcf74f9ec
