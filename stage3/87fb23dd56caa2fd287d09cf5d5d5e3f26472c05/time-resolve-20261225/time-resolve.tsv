@@ -1,0 +1,8 @@
+artifact	sha256	result
+host-first.log	7e650ef5bb34bb9bf6844257899c2768bddb65e8b636a9e199ba04efddb32810	通过独立 Python 561,511 例、正向回归及 C17 glibc 11,395,800 往返
+logs/timezone.log	c93862271905405b2e23a885ca53f991f5a961f248a91f119c258add7414cf35	时区启用干净构建和检查通过，BIOS Live 1029120 B
+logs/default.log	3cdf2e761b49b3f5cf1832e2edf15d300c5ad5d02a702dd86ad8bea9b7b3ba76	默认组合干净构建与检查通过
+logs/tight.log	97d78e1ae937aab0694c767067c7a9dd63999df66138aff9ae5648d8e5ef15c0	紧组合通过，上限未变，余 0 B
+build-all.log	108f79e53b908cfffda0629503d71171695e2d553442edfe932f40aaf691159b	三配置汇总，两个真实 PE map 含新符号
+harness/compare.py	4b5b9484b69805f6293f861cc5f4aae5cd3a1615a6fe552bdb278e60cd3148ab	仓外对照摘要，不分发
+harness/hourly.c	cdf36be80279fbbe4e63dc4278f135e479537d2274037587fcd35fd48a26bcb5	仓外单元摘要，不分发
