@@ -7,7 +7,7 @@
 
 ## 复现
 
-从干净源码分别构建两档，未共用编译缓存。`RUSTC` 按目标调用同版编译器，只为 `x86_64-unknown-none` 指明另备的对应 sysroot；若本机已安装两目标直接用 rustc。`H` 指向随附的 `replay/` 宿主复验脚本目录，`T` 是全新私有临时目录的绝对路径。所有盘样本均是局部人工普通文件，不指定设备路径。
+从干净源码分别构建两档，未共用编译缓存。`RUSTC` 按目标调用同版编译器，只为 `x86_64-unknown-none` 指明另备的对应 sysroot；若本机已安装两目标直接用 rustc。`H` 指向本地宿主复验脚本目录（不随此验收记录公开），`T` 是全新私有临时目录的绝对路径。所有盘样本均是局部人工普通文件，不指定设备路径。
 
 ```sh
 make -j2 VERSION=dev REPRODUCIBLE=1 SOURCE_DATE_EPOCH=1798050328 installed-root-programs live-resources installed-root-base
