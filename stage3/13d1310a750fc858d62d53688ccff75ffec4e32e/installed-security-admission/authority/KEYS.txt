@@ -1,0 +1,39 @@
+Preliminary failures, resolved:
+lld-link: error: undefined symbol: core::slice::...::copy_from_slice::len_mismatch_fail
+mrd-installed-root: deployment build does not match this tool
+
+Independent v2 profile switch (installed-root-base only):
+deny bad-value src/resources/resources.mk:29: *** INSTALLED_AUTHORITY must be 0 or 1.  Stop.
+deny missing-guard src/resources/resources.mk:26: *** INSTALLED_AUTHORITY=1 requires EARLY_ELF=1 EARLY_RUN=0 EXT4_PROBE=1 NATIVE_GATE=1 SERVICE_TASKS=1.  Stop.
+deny no-storage src/resources/resources.mk:26: *** INSTALLED_AUTHORITY=1 requires EARLY_ELF=1 EARLY_RUN=0 EXT4_PROBE=1 NATIVE_GATE=1 SERVICE_TASKS=1.  Stop.
+deny wait src/resources/resources.mk:23: *** INSTALLED_AUTHORITY=1 cannot use built-in diagnostic process profiles.  Stop.
+deny clock src/resources/resources.mk:23: *** INSTALLED_AUTHORITY=1 cannot use built-in diagnostic process profiles.  Stop.
+restricted bytes=620032 issuer_symbols=0 sha256=1fbc30af9ad19d578a6995c6a663274197ce573a3bd3d2c8c4b53e8976f55f2d
+ordinary-on bytes=641536 issuer_symbols=7 sha256=478145a9ab0ef8de30b494b28288f88ccf6a2abf8aac6dd4f523b5a76d53dfe7
+restricted-again bytes=620032 issuer_symbols=0 sha256=1fbc30af9ad19d578a6995c6a663274197ce573a3bd3d2c8c4b53e8976f55f2d
+stream-on bytes=645120 issuer_symbols=7 sha256=3cceafd6dfc82ef2091113e1ba69a14a1e2a42922e7c8e550fc7640ad0a0b33e
+default bytes=556032 issuer_symbols=0 sha256=202a76e139fbaf670a7cb6dcaa100cb920ef97631fd3e2857597806eb978ca8d
+return-on bytes=641536 issuer_symbols=7 sha256=478145a9ab0ef8de30b494b28288f88ccf6a2abf8aac6dd4f523b5a76d53dfe7
+
+Host excerpts (GCC + UBSan / A). Simulated HAL, protected-console and credential callbacks; synthetic logind control peer:
+DENY layout=A case=NONE status=4 state=1 tty=0/0 backend=0/0 turns=0 resources=clean
+DENY layout=A case=NO_CRED status=4 state=2 tty=1/1 backend=0/0 turns=0 resources=clean
+DENY layout=A case=RECORD status=4 state=0 tty=0/0 backend=0/0 turns=0 resources=clean
+HOST layout=A case=OK launch=3 bind=1/1 sample=1/1 ready=1/1/1 init_up=1 stop=1/1/1 waits=3 negatives=18 parent=257/0 turns=92 tty=1/1 backend=1/1 events=0 resources=clean
+HOST layout=A case=REGRANT launch=0 bind=0/0 sample=0/0 ready=0/0/0 init_up=0 stop=0/0/0 waits=0 negatives=0 parent=258/0 turns=0 tty=1/1 backend=1/1 events=0 resources=clean
+HOST layout=A case=CRED_BOUND launch=2 bind=1/1 sample=1/1 ready=1/1/0 init_up=0 stop=0/0/0 waits=0 negatives=0 parent=258/0 turns=43 tty=1/1 backend=1/1 events=0 resources=clean
+HOST layout=A case=CRED_LOSS launch=2 bind=1/1 sample=1/0 ready=1/0/0 init_up=0 stop=0/0/0 waits=0 negatives=0 parent=258/0 turns=30 tty=1/1 backend=1/1 events=0 resources=clean
+HOST layout=A case=REVOKE_READY launch=3 bind=1/1 sample=1/1 ready=1/1/1 init_up=1 stop=0/0/0 waits=0 negatives=0 parent=258/0 turns=60 tty=1/1 backend=1/1 events=0 resources=clean
+HOST layout=A case=MEDIA launch=1 bind=1/0 sample=0/0 ready=0/0/0 init_up=0 stop=0/0/0 waits=0 negatives=0 parent=258/0 turns=14 tty=1/1 backend=1/1 events=0 resources=clean
+
+Independent mismatch (Clang / B, one changed process pin per pair of runs):
+DENY layout=B case=MIXED status=4 state=0 tty=0/0 backend=0/0 turns=0 resources=clean
+
+Independent v2 input set:
+program shell mrdsh 16384 c7e1df58599f7c8972e01ae46937c4c7749d937ef453a97a0b42ea9dd874f11a
+program device deviced 7609 924175a5f0ca02eaa6342dd3afb55a0914d1ec5bc34236891bc2a4ad8f7ae724
+program init init 8377 30117a96b6f295aa85109066d0388cb46864f83534bdffec9fee9ccda06838fe
+program login logind 14258 3a462155868b84dfff0376db7fc9d62eb092ab8dcc9646b9643ffad869b5134f
+program mount mountd 7792 8fa932bb25e7f544829ad0a92609139801a8ac540ed25784de08caa625d27eaf
+FIXTURE A 8dbfd4d17878c810d72babf532ba67237abe1e0e25c73a67ffe639f91a009a6f
+FIXTURE B 3952b1363e3cd1eb0043cc87842c5a0ae6e3d98425136bbc0175b0fda6e8cc8b
