@@ -1,0 +1,7 @@
+# 双固件分段：后续挂载读取在采样开始前到期
+
+- 2026-12-27 CST，归属主仓 92ca1df3ca5c62110c02259aabcbc8b4d4882227；实际未合入树 `66cba572fa19e3261fb8862d59e431372a562842`，来自无校验和加速的 `d4c7d16d9b27305cc3992f5f984e546689a318c5`，仅叠加默认关闭的匿名观测（补丁 SHA256 `e134b5c6e962c008abdddc785bff7a2cf05e79eb0ad3a6288369999dd2e94e84`）。启用 `INSTALLED_READY_TRACE=1 INSTALLED_IO_TRACE=1`，复用已有时钟，无新 I/O、重试、截止期或授权变化。各角色仅在已存在的失败收束后输出首个有关异常的阶段与粗桶。宿主开关各 54 项、分类 22 项、尾端回归 32 项通过。
+- 容器独占 QEMU q35 TCG，两种固件各一轮 ready-comparison，离线合成只读盘、无输入。使用 `make VERSION=dev REPRODUCIBLE=1 installed-root-programs live-resources installed-root-base installed-root-tool` 及独立目录 `make VERSION=dev REPRODUCIBLE=1 installed-root-iso` 完整构建封装，脚本和介质哈希预检通过。
+- 两轮均在三服务全部就绪前停止。两个存储服务的首次交换均成功，挂载服务后续 READ 在**第一次 pending** 截止核对失败（`later 52`）。Legacy 的既有入队前核对至首次 pending 观测跨度为至少 100 个 100 Hz tick；UEFI 为 75–99；两轮入队前预算消耗为 1–9 tick。该跨度包括停泊、调度和起始检查，**不是纯 FIFO 等待**。两轮的观察/介质读取/完成复核/返回列均未采到；不能归因为该次读盘慢。现有活动位记录同窗选中了其它控制与新角色借入，不证明其耗时或唯一原因。
+- 关键段（字段 op/cause/spent/queue/sample/io/spin/peak/verify/post）：Legacy `4 1 2 7 0 0 0 0 0 0`；UEFI `4 1 2 6 0 0 0 0 0 0`。两轮 init 均 `reason=257 code=9`。均未获合格画面或结束计数，未登录、未进入 Shell、未存盘，未勾选路线图。
+- 全量日志 SHA256：运行 `42814d2f60fb2dfb3bde94bfd41fabfa24fe6608433d65aeea8fdcaab7c59d92`；Legacy 串口 `a07569e3e91c734b5aaf37a16c768dbf213a6dd2e702269114cc66b2710cceeb`；UEFI 串口 `41b15bdd12afb3b92b42e8bf6503fef7bd7416c5bc1eda22b8dac6f16727bb66`；ISO `b973247a9a4972cc920935322cf5c846640942dedb07ea51a7d2f1f871e1cdc5`。该树不是可发布修复；后续验证应区分先排入的存储请求与新角色借用的处理顺序。
