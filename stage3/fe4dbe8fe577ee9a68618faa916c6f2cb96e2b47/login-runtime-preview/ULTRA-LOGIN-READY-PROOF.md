@@ -1,0 +1,7 @@
+# UEFI 普通登录：名称阶段的就绪证明失效
+
+- 2026-12-27 CST，归属主仓 fe4dbe8fe577ee9a68618faa916c6f2cb96e2b47，实际未合入树 `f0e66f31b03533d61c245682afe4648edb575fca`，基于分块复制候选 `b1a07f3c749c6ee1f6eeb0c602039e599aa80808` 加既有默认关闭匿名登录阶段与读取类别的诊断，补丁 SHA256 `96c67a18eea9bf7a674aec7d855cf9358344c3a98e06e4d1be442c949beaff48`。未改变登录/就绪的核验或期限。
+- Linux 容器；`make -j2 VERSION=dev REPRODUCIBLE=1 SOURCE_DATE_EPOCH=1798050328 installed-root-programs live-resources installed-root-base installed-root-tool`，独立目录 `make -j1 VERSION=dev REPRODUCIBLE=1 SOURCE_DATE_EPOCH=1798050328 installed-root-iso`。哈希校验后独占 q35 TCG UEFI 一轮，离线，合成只读盘。当且仅当三服务就绪并辨认到空白 Name 时执行固定合成输入。未看到 Password，未输入测试口令。仅留请求数与固定阶段枚举，不存输入。
+- 真实 ROOT、三服务 READY、Name 画面出现；发出 7 个合成按键请求后停机。串口只保留 `INSTALLED QA: handoff stage loss-at loss: 1 1 43`、`INSTALLED: init departed; reason=258 code=0; stopped`。代码 43 表示监督器的就绪证明不符或一次性收据未能收取；当前日志不区分二者，不证明哪个服务首先退出，也不同于旧轮的设备读取错误 39。
+- 空白 Name 的 PNG 与 [既有画面](https://github.com/SDCOM-0415/MeridianOS-archive/blob/cbe7f96dffdc42a470069401a86f01c477b4e099/stage3/934a5262b2af7aa987b95911e33f95a2539992c4/login-runtime-preview/UEFI-LOGIN.png) 相同，SHA256 `820c4262c683111d4debfb522f48d05bfc63e4d6467c37c97775e6a6efcaba85`，不重复入仓。未到凭据验证、Shell、写盘计数或重启；不属来宾登录通过，不勾路线图。
+- 全量日志仅留 SHA256：运行 `0a9ff67b30fe9670d1175da3968e6a330b006f3aca51e59e401cb1dccd1ebe1c`；UEFI 串口 `02038da864f3b3a37c7d9512888a7fc0ad50315d640ac95c57e9f409490c04b0`；ISO `f3243e939b40f675ea3e6105e2b9dc7fcbef3f0956bf626e74c6fb6de7242d8e`。
