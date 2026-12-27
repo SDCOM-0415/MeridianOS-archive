@@ -1,0 +1,7 @@
+# 已排队挂载请求的一次性顺序调整
+
+- 2026-12-27 CST，关联主仓 92c3b77dfdeae7ce83eab71e20d504bdaf790f09；实际未合入树 `9356b25bc74f8ab05c359eba926827ddd78d5dac`，由 `547f641408ecae16279c897c83054b87df07edac` 加单独顺序候选，补丁 SHA256 `08b55f6dfd8f043435d8a968928dc6f8f14b0e8e6774903ab3d27ba87c256e7e`，不含排队归因补丁。仅覆盖同一已固定挂载 READ 前先正常轮询较早的设备请求、设备返回 AGAIN 且依赖仍活的一次顺序调整，不改变截止或验证。C 交叉 12/12、FIFO 28/28、撤销与期限边界 28/28，范围见 [宿主对照](ULTRA-CONTROLLED-TURN-HOST.md)。
+- Linux 容器，`make -j2 VERSION=dev REPRODUCIBLE=1 SOURCE_DATE_EPOCH=1798050328 installed-root-programs live-resources installed-root-base installed-root-tool` 构建，独立 `make -j1 VERSION=dev REPRODUCIBLE=1 SOURCE_DATE_EPOCH=1798050328 installed-root-iso` 封装。核验后独占 q35 TCG，离线合成只读盘，Legacy/UEFI 各一轮 ready-comparison，无键盘输入。
+- **Legacy：**mount 首轮 READY，deviced 首轮 READ 完成，首次 READY SEND 到第二检查时已超时（`81 81 82 53`；分段 `3 1 5 3 5 5 2 2 2 0`）。init `reason=257 code=9`，失败发生在候选登录创建票据之前。
+- **UEFI：**一次从真实根、三个服务 READY 到空白登录提示，磁盘 QMP 零写和零 FLUSH，合成盘前后 SHA256 `2a00a0b6e29bdb6c33e04cb6d9538a6709535e4aae7979e5c8523fe89a26efb3` 相同；空白提示图与以往 PNG SHA256 `820c4262c683111d4debfb522f48d05bfc63e4d6467c37c97775e6a6efcaba85` 一致不重复存档。并未证明这轮进入了候选特定分支或该分支解决所有超时。
+- 不属于双固件或普通登录、Shell、持久写入验收，未合入该候选。全量日志 SHA256：运行 `ce0ff6c5ec4b3e51b66d5b075f2d512468e0e3871ce483df62e2258478b4a1e5`；Legacy 串口 `1d3f1d2e183677561010217da650d7618ce8bde5d035c92da1d04cd08a8c549c`；UEFI 串口 `8660a3d7883aa5283db2537621ada24f9d89b6e6a8e86e0c88ed55c0612848e5`；ISO `15bd8f39046c358ad7c0b5da267e5e6497958670a92cee6f4bbcd1bf8a162c1c`。
