@@ -1,0 +1,8 @@
+# 部署 Virtio 分块复制：双固件来宾对照
+
+- 2026-12-27（北京时间），主仓归属 fe4dbe8fe577ee9a68618faa916c6f2cb96e2b47。实际未合入候选树 `b1a07f3c749c6ee1f6eeb0c602039e599aa80808`，从 `69941e4c409d5edd23b6747d1e7c30d99108eafe` 加部署 Virtio 分块复制（SHA256 `09da4574e671e6bdab7f074a6335bd3c2d6fa184710fdaf9d49819d6aec01539`）。保留原复制点、DMA 归还、权限和期限；普通/Live 目标代码不变。
+- GCC UBSan / Clang、原/新、诊断开关各档，正常 5,696 次、失效或拒绝 384 次，事件轨迹一致；额外 4,096 对偏移逐字节相同。目标反汇编为标量复制，无向量。宿主报告 SHA256 `dcd538d78b96267ac50a118bd7ac467318f119cb171d1fc5af215c804aeea09d`。真实来宾的可见读请求跨度包含别的开销，不能将其归因于复制。
+- Linux 隔离容器，固定工具，`make -j2 VERSION=dev REPRODUCIBLE=1 SOURCE_DATE_EPOCH=1798050328 installed-root-programs live-resources installed-root-base installed-root-tool` 和独立 `make -j1 VERSION=dev REPRODUCIBLE=1 SOURCE_DATE_EPOCH=1798050328 installed-root-iso`；哈希预检后，独占 q35 TCG、Legacy 和 UEFI 各一轮、离线合成只读盘，无输入。
+- **Legacy 未通过。** 两项存储服务首轮 READY，mount 后续读取在开始前已用掉较多预算，读后最终采样到限（`4 2 2 6 3 3 2 2 2 3`；init `reason=257 code=9`）。
+- **UEFI 一轮从真实 ROOT 到登录提示**；三个服务全 READY，设备零写、零 FLUSH，合成盘前后哈希均为 `f0d9408b817d56b094bb2d56d13ff110f457f42f05cd3a28938e9371ca066a38`。本轮空白登录 PNG 与[既有画面](https://github.com/SDCOM-0415/MeridianOS-archive/blob/cbe7f96dffdc42a470069401a86f01c477b4e099/stage3/934a5262b2af7aa987b95911e33f95a2539992c4/login-runtime-preview/UEFI-LOGIN.png) SHA256 `820c4262c683111d4debfb522f48d05bfc63e4d6467c37c97775e6a6efcaba85` 一致，不重复上传；Legacy 无合格截图。
+- 单次成功不证明优化改善了稳定性。未测试凭据、Shell、前台进程、持久保存，也未把候选作为启动修复合入。日志 SHA256：运行 `d937ab419289679148d963b69fd9bff924d906428c7483df04cd7d0093f6ee5c`；Legacy 串口 `9b028848217b213948c3d01375d4c29fdd12b9a08ab0e61b8be48095fb3a6afa`；UEFI 串口 `8660a3d7883aa5283db2537621ada24f9d89b6e6a8e86e0c88ed55c0612848e5`；ISO `465ac1a966dd47a05a0488f6c276ef77955cdf09cb6dc306d86adae573bcac34`。
