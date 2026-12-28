@@ -1,0 +1,26 @@
+gcc flag=0 PASS: footer compiled out
+gcc flag=1 PASS: 13 storage module footer cases, no control entry
+clang flag=0 PASS: footer compiled out
+clang flag=1 PASS: 13 storage module footer cases, no control entry
+legacy: frame storage-module.png at request +0.201s (after Enter request returned)
+legacy: PASS 'pci tree' ['pci tree', '00:00.0 8086:29c0 parent=root depth=0', '00:01.0 1234:1111 parent=root depth=0', '00:1f.0 8086:2918 parent=root depth=0', '00:1f.2 8086:2922 parent=root depth=0 BAR5 MMIO=[0xfebf1000,0xfebf2000)', '00:1f.3 8086:2930 parent=root depth=0', 'PCI functions=5', 'storage-module: pinned refs=0 dependants=2']
+legacy: guest shutdown and QEMU exited
+legacy: QEMU exited, COM1 6ca009e1076ed01da25d8b0adea292286f7baee50d315579cbc963a8bc4480d8, COM2 7ca38a56a3c99cff2f1b440c7b96c80b39e87045c16b2be4a76b3aa9376e5e81
+uefi: frame storage-module.png at request +0.202s (after Enter request returned)
+uefi: PASS 'pci tree' ['pci tree', '00:00.0 8086:29c0 parent=root depth=0', '00:01.0 1234:1111 parent=root depth=0', '00:1f.0 8086:2918 parent=root depth=0', '00:1f.2 8086:2922 parent=root depth=0 BAR5 MMIO=[0x81010000,0x81011000)', '00:1f.3 8086:2930 parent=root depth=0', 'PCI functions=5', 'storage-module: pinned refs=0 dependants=2']
+uefi: guest shutdown and QEMU exited
+uefi: QEMU exited, COM1 e227005962f3ba6a7368b4b33ac860242c9444bb799e65eae512b09e00a61c45, COM2 f2036654ed62f57d5cb21c4fcb3ddc4ea05dbdf294aafcc474012f8d4feeeebb
+build/test-surface
+build/test-boot-map
+build/test-tty
+build/test-console
+build/test-shell
+Ran 23 tests in 0.388s
+OK
+
+Original full log SHA-256:
+4fea6251b2ceba6761d12fb2516eef31b3cdfb2866320fa558adc14d8492b623  host.log
+f4cb4fa31f3db59c4ee24ad7f80d24560af0385255c2330a2576c2c9eabe82f9  diag-build.log
+bd66ad208505423f66419e275d83fd8a579f88c31ad93e5659dc002a98608826  guest/run.log
+8e4a2ac846f4c6d230db0dd7c2e12357b440b88a32d4a1c6b6389f35bb83be53  base-off.i
+8e4a2ac846f4c6d230db0dd7c2e12357b440b88a32d4a1c6b6389f35bb83be53  next-off.i
