@@ -1,0 +1,21 @@
+PASS: host trace transitions only
+PASS: host trace transitions only
+PASS: host trace transitions only
+PASS: host trace transitions only
+PASS: host trace transitions only
+PASS: host trace transitions only
+
+Static PE templates, .mrdroot zero (256 B logical / 512 B raw):
+ 654848 src/build/installed-root/kernel.base
+ 654336 legacytrace/build/installed-root/kernel.base
+ 654336 baselegacy/build/installed-root/kernel.base
+1963520 total
+a800aa9346af2677ad0c2fb8ca87318b0699a662cf19c36e15adac60e314dbff  src/build/installed-root/kernel.base
+aa73356cfe95567b182d1356b0fd257f56e901db2b8c34feda70e62261adc34d  legacytrace/build/installed-root/kernel.base
+aa73356cfe95567b182d1356b0fd257f56e901db2b8c34feda70e62261adc34d  baselegacy/build/installed-root/kernel.base
+
+Original full logs SHA256:
+60682d546cbd664b1ba801e59f8212daba56a979e11f73eb903b3726905225ba  host.log
+644a391ffb0bbff23c9a001a30599a4a2257ffe2b1845ccaec039f5ddcf97893  linked-baseoff.log
+45f78d44d252f18a7b09b733dc81c3ad52f252ff06164183741e926193fde36e  linked-off.log
+ee0f3be4909aaf7bc634800c5c51271adc2939b8922813e0a402c0a568611746  linked-on.log
