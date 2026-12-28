@@ -1,0 +1,39 @@
+gcc INFO=0 AHCI=0 PASS host endpoint fixture
+gcc INFO=1 AHCI=0 PASS host endpoint fixture
+gcc INFO=1 AHCI=1 PASS host endpoint fixture
+clang INFO=0 AHCI=0 PASS host endpoint fixture
+clang INFO=1 AHCI=0 PASS host endpoint fixture
+clang INFO=1 AHCI=1 PASS host endpoint fixture
+legacy: frame disk-endpoint.png at request +0.201s (after Enter request returned)
+legacy: PASS 'disk info 1' ['disk info 1', 'Disk 1 [boot cache; not rechecked] Virtio legacy PCI 02:00.0 parent=01:00.0', 'Source: legacy Virtio configuration; capacity bytes=67108864', 'Driver request bytes=512; logical bytes=unknown; physical bytes=unknown', 'FLUSH=no; media read-only=yes; boot state=read-only', '4Kn not verified; install/change authorization not evaluated.']
+legacy: guest shutdown and QEMU exited
+legacy: QEMU exited, COM1 c29268d6c4c51c9d69b35fa949d2a31248c4c742e6657722cad24b954d1039e9, COM2 7ca38a56a3c99cff2f1b440c7b96c80b39e87045c16b2be4a76b3aa9376e5e81
+uefi: frame disk-endpoint.png at request +0.201s (after Enter request returned)
+uefi: PASS 'disk info 1' ['disk info 1', 'Disk 1 [boot cache; not rechecked] Virtio legacy PCI 02:00.0 parent=01:00.0', 'Source: legacy Virtio configuration; capacity bytes=67108864', 'Driver request bytes=512; logical bytes=unknown; physical bytes=unknown', 'FLUSH=no; media read-only=yes; boot state=read-only', '4Kn not verified; install/change authorization not evaluated.']
+uefi: guest shutdown and QEMU exited
+uefi: QEMU exited, COM1 7f5e0a60b338e030f4314320ecf30e9d9af6ff36679706acce6ca1fb13e1b11a, COM2 f2036654ed62f57d5cb21c4fcb3ddc4ea05dbdf294aafcc474012f8d4feeeebb
+
+Both builds:
+off-build.log
+build/test-surface
+build/test-boot-map
+build/test-tty
+build/test-console
+build/test-shell
+Ran 23 tests in 13.079s
+OK
+on-build.log
+build/test-surface
+build/test-boot-map
+build/test-tty
+build/test-console
+build/test-shell
+Ran 23 tests in 0.134s
+OK
+
+Original full log SHA256:
+1a6a2f9ea73131cd3e710094311bb99c79bbdd721cc5889e285f0ba731db997b  host.log
+e0601c2e1a71ecd2fcfba297803da1ccc1e40d3d32dbf8e8cf19dae62dc784d1  off-build.log
+bbb1be1a199ef24fad6d35e4a43ae14c0ece665a18285e98cb352d4ed97331a0  on-build.log
+a10dba284b818e7df0cefab816c5d74dc0b27e9caa457d80f1a37651b579f3d6  pe-compare.log
+430d8f4edd38deac87d9bd45942d52f6e05da50f69cee642a1f46f27816841ab  guest/run.log
