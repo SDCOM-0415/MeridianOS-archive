@@ -1,0 +1,40 @@
+﻿bios
+commands 40 40 missing set()
+PASS ('boot', [])
+PASS ('system', [])
+PASS ('resources', [])
+PASS ('files', [])
+PASS ('terminal', [])
+PASS ('negative', [])
+PASS ('power', [])
+PASS live hash
+PASS v2 install
+PASS v2 readback
+PASS v3 install
+PASS v3 readback
+PASS upgrade
+PASS same version
+PASS memory
+PASS boundary
+cycles 84
+PASS exception
+efi
+commands 40 40 missing set()
+PASS ('boot', [])
+PASS ('system', [])
+PASS ('resources', [])
+PASS ('files', [])
+PASS ('terminal', [])
+PASS ('negative', [])
+PASS ('power', [])
+PASS live hash
+PASS v2 install
+PASS v2 readback
+PASS v3 install
+PASS v3 readback
+PASS upgrade
+PASS same version
+PASS memory
+PASS boundary
+cycles 98
+PASS exception

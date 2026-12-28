@@ -1,0 +1,13 @@
+2026-12-28 Windows VMware Workstation 17.6.4, WHP
+bios-live / efi-live: first reader blocked on synchronous pipe read. Stopped the two disposable guests. EFI minimal PCI topology also reported AHCI: MMIO window rejected. Added PCI bridges matching reference machine and switched to PeekNamedPipe polling for live2.
+bios-live2 / efi-live2: 256 MiB flat disk SHA256 before and after a6d72ac7690f53be6ae46ba88506bd97302a093f7108472bd9efc3cefda06484.
+stress setup: FileExistsError [WinError 183] on both firmware paths twice. No guest test in those attempts. Changed to separate fresh disk and soak3 directories.
+bios-soak3: cycles 84 seconds 182.08
+efi-soak3: cycles 98 seconds 181.08
+bios-manage: AssertionError waiting for '256 MiB' immediately after disk; adjusted to wait on serial response.
+efi-manage: TimeoutError after 60s at Checking for a blank disk.
+bios-manage2 / efi-manage2: TimeoutError after 300s waiting for Partition created. Last line Checking for a blank disk. Larger disks take longer.
+efi-fault: TimeoutError waiting for [VT1] at 65s, empty serial log.
+efi-fault2: vmrun start timed out after 90s before guest log.
+efi-fault3: guest reached TTY, vector 6 and PANIC recorded on COM2.
+VMware ignored unrecognized EFI bootOrder strings cdrom and hdd. Actual media verified by boot log, disk-only VMs had no optical drive.

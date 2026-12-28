@@ -1,0 +1,499 @@
+UEFI: booting x86-64
+Meridian OS | x86-64 | v0.2.3
+UEFI: ExitBootServices complete
+GOP 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=5091328 stack_bytes=65536 descriptor_bytes=24
+UEFI memory map entries=33
+MM: kernel PE split WP=1 NX=1
+MM: 2 MiB identity leaves=490 PE splits=1
+MM: self-test passed
+MEM total_pages=252514 free_pages=252494 cr3=0x0000000000100000
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+APIC: no compatible MADT; using PIC
+IRQ v1: PIC PIT=32 PS/2=33
+PS/2 keyboard ready
+PCI functions=40
+PCIe: unsupported host; legacy config only
+EARLY: ELF mapped and released; not run
+EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+DMA v1: AHCI port=0 64-bit coherent direct; no IOMMU isolation
+AHCI: SATA port=0 model=VMware Virtual SATA Hard Drive sectors=262144 DMA28 single-sector flush
+AHCI: sd0 unmarked candidate 128 MiB
+RNG v1: unseeded (no trusted source)
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> write ram volatile
+TTY1 OS:/> disk
+[2J[HMeridian OS | disk
+
+Select a disk
+
+> 1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: None
+
+> Create partition (62 MiB)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Create a primary partition in the first free MBR slot.
+This will write a new partition table.
+
+> Back
+  Create partition (62 MiB)
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Create a primary partition in the first free MBR slot.
+This will write a new partition table.
+
+  Back
+> Create partition (62 MiB)
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Checking for a blank disk. Larger disks take longer.
+[2J[HMeridian OS | disk
+
+Partition created.
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0xda - Unformatted
+  Create partition (62 MiB)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HTTY1 OS:/> disk
+[2J[HMeridian OS | disk
+
+Select a disk
+
+> 1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0xda - Unformatted
+  Create partition (62 MiB)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0xda - Unformatted
+
+> Format as FAT32
+  Delete partition
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0xda - Unformatted
+LBA 2048 + 126976   [1/2]
+All data on this partition will be lost.
+
+> Back
+  Continue: Format as FAT32
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0xda - Unformatted
+LBA 2048 + 126976   [1/2]
+All data on this partition will be lost.
+
+  Back
+> Continue: Format as FAT32
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0xda - Unformatted
+LBA 2048 + 126976   [2/2]
+All data on this partition will be lost.
+
+> Back
+  Format as FAT32
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0xda - Unformatted
+LBA 2048 + 126976   [2/2]
+All data on this partition will be lost.
+
+  Back
+> Format as FAT32
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Working...
+[2J[HMeridian OS | disk
+
+Partition formatted.
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0x0c - FAT32
+  Create partition (62 MiB)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HTTY1 OS:/> disk
+[2J[HMeridian OS | disk
+
+Select a disk
+
+> 1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0x0c - FAT32
+  Create partition (62 MiB)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32
+
+Switches / for all terminals. RAM files are kept in memory.
+On a mounted volume, file changes are saved to disk.
+> Mount
+  Format as FAT32
+  Delete partition
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Working...
+[2J[HMeridian OS | disk
+
+Partition mounted at /.
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0x0c - FAT32 [mounted /]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HTTY1 OS:/> df
+FAT32 DATA /  1 reachable clusters (256 max), 1024 bytes/file
+TTY1 OS:/> ls
+(empty)
+TTY1 OS:/> write hello.txt durable
+TTY1 OS:/> cat hello.txt
+durable
+TTY1 OS:/> disk
+[2J[HMeridian OS | disk
+
+Select a disk
+
+> 1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0x0c - FAT32 [mounted /]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32 [mounted /]
+
+Switches / for all terminals. RAM files are kept in memory.
+> Unmount
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Working...
+[2J[HMeridian OS | disk
+
+Partition unmounted.
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0x0c - FAT32
+  Create partition (62 MiB)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HTTY1 OS:/> df
+RAMFS /  1/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> cat ram
+volatile
+TTY1 OS:/> disk
+[2J[HMeridian OS | disk
+
+Select a disk
+
+> 1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0x0c - FAT32
+  Create partition (62 MiB)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32
+
+Switches / for all terminals. RAM files are kept in memory.
+On a mounted volume, file changes are saved to disk.
+> Mount
+  Format as FAT32
+  Delete partition
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Working...
+[2J[HMeridian OS | disk
+
+Partition mounted at /.
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0x0c - FAT32 [mounted /]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HTTY1 OS:/> cat hello.txt
+durable
+TTY1 OS:/> disk
+[2J[HMeridian OS | disk
+
+Select a disk
+
+> 1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0x0c - FAT32 [mounted /]
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32 [mounted /]
+
+Switches / for all terminals. RAM files are kept in memory.
+> Unmount
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Working...
+[2J[HMeridian OS | disk
+
+Partition unmounted.
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0x0c - FAT32
+  Create partition (62 MiB)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HTTY1 OS:/> disk
+[2J[HMeridian OS | disk
+
+Select a disk
+
+> 1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+  Exit
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> sd0p1 - 62 MiB - 0x0c - FAT32
+  Create partition (62 MiB)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32
+
+Switches / for all terminals. RAM files are kept in memory.
+On a mounted volume, file changes are saved to disk.
+> Mount
+  Format as FAT32
+  Delete partition
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32
+
+Switches / for all terminals. RAM files are kept in memory.
+On a mounted volume, file changes are saved to disk.
+  Mount
+> Format as FAT32
+  Delete partition
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32
+
+Switches / for all terminals. RAM files are kept in memory.
+On a mounted volume, file changes are saved to disk.
+  Mount
+  Format as FAT32
+> Delete partition
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32
+LBA 2048 + 126976   [1/2]
+All data on this partition will be lost.
+
+> Back
+  Continue: Delete partition
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32
+LBA 2048 + 126976   [1/2]
+All data on this partition will be lost.
+
+  Back
+> Continue: Delete partition
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32
+LBA 2048 + 126976   [2/2]
+All data on this partition will be lost.
+
+> Back
+  Delete partition
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HMeridian OS | disk
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+sd0p1 - 62 MiB - 0x0c - FAT32
+LBA 2048 + 126976   [2/2]
+All data on this partition will be lost.
+
+  Back
+> Delete partition
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+Working...
+[2J[HMeridian OS | disk
+
+Partition deleted.
+
+1) sd0 - 128 MiB - SATA (AHCI) p0 VMware Virtual SATA Hard Drive [PCI 02:02.0]
+
+Partitions: MBR
+
+> Create partition (62 MiB)
+  Back
+
+Up/Down: move   Enter: select   Esc: back   Ctrl+C: cancel
+[2J[HTTY1 OS:/> shutdown
+Shutting down...

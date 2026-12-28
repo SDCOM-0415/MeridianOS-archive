@@ -1,0 +1,1259 @@
+Meridian OS: BIOS stage 2 (El Torito CD)
+BIOS: kernel read, E820 and VBE ready
+BIOS: booting x86-64
+Meridian OS | x86-64 | v0.2.3
+BIOS: long mode handoff complete
+VBE 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=5091328 stack_bytes=65536 descriptor_bytes=24
+BIOS memory map entries=13
+MM: kernel PE split WP=1 NX=1
+MM: 2 MiB identity leaves=2044 PE splits=1
+MM: self-test passed
+MEM total_pages=1047045 free_pages=1047028 cr3=0x0000000000100000
+MM: high pages self-test passed; pages=262144
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+APIC: no compatible MADT; using PIC
+IRQ v1: PIC PIT=32 PS/2=33
+PS/2 keyboard ready
+PCI functions=40
+PCIe: unsupported host; legacy config only
+EARLY: ELF mapped and released; not run
+EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+DMA v1: AHCI port=0 64-bit coherent direct; no IOMMU isolation
+AHCI: SATA port=0 model=VMware Virtual SATA Hard Drive sectors=524288 DMA28 single-sector flush
+AHCI: sd0 unmarked candidate 256 MiB
+RNG v1: unseeded (no trusted source)
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> free
+KiB total=4188180 used=604 free=4187576
+TTY1 OS:/> threads
+THREAD console id=1 state=running runs=123
+THREAD idle id=2 state=ready runs=122
+SCHED cooperative reclaimed=0
+TTY1 OS:/> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS:/> ticks
+TICKS 194
+TTY1 OS:/> touch f0
+File created in RAM.
+TTY1 OS:/> touch f1
+File created in RAM.
+TTY1 OS:/> touch f2
+File created in RAM.
+TTY1 OS:/> touch f3
+File created in RAM.
+TTY1 OS:/> touch f4
+File created in RAM.
+TTY1 OS:/> touch f5
+File created in RAM.
+TTY1 OS:/> touch f6
+File created in RAM.
+TTY1 OS:/> touch f7
+File created in RAM.
+TTY1 OS:/> touch f8
+File created in RAM.
+TTY1 OS:/> touch f9
+File created in RAM.
+TTY1 OS:/> touch f10
+File created in RAM.
+TTY1 OS:/> touch f11
+File created in RAM.
+TTY1 OS:/> touch f12
+File created in RAM.
+TTY1 OS:/> touch f13
+File created in RAM.
+TTY1 OS:/> touch f14
+File created in RAM.
+TTY1 OS:/> touch f15
+File created in RAM.
+TTY1 OS:/> touch f16
+File created in RAM.
+TTY1 OS:/> touch f17
+File created in RAM.
+TTY1 OS:/> touch f18
+File created in RAM.
+TTY1 OS:/> touch f19
+File created in RAM.
+TTY1 OS:/> touch f20
+File created in RAM.
+TTY1 OS:/> touch f21
+File created in RAM.
+TTY1 OS:/> touch f22
+File created in RAM.
+TTY1 OS:/> touch f23
+File created in RAM.
+TTY1 OS:/> touch f24
+File created in RAM.
+TTY1 OS:/> touch f25
+File created in RAM.
+TTY1 OS:/> touch f26
+File created in RAM.
+TTY1 OS:/> touch f27
+File created in RAM.
+TTY1 OS:/> touch f28
+File created in RAM.
+TTY1 OS:/> touch f29
+File created in RAM.
+TTY1 OS:/> touch f30
+File created in RAM.
+TTY1 OS:/> touch f31
+File created in RAM.
+TTY1 OS:/> touch f32
+RAMFS full.
+TTY1 OS:/> df
+RAMFS /  32/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> ls
+f0
+f1
+f2
+f3
+f4
+f5
+f6
+f7
+f8
+f9
+f10
+f11
+f12
+f13
+f14
+f15
+f16
+f17
+f18
+f19
+f20
+f21
+f22
+f23
+f24
+f25
+f26
+f27
+f28
+f29
+f30
+f31
+TTY1 OS:/> rm -f f*
+TTY1 OS:/> df
+RAMFS /  0/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Input too long. Line discarded.
+TTY1 OS:/> version
+Meridian OS v0.2.3 (TTY ABI v1)
+TTY1 OS:/> echo a0
+[VT2]
+TTY2 OS:/> echo b0
+b0
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a0
+a0
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a1
+[VT2]
+TTY2 OS:/> echo b1
+b1
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a1
+a1
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a2
+[VT2]
+TTY2 OS:/> echo b2
+b2
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a2
+a2
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a3
+[VT2]
+TTY2 OS:/> echo b3
+b3
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a3
+a3
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a4
+[VT2]
+TTY2 OS:/> echo b4
+b4
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a4
+a4
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a5
+[VT2]
+TTY2 OS:/> echo b5
+b5
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a5
+a5
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a6
+[VT2]
+TTY2 OS:/> echo b6
+b6
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a6
+a6
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a7
+[VT2]
+TTY2 OS:/> echo b7
+b7
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a7
+a7
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a8
+[VT2]
+TTY2 OS:/> echo b8
+b8
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a8
+a8
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a9
+[VT2]
+TTY2 OS:/> echo b9
+b9
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a9
+a9
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a10
+[VT2]
+TTY2 OS:/> echo b10
+b10
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a10
+a10
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a11
+[VT2]
+TTY2 OS:/> echo b11
+b11
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a11
+a11
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a12
+[VT2]
+TTY2 OS:/> echo b12
+b12
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a12
+a12
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a13
+[VT2]
+TTY2 OS:/> echo b13
+b13
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a13
+a13
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a14
+[VT2]
+TTY2 OS:/> echo b14
+b14
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a14
+a14
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a15
+[VT2]
+TTY2 OS:/> echo b15
+b15
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a15
+a15
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a16
+[VT2]
+TTY2 OS:/> echo b16
+b16
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a16
+a16
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a17
+[VT2]
+TTY2 OS:/> echo b17
+b17
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a17
+a17
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a18
+[VT2]
+TTY2 OS:/> echo b18
+b18
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a18
+a18
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a19
+[VT2]
+TTY2 OS:/> echo b19
+b19
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a19
+a19
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a20
+[VT2]
+TTY2 OS:/> echo b20
+b20
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a20
+a20
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a21
+[VT2]
+TTY2 OS:/> echo b21
+b21
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a21
+a21
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a22
+[VT2]
+TTY2 OS:/> echo b22
+b22
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a22
+a22
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a23
+[VT2]
+TTY2 OS:/> echo b23
+b23
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a23
+a23
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a24
+[VT2]
+TTY2 OS:/> echo b24
+b24
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a24
+a24
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a25
+[VT2]
+TTY2 OS:/> echo b25
+b25
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a25
+a25
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a26
+[VT2]
+TTY2 OS:/> echo b26
+b26
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a26
+a26
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a27
+[VT2]
+TTY2 OS:/> echo b27
+b27
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a27
+a27
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a28
+[VT2]
+TTY2 OS:/> echo b28
+b28
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a28
+a28
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a29
+[VT2]
+TTY2 OS:/> echo b29
+b29
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a29
+a29
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a30
+[VT2]
+TTY2 OS:/> echo b30
+b30
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a30
+a30
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a31
+[VT2]
+TTY2 OS:/> echo b31
+b31
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a31
+a31
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a32
+[VT2]
+TTY2 OS:/> echo b32
+b32
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a32
+a32
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a33
+[VT2]
+TTY2 OS:/> echo b33
+b33
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a33
+a33
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a34
+[VT2]
+TTY2 OS:/> echo b34
+b34
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a34
+a34
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a35
+[VT2]
+TTY2 OS:/> echo b35
+b35
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a35
+a35
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a36
+[VT2]
+TTY2 OS:/> echo b36
+b36
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a36
+a36
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a37
+[VT2]
+TTY2 OS:/> echo b37
+b37
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a37
+a37
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a38
+[VT2]
+TTY2 OS:/> echo b38
+b38
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a38
+a38
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a39
+[VT2]
+TTY2 OS:/> echo b39
+b39
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a39
+a39
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a40
+[VT2]
+TTY2 OS:/> echo b40
+b40
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a40
+a40
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a41
+[VT2]
+TTY2 OS:/> echo b41
+b41
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a41
+a41
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a42
+[VT2]
+TTY2 OS:/> echo b42
+b42
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a42
+a42
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a43
+[VT2]
+TTY2 OS:/> echo b43
+b43
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a43
+a43
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a44
+[VT2]
+TTY2 OS:/> echo b44
+b44
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a44
+a44
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a45
+[VT2]
+TTY2 OS:/> echo b45
+b45
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a45
+a45
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a46
+[VT2]
+TTY2 OS:/> echo b46
+b46
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a46
+a46
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a47
+[VT2]
+TTY2 OS:/> echo b47
+b47
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a47
+a47
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a48
+[VT2]
+TTY2 OS:/> echo b48
+b48
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a48
+a48
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a49
+[VT2]
+TTY2 OS:/> echo b49
+b49
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a49
+a49
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a50
+[VT2]
+TTY2 OS:/> echo b50
+b50
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a50
+a50
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a51
+[VT2]
+TTY2 OS:/> echo b51
+b51
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a51
+a51
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a52
+[VT2]
+TTY2 OS:/> echo b52
+b52
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a52
+a52
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a53
+[VT2]
+TTY2 OS:/> echo b53
+b53
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a53
+a53
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a54
+[VT2]
+TTY2 OS:/> echo b54
+b54
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a54
+a54
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a55
+[VT2]
+TTY2 OS:/> echo b55
+b55
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a55
+a55
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a56
+[VT2]
+TTY2 OS:/> echo b56
+b56
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a56
+a56
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a57
+[VT2]
+TTY2 OS:/> echo b57
+b57
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a57
+a57
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a58
+[VT2]
+TTY2 OS:/> echo b58
+b58
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a58
+a58
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a59
+[VT2]
+TTY2 OS:/> echo b59
+b59
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a59
+a59
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a60
+[VT2]
+TTY2 OS:/> echo b60
+b60
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a60
+a60
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a61
+[VT2]
+TTY2 OS:/> echo b61
+b61
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a61
+a61
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a62
+[VT2]
+TTY2 OS:/> echo b62
+b62
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a62
+a62
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a63
+[VT2]
+TTY2 OS:/> echo b63
+b63
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a63
+a63
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a64
+[VT2]
+TTY2 OS:/> echo b64
+b64
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a64
+a64
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a65
+[VT2]
+TTY2 OS:/> echo b65
+b65
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a65
+a65
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a66
+[VT2]
+TTY2 OS:/> echo b66
+b66
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a66
+a66
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a67
+[VT2]
+TTY2 OS:/> echo b67
+b67
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a67
+a67
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a68
+[VT2]
+TTY2 OS:/> echo b68
+b68
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a68
+a68
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a69
+[VT2]
+TTY2 OS:/> echo b69
+b69
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a69
+a69
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a70
+[VT2]
+TTY2 OS:/> echo b70
+b70
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a70
+a70
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a71
+[VT2]
+TTY2 OS:/> echo b71
+b71
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a71
+a71
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a72
+[VT2]
+TTY2 OS:/> echo b72
+b72
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a72
+a72
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a73
+[VT2]
+TTY2 OS:/> echo b73
+b73
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a73
+a73
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a74
+[VT2]
+TTY2 OS:/> echo b74
+b74
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a74
+a74
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a75
+[VT2]
+TTY2 OS:/> echo b75
+b75
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a75
+a75
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a76
+[VT2]
+TTY2 OS:/> echo b76
+b76
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a76
+a76
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a77
+[VT2]
+TTY2 OS:/> echo b77
+b77
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a77
+a77
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a78
+[VT2]
+TTY2 OS:/> echo b78
+b78
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a78
+a78
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a79
+[VT2]
+TTY2 OS:/> echo b79
+b79
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a79
+a79
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a80
+[VT2]
+TTY2 OS:/> echo b80
+b80
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a80
+a80
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a81
+[VT2]
+TTY2 OS:/> echo b81
+b81
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a81
+a81
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a82
+[VT2]
+TTY2 OS:/> echo b82
+b82
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a82
+a82
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> echo a83
+[VT2]
+TTY2 OS:/> echo b83
+b83
+TTY2 OS:/> 
+[VT1]
+TTY1 OS:/> echo a83
+a83
+TTY1 OS:/> raw
+RAW ready: type one byte
+RAW byte=0x5a
+TTY1 OS:/> cancel^C
+Interrupted
+TTY1 OS:/> free
+KiB total=4188180 used=604 free=4187576
+TTY1 OS:/> threads
+THREAD console id=1 state=running runs=14928
+THREAD idle id=2 state=ready runs=14926
+SCHED cooperative reclaimed=2
+TTY1 OS:/> sched
+SCHED trace=ABABAB reclaimed=2 idle=1 ticks=2
+SCHED demo PASS
+TTY1 OS:/> ticks
+TICKS 20791
+TTY1 OS:/> version
+Meridian OS v0.2.3 (TTY ABI v1)
+TTY1 OS:/> shutdown
+Shutting down...

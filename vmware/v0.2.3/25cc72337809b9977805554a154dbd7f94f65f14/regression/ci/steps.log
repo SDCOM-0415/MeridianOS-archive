@@ -1,0 +1,9 @@
+x86-64	Compile and test software surfaces	2026-12-28T15:18:43.4364054Z build/test-surface
+x86-64	Compile and test software surfaces	2026-12-28T15:18:43.4368305Z build/test-boot-map
+x86-64	Compile and test software surfaces	2026-12-28T15:18:43.4373637Z build/test-tty
+x86-64	Compile and test software surfaces	2026-12-28T15:18:43.4378549Z build/test-console
+x86-64	Compile and test software surfaces	2026-12-28T15:18:43.4384925Z build/test-shell
+x86-64	Compile and test software surfaces	2026-12-28T15:18:43.6016721Z Ran 23 tests in 0.055s
+x86-64	Compile and test software surfaces	2026-12-28T15:18:43.6016906Z OK
+x86-64	Boot UEFI and Legacy BIOS under QEMU	2026-12-28T15:18:52.2436753Z PASS: UEFI/cold boot/reset, 1280x800 GOP console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic
+x86-64	Boot UEFI and Legacy BIOS under QEMU	2026-12-28T15:18:58.5751694Z PASS: BIOS/cold boot/reset, 1024x768 VBE console, page/heap checks, PCI, PS/2 key input, PIT interrupts, thread scheduling, virtio read/write/restore, TTY directory isolation and exact screen restoration, serial I/O, echo, Ctrl+C, raw, isolated #UD panic

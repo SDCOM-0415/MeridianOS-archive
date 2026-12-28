@@ -1,0 +1,52 @@
+UEFI: booting x86-64
+Meridian OS | x86-64 | v0.2.3
+UEFI: ExitBootServices complete
+GOP 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=3502080 stack_bytes=65536 descriptor_bytes=24
+UEFI memory map entries=36
+MM: kernel PE split WP=1 NX=1
+MM: 2 MiB identity leaves=2024 PE splits=1
+MM: self-test passed
+MEM total_pages=1038256 free_pages=1038233 cr3=0x0000000000100000
+MM: high pages self-test passed; pages=262144
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+APIC: no compatible MADT; using PIC
+IRQ v1: PIC PIT=32 PS/2=33
+PS/2 keyboard ready
+PCI functions=40
+PCIe: unsupported host; legacy config only
+EARLY: ELF mapped and released; not run
+EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+DMA v1: AHCI port=0 64-bit coherent direct; no IOMMU isolation
+AHCI: SATA port=0 model=VMware Virtual SATA Hard Drive sectors=524288 DMA28 single-sector flush
+AHCI: sd0 installed 256 MiB
+RNG v1: unseeded (no trusted source)
+
+[VT1]
+Meridian OS | TTY1
+切换终端: Alt+F1/F2 或串口 Ctrl+] 后按 1/2。
+输入 help 查看命令。
+文件: FAT32 DATA（重启保留）。
+TTY1 OS:/> version
+Meridian OS v0.2.3 (TTY ABI v1)
+TTY1 OS:/> lang
+当前语言: zh-CN (简体中文)。可选: en, zh-CN, zh-TW。
+TTY1 OS:/> lang en
+Language: en (English), saved.
+TTY1 OS:/> df
+FAT32 DATA /  4 reachable clusters (256 max), 1024 bytes/file
+TTY1 OS:/> ls
+VERIFY/
+TTY1 OS:/> cd verify
+TTY1 OS:/VERIFY> ls
+KEEP.TXT
+NOTE.TXT
+EMPTY
+TTY1 OS:/VERIFY> cat keep.txt
+persisted-023
+TTY1 OS:/VERIFY> cat note.txt
+saved-text
+TTY1 OS:/VERIFY> shutdown
+Shutting down...
