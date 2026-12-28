@@ -1,0 +1,57 @@
+2026-12-28 UTC | Linux host only | SHA-256 | source log (not included) | result
+3b6cdc9544ac9b1a7c37207c9e30b5a2ff3f5e53c5e9181abee79f2ef8707655  probe.log  PASS inert exploratory contrast: late home inode 11, late root inode 11; both fsck clean
+0f84205157437d5c292ee2355696e9780ce29fefab97e9e89dd8153ed23a461b  archive-controls.log  PASS
+67e8da89bf464befbbec2a4a630c8d7f96ab2433e48a1c8c7a94611b1f6aa896  archive-fixture.log  PASS
+62897689f72e148b239f3c5c836f7186115aea3ad78081913928e3b0d0a28f34  baseline-dual.log  PASS
+7ce6bd479101e4a29f45da7af76eba409897d77df3073ea68f843690b6e08967  candidate-check.log  PASS
+6f0b66057d29e18279645aff1bbadbfad74303196f5c832beab33ac5e80915bf  candidate-dual.log  PASS
+54359e50bd07109d45e1058672947e84ef4cc057c1818cd31987d241e34addeb  cli-dual-off.log  PASS
+1aac23a6d152cbbb3ed31fe2134b794a61ce5bcdd977ae91becd818cdf0a3351  cli-login-only.log  PASS
+0f84205157437d5c292ee2355696e9780ce29fefab97e9e89dd8153ed23a461b  compat-final.log  PASS
+98146360033c47f220ae01f2b9a0efea5b4a472b638612a7efc8f2f09f8df215  dual-command.log  PASS
+06d0d5a4fc8ca3b0ebba8b8a3805cdd63c9d737e80477403f4a44218ede32bc1  first-on.log  PASS
+e9cde19cc76b3d8e4996dc13415b8d4de5c17e99ff09e17540e0b7bbdc4c5b36  fixture-dual-command.log  PASS
+2dadfb8166dd3c640d7552595b7876e7e2882c78f8332054237553f9e8e0be92  fixture-final.log  PASS
+1b1bd4776d67bf2700fd1da22818cd4df6f8a3eacb86e15e6c7aff8ea11b0ae6  fixture-first.log  FAIL fixture: negative directory mistakenly required inode 11 to be unused; corrected and rerun
+dac4528687bbb7144e138e6317686517351144b4942c86cf8ca715b31bd730fb  fixture-off.log  PASS
+cd0aa5e470c2e39962850fd6986c7a4f2e8403e3d323f83b905731e0d572a1f3  fixture-on.log  PASS
+6e8a872db6356ba896ea29a59fd39dd9d47dfa9ed506607b8531434ef8c1614d  fixture-return.log  PASS
+f63eccfe679ca4fed6e377f9ff1c34eb08933e8598ac2a706ffb8b3a4b5acd49  login-only.log  PASS
+d5f60fc016ee3187173eb8e21d82e92fe24f1222e4cdec72320029adbc61f662  old-maint.log  PASS
+900dccd522c0c5c1534e676fb8213b55d98c90a070d27acb3f0b713882a470a4  old.log  PASS build; auxiliary digest of not-yet-requested maintenance object missing; rerun old-maint
+005c513d78fc387970dbf4b369b9881e951cfa103c88662b08789d8a1c7ad82d  return-login.log  PASS
+a7e7ef73734fd47e2bc253b38f0bd5e828e966efcbbe5766990750288498ea26  return-ordinary.log  PASS
+02d66e3b1ff7108190a4876bdf69e54efdac322aa4a4e618ccbfa1fbc5e9e1dd  review.log  PASS isolation rejects, guard inventory, object comparison, links
+c25dc23af21c3dda0434daa1c02ff8c420134cbca697b7072307ffb62a8de3bc  second-on.log  PASS
+1dd9baf6f12a3a9dacecbe424c30aefe2dc6e0e2e1a9a2a52378b88d574c0ab1  switched-off.log  PASS
+
+Inert fixture tools (1.47.2); ordinary file only; NOT the system receiver tool paths:
+14d64b707e37214aff4568470bb4d908232370684c7eff05465d78116c2c9c67  mke2fs
+deb37b9515718738f369dfe0546a50a74fdd7d5837046adac272ef6a3381ccee  debugfs
+be1f2c99e0dc73640cffb549da5f3f4b15da0f89e7334c6730feb69eff784571  e2fsck
+c998d64f9b58c2235186f8ee75ba602d1fdb2991d94695fd687ab0e8096b6727  mke2fs.conf
+
+Unchanged binaries (baseline -> switched-back candidate, login + streams):
+6f2badcb76bc698d8b6f830d3621fa392d22685ecd640e4844106451fbeb74d7  build/installed-root/kernel.base
+b20c6a26a67f854e6eb12e0578a6cd7830ef03b51f10c66e44c6758bd42d8c15  build/installed-root/boot/ext4-system.obj
+23ede4a4ca41dcffc31347b94c6ebb9a5570ade8c81fcb68cbdbd4d6a0629f7d  build/obj/src/kernel/ext4_probe.rs.obj
+
+Key excerpts; no archive, media, raw fixture or complete logs:
+archive-controls:
+ordinary layout: entries, bytes = 19 15872 before=after
+ordinary layout: entries, bytes = 20 16896 before=after
+original vs candidate: 33 matched CLI pairs; identical stdout/stderr/status; creates=0
+archive-fixture:
+CLI: strict+generic image=True preflight=True dual=True command=False refused=32 creates=0
+A-ROOT: fsck=clean compat=8 used=281/512 root=11 home=28 accounts=29 credentials=30 needed=3 accepted=true stage=absent
+B-ROOT: fsck=clean compat=0 used=281/512 root=11 home=28 accounts=29 credentials=30 needed=2 accepted=true stage=absent
+B-HOME: fsck=clean compat=8 used=261/512 needed=1 accepted=true stage=absent
+A-late-home: fsck=clean compat=8 used=281/512 root=28 home=11 accounts=29 credentials=30 needed=3 accepted=false stage=absent
+unmodified internal preflight: B=false trusted-tools=false accepted=false stage=absent
+unmodified internal preflight: B=true trusted-tools=false accepted=false stage=absent
+preexisting directory sentinel kept; 0750 workspace and foreign owner metadata rejected
+stale paths=4 refused; wrong file count=2 refused; private input=1 valid, 8 refused
+fixture-dual-command:
+CLI: strict+generic image=True preflight=True dual=True command=True refused=32 creates=0
+A-ROOT: fsck=clean compat=8 used=282/512 root=11 home=29 accounts=30 credentials=31 needed=3 accepted=true stage=absent
+B-ROOT: fsck=clean compat=0 used=282/512 root=11 home=29 accounts=30 credentials=31 needed=2 accepted=true stage=absent
