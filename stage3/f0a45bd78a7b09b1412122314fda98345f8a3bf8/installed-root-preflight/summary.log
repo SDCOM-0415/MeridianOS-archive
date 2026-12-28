@@ -1,0 +1,10 @@
+manifest 1680 b33966f52741d152690260be82a37163b8d0dbeb83321032ac70e4217c8df19d
+FILES 9
+mrd-installed-programs: root/usr/share/meridian: unexpected entry
+mrd-installed-programs: root/sbin/mountd: expected a single regular file of 7868 bytes
+manifest after mismatch b33966f52741d152690260be82a37163b8d0dbeb83321032ac70e4217c8df19d  system.manifest
+mrd-installed-programs: File exists (os error 17)
+Full log SHA256:
+5c2eb5cc8e9e78b4c85072c8c219f3b90679b0ccfc15b07e1b32c155d67fc347  preflight.log
+e81e3c23e76a48b173598263e943f1067c8c19bf1560897afd865e7e1305e6dd  negative.log
+a1826aedd83eb100c9701e14cbdcd9aa53f80af37f42299e8c40ec92c6c02b46  collision.log
