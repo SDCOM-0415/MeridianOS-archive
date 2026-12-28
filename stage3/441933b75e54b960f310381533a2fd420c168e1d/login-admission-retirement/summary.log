@@ -1,0 +1,10 @@
+PASS supervisor routing, retirement and exact init identity: 27
+PASS supervisor routing, retirement and exact init identity: 27
+PASS supervisor routing, retirement and exact init identity: 27
+ 651776 src/build/installed-root/kernel.base
+ 627200 off/build/installed-root/kernel.base
+1278976 total
+f29744052e737b1f411705b5ee587698ebd8546db437b5bd6a792ec388932fad  host.log
+2e730d273ec9e9b3f4dc3bf208f5752b55e13c9e03f942698d3c06356194c5d4  linked-on.log
+91c264d54f25da10bec99bb237673592c9e1f8ad0522d2ced80c399c29005e68  linked-off.log
+c3cac98d5ce321b6da6cd12f187e75549504893e5bac670a640074a627617ff0  linked-base-off.log
