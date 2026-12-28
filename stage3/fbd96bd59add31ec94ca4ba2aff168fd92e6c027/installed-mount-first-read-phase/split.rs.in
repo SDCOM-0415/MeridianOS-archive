@@ -1,0 +1,324 @@
+// Single-threaded host-only value test. No kernel registration or target entry.
+#![allow(dead_code)]
+use std::cell::UnsafeCell;
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicU64,AtomicUsize,Ordering::Relaxed};
+use core::ffi::{c_void,c_char,CStr};
+use core::ptr;
+
+static LOG: Mutex<String>=Mutex::new(String::new());
+#[no_mangle] unsafe extern "C" fn os_log(s:*const c_char){ LOG.lock().unwrap().push_str(CStr::from_ptr(s).to_str().unwrap()); }
+#[no_mangle] extern "C" fn os_log_uint(n:u64){ LOG.lock().unwrap().push_str(&n.to_string()); }
+#[no_mangle] extern "C" fn os_log_char(n:c_char){ LOG.lock().unwrap().push(n as u8 as char); }
+
+mod native_values {
+    pub mod wire {
+        pub const READ:u32=7;
+        pub const AGAIN:u32=10;
+        pub const SEND:u32=9;
+        pub const RANGE:u32=4;
+        pub const TIMEOUT:u32=11;
+        #[derive(Clone,Copy)]
+        pub struct Reply { pub status:u64,pub value:u64 }
+    }
+}
+use native_values::wire;
+mod trace {
+__TRACE__
+    pub(super) fn reset() {
+        clear_times();
+        OP.store(1,Relaxed);
+        for f in [&STEP,&FAILURE,&ROUTE,&IO,&SPENT,&PRE,&POST] { f.store(0,Relaxed); }
+        #[cfg(candidate)] { TO_TURN.store(0,Relaxed); TO_CHECK.store(0,Relaxed); }
+    }
+    pub(super) fn scrubbed() {
+        for f in [&LAST,&WHEN,&END] { assert_eq!(f.load(Relaxed),0); }
+        #[cfg(candidate)] { assert_eq!(HANDOFF.load(Relaxed),0); assert_eq!(NOTED.load(Relaxed),0); }
+    }
+}
+const BIND:u32=0;
+const DENIED:u32=6;
+#[derive(Clone,Copy,PartialEq)]
+#[repr(C)]
+struct Owner{task:u64,space:u64}
+#[derive(Clone,Copy)]
+#[repr(C)]
+struct Worker { owner:Owner,generation:u64 }
+#[derive(Clone,Copy)]
+struct Grant { init:Worker,worker:Worker }
+#[repr(C)]
+#[derive(Clone,Copy)]
+struct Offer { serial:u64,op:u32,current:Worker,generation:u64 }
+struct Plan { deadline:u64,address:u64,bytes:u32,operation:u32 }
+type Space=u64;
+fn err(e:u32)->wire::Reply{wire::Reply{status:e as u64,value:0}}
+const INIT:Worker=Worker{owner:Owner{task:4,space:7},generation:3};
+const MOUNT:Worker=Worker{owner:Owner{task:12,space:9},generation:6};
+
+__EXCHANGE__
+}
+struct State {slots:[Option<Exchange>;4],selected:Option<usize>,bound:[bool;2]}
+impl State {
+    const EMPTY:Self=State{slots:[None;4],selected:None,bound:[true;2]};
+__SELECTED__
+struct Workers {io:State,source:Option<()>}
+struct First {workers:Workers}
+struct Store {first:First}
+struct Global(UnsafeCell<Store>);
+unsafe impl Sync for Global{}
+static BSP:Global=Global(UnsafeCell::new(Store{first:First{workers:Workers{io:State::EMPTY,source:Some(())}}}));
+fn io()->&'static mut State{unsafe{&mut (*BSP.0.get()).first.workers.io}}
+struct Guard {supervisor:bool}
+impl Guard {
+    fn enter()->Option<Self>{ (EVENT.load(Relaxed)!=NOGUARD).then_some(Self{supervisor:true}) }
+    fn store(&mut self)->&mut Store{unsafe{&mut *BSP.0.get()}}
+}
+static NOW:AtomicU64=AtomicU64::new(0);
+static READS:AtomicUsize=AtomicUsize::new(0);
+static EVENT:AtomicUsize=AtomicUsize::new(0);
+static ORDER:AtomicU64=AtomicU64::new(0);
+const REGULAR:usize=0;
+const LOST:usize=1;
+const MOVED:usize=2;
+const CHANGED:usize=3;
+const UNPARKED:usize=4;
+const NOGUARD:usize=5;
+const AGAIN:usize=6;
+const SAMPLE:usize=7;
+const BADBUF:usize=8;
+const WITHDRAWN:usize=9;
+const REPLACE:usize=10;
+const LATE:usize=11;
+const OTHER:usize=12;
+const SECONDLATE:usize=13;
+const STALE:usize=14;
+fn invariant()->!{ panic!("unexpected invariant") }
+fn live(_: &mut Store,_: usize)->Option<Grant>{
+    let mut worker=MOUNT;
+    match EVENT.load(Relaxed) {
+        LOST=>return None, MOVED=>worker.owner.task+=1, CHANGED=>worker.generation+=1, _=>()
+    }
+    Some(Grant {init:INIT,worker})
+}
+fn sealed(_:usize,n:u64)->u64{n}
+fn mapped(_:&mut Store,g:Grant)->Option<Space>{Some(g.worker.owner.space)}
+unsafe fn os_ticks()->u64{READS.fetch_add(1,Relaxed);NOW.load(Relaxed)}
+unsafe fn os_scheduler_installed_console_v1()->bool{true}
+unsafe fn os_scheduler_installed_parked_v1(a:u64,s:Space,k:*const c_void)->bool{
+    assert!((a,s,k)==(MOUNT.owner.task,MOUNT.owner.space,wait_key(1)) ||
+        (a,s,k)==(INIT.owner.task,INIT.owner.space,wait_key(0)));
+    EVENT.load(Relaxed)!=UNPARKED
+}
+fn role(n:usize)->u32{assert_eq!(n,0);6}
+unsafe fn os_user_space_installed_output_v1(s:Space,task:u64,r:u32,k:*const c_void,
+      _:u64,cap:u32,n:u32,p:*const u8)->bool{
+    assert!((s,task,r,k)==(MOUNT.owner.space,MOUNT.owner.task,6,wait_key(1)) ||
+        (s,task,r,k)==(INIT.owner.space,INIT.owner.task,4,wait_key(0)));
+    assert!(p.is_null() && n==0 && (cap==160 || cap==184 || cap==64));
+    EVENT.load(Relaxed)!=BADBUF
+}
+fn control(_: &mut Store,_:Exchange)->wire::Reply{unreachable!()}
+fn complete_poll(s:&mut Store,x:Exchange,_:bool){
+    let state=&mut s.first.workers.io;
+    assert_eq!(state.selected,Some(x.caller));
+    state.selected=None;
+    if x.caller!=1{state.slots[x.caller]=None;}
+}
+fn revisit(_: &mut Store,_:Option<&Exchange>){}
+unsafe fn os_boot_storage_step_v1()->bool{
+    let Some(copy)=io().selected() else {return false};
+    ORDER.store(ORDER.load(Relaxed)*10+if copy.caller==0 {4} else {copy.caller as u64},Relaxed);
+    let action=EVENT.load(Relaxed);
+    if copy.caller==2 || action==AGAIN {return false;}
+    if copy.caller==0{
+        let request=pending();
+        assert_eq!(request.serial,if copy.reply.is_some(){0}else{copy.offer.serial});
+        return true;
+    }
+    if action==WITHDRAWN { io().slots[1]=None; }
+    if action==REPLACE {
+        // Simulate a different ticket reusing the slot, no inherited observation.
+        let mut newer=copy;
+        newer.offer.serial+=1;
+        #[cfg(candidate)] { newer.turn=trace::Turn::Untracked; }
+        io().slots[1]=Some(newer);
+    }
+    if action==STALE {
+        // A later callback must not overwrite the already frozen sample.
+        trace::os_installed_mount_park_v1(9000,true);
+    }
+    let offer=pending();
+    if matches!(action,LOST|MOVED|CHANGED|UNPARKED|WITHDRAWN|LATE|BADBUF) {
+        assert_eq!(offer.serial,0);
+        if action!=WITHDRAWN{
+            let r=io().slots[1].unwrap().reply.unwrap();
+            assert_eq!(r.status,match action {LATE=>11,BADBUF=>4,_=>6});
+        }
+    } else {
+        assert_ne!(offer.serial,0);
+        if matches!(action,SAMPLE|SECONDLATE){
+            trace::os_installed_mount_sample_v1(2,true);
+            if action==SECONDLATE {NOW.store(copy.deadline,Relaxed);}
+            let next=pending();
+            if action==SAMPLE {assert_eq!(next.serial,offer.serial);}
+            else {assert_eq!(next.serial,0);}
+        }
+    }
+    true
+}
+__PENDING__
+__POLL__
+fn place(caller:usize,serial:u64,bind:bool,end:u64) {
+    let plan=Plan {deadline:end,address:0,bytes:if caller==0 {64}else if bind{160}else{184},operation:if caller==0{10}else{wire::READ}};
+    let offer=Offer {serial,current:if caller==0 {INIT}else{MOUNT},generation:MOUNT.generation,
+                     op:if caller==0 {10}else if bind{BIND}else{7}};
+    let n=caller.saturating_sub(1);
+    let w=io();
+__PLACE__
+}
+fn flush()->String{
+    assert!(LOG.lock().unwrap().is_empty());
+    trace::os_installed_mount_failure_v1();
+    let s=std::mem::take(&mut *LOG.lock().unwrap());
+    trace::os_installed_mount_failure_v1();
+    assert!(LOG.lock().unwrap().is_empty());
+    trace::scrubbed();
+    s
+}
+fn seen(now:u64,event:usize) {
+    EVENT.store(event,Relaxed);
+    NOW.store(now,Relaxed);
+    inner::poll();
+}
+fn prepare(bind:bool) {
+    trace::reset();
+    *io()=State::EMPTY;
+    if !bind {
+        // A complete binding with a nonzero handoff must not bleed into READ.
+        trace::clock(0);trace::admit(true,1,100);
+        place(1,1,true,100);
+        trace::os_installed_mount_park_v1(4,true);
+        seen(12,SAMPLE);
+        trace::returned(0);trace::clock(13);
+        assert!(io().slots[1].take().is_some());
+    }
+    ORDER.store(0,Relaxed);READS.store(0,Relaxed);
+}
+fn bucket(d:u64)->u8{
+    [0u64,1,10,25,50,75,100].iter().filter(|&&n|n<=d).count() as u8
+}
+fn check(id:&str,bind:bool,split:Option<(u8,u8)>,reads:usize,order:u64) {
+    let lines=flush();
+    let mut output=lines.lines();
+    let main=output.next().unwrap();
+    let cols:Vec<u64>=main.strip_prefix("INSTALLED QA: first mount ").unwrap()
+        .split(' ').map(|s|s.parse().unwrap()).collect();
+    assert_eq!(cols.len(),8);
+    assert_eq!(cols[0],if bind{1}else{2});
+    assert_eq!(READS.load(Relaxed),reads);
+    assert_eq!(ORDER.load(Relaxed),order);
+    assert_eq!(cols[7]!=0,split.is_some());
+    #[cfg(candidate)]
+    if let Some((a,b))=split{
+        assert_eq!(output.next(),Some(format!("INSTALLED QA: mount split {a} {b}").as_str()),"{id}");
+        eprintln!("{id} {bind} split={a},{b}");
+    }
+    assert_eq!(output.next(),None);
+    println!("{id} reads={reads} order={order} {main}");
+}
+fn main(){
+    let bounds=[0u64,1,9,10,24,25,49,50,74,75,99,100,101,65536];
+    let mut total=0;
+    for bind in [true,false] {
+        for d1 in bounds {
+            for d2 in bounds {
+                for origin in [0,2_000_001] {
+                    prepare(bind);
+                    let base=if bind{origin}else{origin+20};
+                    let now=base+d1+d2;
+                    let end=base+100;
+                    trace::clock(base);trace::admit(bind,base,end);place(1,2,bind,end);
+                    trace::os_installed_mount_park_v1(base,d1==0);
+                    if d1!=0{trace::os_installed_mount_park_v1(base+d1,true);}
+                    seen(now,if now>=end{LATE}else{REGULAR});
+                    trace::returned(if now>=end{11}else{6});
+                    check(&format!("bucket-{d1}-{d2}"),bind,Some((bucket(d1),bucket(d2))),1,1);
+                    total+=1;
+                }
+            }
+        }
+        for (id,action,expected,reads,order) in [
+            ("missing",REGULAR,Some((0,0)),1,1),
+            ("prior",OTHER,Some((0,0)),1,21),
+            ("init-prior",OTHER,Some((0,0)),2,41),
+            ("init-new",OTHER,Some((3,2)),2,41),
+            ("prior-new",OTHER,Some((3,2)),1,21),
+            ("extra",REGULAR,Some((9,9)),1,1),
+            ("repeat",AGAIN,Some((9,9)),1,11),
+            ("replace",REPLACE,Some((9,9)),1,1),
+            ("withdraw",WITHDRAWN,None,0,1),
+            ("lost",LOST,None,0,1),
+            ("moved",MOVED,None,0,1),
+            ("generation",CHANGED,None,0,1),
+            ("unparked",UNPARKED,None,0,1),
+            ("guard",NOGUARD,Some((0,0)),1,1),
+            ("idle",REGULAR,Some((0,0)),1,1),
+            ("reverse",REGULAR,Some((8,8)),1,1),
+            ("late-turn",REGULAR,Some((8,8)),1,1),
+            ("bad-buffer",BADBUF,Some((1,3)),1,1),
+            ("freeze",STALE,Some((1,3)),1,1),
+            ("second-late",SECONDLATE,Some((1,3)),2,1),
+            ("reply-late",SAMPLE,Some((1,3)),2,1),
+            ("complete",SAMPLE,Some((1,3)),2,1),
+            ("unfinished",SAMPLE,Some((1,3)),2,1),
+        ] {
+            prepare(bind);
+            trace::clock(50);trace::admit(bind,51,150);
+            place(1,3,bind,150);
+            trace::os_installed_mount_park_v1(52,!matches!(id,"missing"|"reverse"|"late-turn"));
+            match id{
+                "prior"|"prior-new"=>{place(2,2,false,150);seen(53,REGULAR);}
+                "init-prior"|"init-new"=>{
+                    io().bound[0]=!bind;
+                    place(0,2,false,150);
+                    seen(53,REGULAR);
+                }
+                "repeat"=>seen(53,AGAIN),
+                "idle"=>{let s=io().slots[1].take();seen(53,REGULAR);io().slots[1]=s;}
+                "guard"=>seen(53,NOGUARD),
+                "reverse"=>trace::os_installed_mount_park_v1(51,true),
+                "late-turn"=>trace::os_installed_mount_park_v1(77,true),
+                "extra"=>trace::os_installed_mount_park_v1(55,true),
+                _=>()
+            }
+            if id=="prior-new"||id=="repeat"||id=="init-new" {trace::os_installed_mount_park_v1(64,true);}
+            seen(67,if matches!(action,AGAIN|NOGUARD|OTHER){REGULAR}else{action});
+            if id=="complete"{
+                trace::returned(0);trace::clock(68);
+                assert_eq!(flush(),"");total+=1;continue;
+            }else if id=="reply-late"{trace::returned(0);trace::clock(151);}
+            else if id!="unfinished"{trace::returned(if action==SECONDLATE{11}else{6});}
+            check(id,bind,expected,reads,order);
+            total+=1;
+        }
+        prepare(bind);
+        trace::clock(55);trace::admit(bind,155,155);trace::returned(11);
+        check("admission",bind,None,0,0);total+=1;
+        prepare(bind);
+        trace::admit(bind,0,100);place(1,3,bind,100);trace::returned(12);
+        check("before-park",bind,None,0,0);total+=1;
+    }
+    // Full zero-tick BIND and first READ. The first operation must not
+    // supply a missing clock or split to the second.
+    prepare(true);
+    trace::clock(0); trace::admit(true,0,100); place(1,1,true,100);
+    trace::os_installed_mount_park_v1(0,true); seen(0,SAMPLE);
+    trace::returned(0); trace::clock(0);
+    io().slots[1]=None;
+    trace::clock(0); trace::admit(false,0,100); place(1,2,false,100);
+    trace::os_installed_mount_park_v1(0,true); seen(0,REGULAR);
+    trace::returned(6);
+    check("all-zero",false,Some((1,1)),3,11);
+    total+=1;
+    println!("total={total}");
+}
