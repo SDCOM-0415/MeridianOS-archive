@@ -1,0 +1,195 @@
+// Unmodified, pinned transaction sections in a synthetic Rust-only context.
+// Deliberately no C ABI, valid account, source registration, image, target or device.
+#![allow(dead_code, non_upper_case_globals)]
+use std::cell::RefCell;
+const OK:u32=0; const IDENTITY:u32=1; const THREAD:u32=2; const IMAGE:u32=3; const LIMIT:u32=4;
+const SUPERVISOR:u64=1; const NO_RETURN:u32=2; const NATIVE_EXITED:u32=0x101;
+#[derive(Clone,Copy)]
+struct Record {pid:u64,parent:u64,task:u64,principal:u64,space:u64,entry:Option<fn()>,
+               reason:u32,native_bytes:u32,shell:bool,value:u32}
+const EMPTY:Record=Record{pid:0,parent:0,task:0,principal:0,space:0,entry:None,
+                          reason:0,native_bytes:0,shell:false,value:0};
+#[derive(Clone,Copy)] struct Space{token:u64,owner:u64}
+struct Peer{status:u32,token:u64,reserved:u32}
+fn os_ipc_register_v1()->Peer { Peer{status:OK,token:4,reserved:0} }
+unsafe fn os_user_space_destroy_v1(_:Space)->bool { event("destroy"); true }
+fn retire(_:u64){event("retire")}
+fn reaper(_:usize)->u64{0}
+fn invariant()->!{panic!("fixture invariant")}
+#[derive(Debug,Clone,Copy,PartialEq)]
+enum Case { NoMap, LoanLost, NoTask, Declined, Changed, NotReady, Expired, SealFailed, Detach, Revoked, ExitZero, ExitError, Gone }
+use Case::*;
+thread_local! {
+    static RUN:RefCell<(Case,Vec<&'static str>)>=const{RefCell::new((NoMap,vec![]))};
+}
+fn case()->Case{RUN.with_borrow(|x|x.0)}
+fn event(e:&'static str){RUN.with_borrow_mut(|x|x.1.push(e))}
+fn trace()->Vec<&'static str>{RUN.with_borrow(|x|x.1.clone())}
+mod native_sessions {
+    use super::*;
+    #[derive(Clone,Copy,Default,PartialEq,Debug)]
+    struct Subject{pid:u64,task:u64,space:u64,principal:u64}
+    type Owner=Subject;
+    impl Subject{
+        const NONE:Self=NONE;
+        fn of(r:&Record)->Self{Self{pid:r.pid,task:r.task,space:r.space,principal:r.principal}}
+    }
+    @FIXED@
+    // A correlation index only. No UID/GID, credentials or authority.
+    #[derive(Clone,Copy,Default,PartialEq,Debug)]
+    struct Marker{session:u64}
+    impl Marker{fn same(&self, b:&Self)->bool{self==b}}
+    #[derive(Clone,Copy,Default,PartialEq,Debug)]
+    struct Claim{init:u8,logind:u8,input:u8,output:u8,error:u8,root:u8,home:u8,terminal:u8,
+        request:u8,claim:u8,account:u8,password:u8,deadline:u64,grant:Marker}
+    #[derive(Clone,Copy,Default,PartialEq,Debug)] struct Binding{login:Claim,leader:Subject,pty:u64}
+    #[derive(Default)] struct Login{init:u8,worker:u8,input:u8,output:u8,error:u8,root:u8,home:u8}
+    #[derive(Clone,Copy)]
+    struct Source { current:Option<unsafe fn()->Binding>, commit:Option<unsafe fn(&Binding)->bool>,
+                    release:Option<unsafe fn(&Claim)> }
+    struct State{source:Option<Source>,pending:Option<Claim>,staged:Option<Space>,live:Option<Binding>}
+    impl State {
+        @STATE_REVOKE@
+    }
+    @SOURCE@
+    thread_local! {
+        static NOW:RefCell<Binding>=RefCell::new(Binding::default());
+    }
+    fn committed()->bool{NOW.with_borrow(|b|b.pty!=0)}
+    unsafe fn commit(b:&Binding)->bool{
+        assert_eq!(b.pty,17); assert_eq!(b.leader.task,9);
+        event("commit"); NOW.set(*b); case()!=Declined
+    }
+    unsafe fn current()->Binding {
+        let mut b=NOW.with_borrow(|x|*x);
+        if committed() && case()==Changed { b.pty+=1; }
+        b
+    }
+    unsafe fn release(c:&Claim) {
+        assert_eq!(*c,NOW.with_borrow(|x|x.login));
+        event("release");
+    }
+    fn ready_login(_: &mut Store)->Option<Login>{
+        if committed() && case()==NotReady {None} else {Some(Login::default())}
+    }
+    unsafe fn os_ticks()->u64{if committed() && case()==Expired {101} else {100}}
+    static mut os_process_tick_hz_v1:u32=100;
+    struct Start{pid:u64,status:u32,reserved:u32}
+    fn err(status:u32)->Start{Start{pid:0,status,reserved:0}}
+    struct Terminal{id:u64,generation:u64}
+    impl Terminal{
+        fn open(_:usize,id:u64,_:u32)->Result<Self,u32>{Ok(Self{id,generation:17})}
+    }
+    impl Drop for Terminal {fn drop(&mut self){event("pty-drop")}}
+    #[derive(Clone,Copy)] struct Lease{session:u64}
+    impl Lease{
+        fn issue(_:&mut Guard,session:u64,_:u64,_:u32)->Result<Lease,u32>{Ok(Lease{session})}
+        fn handles(self){}
+    }
+    struct Scratch;
+    impl Scratch{
+        fn stage_bound(&mut self,_:Space,_:u64,_:process_native::Input,_:())->Result<u32,u32>{Ok(1)}
+    }
+    mod process_native {
+        pub(super) struct Input;
+        impl Input{pub(super) fn plain(_:*const u8,_:u32)->Self{Self}}
+        pub(super) fn sealed(_:usize,token:u64)->super::Space{super::Space{token,owner:5}}
+        pub(super) mod builtin{pub fn run(){unreachable!()}}
+    }
+    fn os_scheduler_installed_reserve_v1(_:Space,_:u32)->u64{if case()==NoTask{0}else{9}}
+    fn os_user_space_shell_seal_v1(_:Space,_:u64,_:u64,_:u64,_:Lease)->bool{
+        event("seal"); case()!=SealFailed
+    }
+    fn os_scheduler_init_finish_v1(_:u64,_:Space,success:bool){
+        event(if success{"publish"}else{"discard"})
+    }
+    #[derive(Clone,Copy)] struct Member{own:Owner,leader:Owner,original:Marker,mask:u32,streams:Lease}
+    const EMPTY:Member=Member{own:NONE,leader:NONE,original:Marker{session:0},mask:0,streams:Lease{session:0}};
+    struct Ledger{installed:State,slots:[Member;1],terminals:[Option<Terminal>;1]}
+    impl Ledger {
+        fn wake_streams(&self,_:u64){}
+        fn close_unused(&self,_:u64){unreachable!()}
+        @REAP@
+        @CLEANUP@
+    }
+    const CAPACITY:usize=1;
+    fn authorized(_:&mut Guard,_:Member)->bool{unreachable!("no real current authority in this fixture")}
+    unsafe fn os_scheduler_process_live_v1(task:u64)->bool{
+        assert_eq!(case(),Gone);
+        assert_eq!(task,9);
+        false
+    }
+    mod pty_poll {
+        use super::*;
+        @REFRESH@
+    }
+    struct Store{sessions:Ledger,issued:u64,slots:[Record;1],scratch:Scratch}
+    struct Guard(Store);
+    impl Guard{fn store(&mut self)->&mut Store{&mut self.0}}
+    fn end_of_open(mut g:&mut Guard,source:Source,login:Claim,ok:bool)->Start {
+        @OPEN_END@
+    @PUBLISH@
+    pub fn run(c:Case,id:u64,expected:&str){
+        RUN.set((c,vec![]));
+        let login=Claim{grant:Marker{session:id},deadline:101,..Default::default()};
+        let source=Source{current:Some(current),commit:Some(commit),release:Some(release)};
+        NOW.set(Binding{login,..Default::default()});
+        let state=State{source:Some(source),live:None,pending:Some(login),
+            staged:(c!=NoMap).then_some(Space{token:7,owner:2})};
+        let mut g=Guard(Store{sessions:Ledger{installed:state,slots:[EMPTY],terminals:[None]},
+            issued:0,slots:[crate::EMPTY],scratch:Scratch});
+        let r=end_of_open(&mut g,source,login,c!=LoanLost);
+        let published=matches!(c,Detach|Revoked|ExitZero|ExitError|Gone);
+        assert_eq!(r.status,match c {NoTask=>THREAD, SealFailed=>IMAGE, Detach|Revoked|ExitZero|ExitError|Gone=>OK, _=>IDENTITY});
+        assert_eq!(r.pid,u64::from(published));
+        assert_eq!(g.store().issued,r.pid);
+        if matches!(c,ExitZero|ExitError){
+            let r=&mut g.store().slots[0];
+            r.entry=None;
+            r.reason=NATIVE_EXITED;
+            r.value=u32::from(c==ExitError);
+        }
+        let row=g.store().slots[0];
+        assert_eq!(row.shell,published);
+        let s=&mut g.store().sessions;
+        assert!(s.installed.staged.is_none()&&s.installed.pending.is_none());
+        assert_eq!(s.installed.live.is_some(),published);
+        assert_eq!(s.terminals[0].is_some(),published);
+        assert!(!s.revoke(id ^ 1));
+        if published {
+            assert_eq!(s.installed.live,NOW.with_borrow(|x|Some(*x)));
+            assert_eq!(trace(),["commit","seal","publish"]);
+            if c==Revoked { assert!(s.revoke(id)); s.cleanup(id); }
+            if matches!(c,ExitZero|ExitError|Gone){
+                pty_poll::poll(&mut g);
+                pty_poll::poll(&mut g);
+                assert_eq!(trace(),["commit","seal","publish","release","pty-drop"]);
+            }
+            g.store().sessions.detach(0,&row);
+            g.store().sessions.detach(0,&row);
+        }
+        let s=&mut g.store().sessions;
+        assert!(!s.revoke(id)); s.cleanup(id);
+        assert!(s.installed.live.is_none()&&s.terminals[0].is_none()&&s.slots[0].own==NONE);
+        assert_eq!(trace().join(" "),expected,"{c:?}");
+    }
+}
+fn main(){
+    for hz in [0,1,100,u32::MAX]{
+        assert!(matches!(logind::Service::open_installed(None,hz),Err(logind::Unavailable)));
+    }
+    println!("real logind library: absent assignment rejected 4/4");
+    let rollback="commit discard retire pty-drop destroy release";
+    let after="commit seal publish release pty-drop";
+    let cases=[
+        (NoMap,"release"), (LoanLost,"destroy release"), (NoTask,"retire pty-drop destroy release"),
+        (Declined,rollback), (Changed,rollback), (NotReady,rollback), (Expired,rollback),
+        (SealFailed,"commit seal discard retire pty-drop destroy release"),
+        (Detach,after), (Revoked,after), (ExitZero,after), (ExitError,after), (Gone,after)
+    ];
+    for (c,expected) in cases {
+        for id in [2,3,1<<32,u64::MAX] {native_sessions::run(c,id,expected);}
+        println!("{c:?} x4: {expected}");
+    }
+    println!("synthetic transaction: 52/52, commit-true unpublished 16, published 20, same-claim single release 52");
+}
