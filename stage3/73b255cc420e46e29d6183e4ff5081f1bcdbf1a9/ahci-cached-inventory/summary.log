@@ -1,0 +1,35 @@
+Host fixture:
+gcc AHCI=0 PASS AHCI snapshot, disk identity preserved, installer reprojects cached retirement
+gcc AHCI=1 PASS AHCI snapshot, disk identity preserved, installer reprojects cached retirement
+clang AHCI=0 PASS AHCI snapshot, disk identity preserved, installer reprojects cached retirement
+clang AHCI=1 PASS AHCI snapshot, disk identity preserved, installer reprojects cached retirement
+
+First live attempt (expected unavailable command was not the slot list):
+legacy: FAIL AssertionError: 'disk info 1': expected ['disk info 1', 'Disk info: no disks in the boot inventory.'], received ['disk info 1', 'Unknown command. Type help.']
+uefi: FAIL AssertionError: 'disk info 1': expected ['disk info 1', 'Disk info: no disks in the boot inventory.'], received ['disk info 1', 'Unknown command. Type help.']
+
+Live rerun (no data disk):
+legacy: frame disk-info.png at request +0.201s (after Enter request returned)
+legacy: PASS 'disk' ['disk', 'No disk detected. Connect a supported disk and reboot.', 'Files: RAMFS (lost on reboot).']
+legacy: guest shutdown and QEMU exited
+legacy: QEMU exited, COM1 e2caa9d1879adda540ce1f18fe302c916d2a6c483374e52a3a3585114d79f0fa, COM2 7ca38a56a3c99cff2f1b440c7b96c80b39e87045c16b2be4a76b3aa9376e5e81
+uefi: frame disk-info.png at request +0.200s (after Enter request returned)
+uefi: PASS 'disk' ['disk', 'No disk detected. Connect a supported disk and reboot.', 'Files: RAMFS (lost on reboot).']
+uefi: guest shutdown and QEMU exited
+uefi: QEMU exited, COM1 c750e9291a5cb6719ae951b8f170abb003a08e14214824aa136c5d9f5d048b00, COM2 f2036654ed62f57d5cb21c4fcb3ddc4ea05dbdf294aafcc474012f8d4feeeebb
+
+Original full log SHA256:
+9fcc85fe8098ed170419d1741ef3746202ca978f9d6aae87ce3b7781b01b924c  uint32-initial-failed.log
+e8afd7866a07081e2b4ccb326685c8d51d8c2fc4345e3e7e57ef2d2c0b8ed526  final-build.log
+cf040cfa2940861e3f8af4eec1e613f3e63b31db1a7d966f32ca577b301ae631  final-host.log
+7a2734812041ab50dd6d81348f55f807a99194dc677afa21445079aeb5bc9e65  final-host-ok.log
+08aa313387cb7deb485f37051341a1351b5e310dd9e7bb9f5b12fe476427ff43  guest/run.log
+ffdb92cb8afbd8b37d2772b577c05bc7db24f176bf20e89414d730577eca311c  guest-retry/run.log
+
+Cold startup and shutdown, log excerpts:
+BIOS: long mode handoff complete
+No disk detected. Connect a supported disk and reboot.
+Shutting down...
+UEFI: ExitBootServices complete
+No disk detected. Connect a supported disk and reboot.
+Shutting down...
