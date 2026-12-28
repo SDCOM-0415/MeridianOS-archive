@@ -1,0 +1,182 @@
+// Host-only temporal projection. @@ sections are exact slices of pinned source.
+// No Grant, credentials provider, endpoint, program loader, mapping or storage.
+// The timing cuts have no authority and never return a successful request.
+#![allow(dead_code)]
+use core::{cell::UnsafeCell, ffi::c_void};
+mod native_values { pub mod wire { include!("wire.rs"); } }
+use native_values::wire::{self, DENIED, LIMIT, TIMEOUT};
+mod trace {
+    include!("trace.rs");
+    // Independent time-window tests only; never simulate a successful BIND.
+    pub fn reset(op: u8) {
+        clear_times();
+        for f in [&STEP,&FAILURE,&ROUTE,&IO,&SPENT,&PRE,&POST,&TO_TURN,&TO_CHECK] {
+            f.store(0,Relaxed);
+        }
+        OP.store(op,Relaxed);
+    }
+}
+extern "C" {
+    fn os_scheduler_service_context_v1() -> bool;
+    fn os_scheduler_installed_console_v1() -> bool;
+    fn os_scheduler_process_live_v1(task:u64) -> bool;
+    fn os_thread_current_v1() -> u64;
+    fn os_thread_can_park_v1() -> bool;
+    fn os_thread_park_v1(queue:*const c_void,d:u64) -> u32;
+    fn os_thread_wake_v1(task:u64,queue:*const c_void,cancel:bool) -> bool;
+    fn os_preempt_disable_v1() -> bool;
+    fn os_preempt_enable_v1() -> bool;
+    fn os_ticks() -> u64;
+    fn lens_delay(which:u32);
+    fn lens_missing() -> bool;
+}
+const PARK_WAKE:u32 = 1;
+fn invariant()->! { panic!("host projection invariant"); }
+fn err(status:u32)->wire::Reply {
+    assert_ne!(status,0);
+    wire::Reply{ status:status.into(),value:0 }
+}
+#[repr(C)] #[derive(Clone,Copy,PartialEq)] struct Owner { task:u64 }
+#[repr(C)] #[derive(Clone,Copy)] struct Actor { owner:Owner }
+@@PACKET@@
+@@TICKET@@
+#[derive(Clone,Copy)] struct Epoch { view:u64,inventory:u64 }
+#[derive(Clone,Copy)] struct Meta {epoch:Epoch}
+#[derive(Clone,Copy)] struct Member {identity:Meta}
+struct Drain { read:u64 }
+struct State {
+    seq:u64,selected:Option<usize>,slots:[Option<Exchange>;4],
+    bound:[bool;2],drain:Option<Drain>,
+}
+struct Workers { io:State }
+struct First { workers:Workers,member:Option<Member> }
+struct Store { first:First, withdrawal:bool }
+#[repr(C)] struct Answer {status:u32}
+struct Cell(UnsafeCell<Store>);
+unsafe impl Sync for Cell {} // one host thread, no async callbacks
+static BSP:Cell=Cell(UnsafeCell::new(Store { withdrawal:false, first:First { workers:Workers { io:State{
+    seq:0,selected:None,slots:[None;4],bound:[false;2],drain:None,
+} }, member:None }}));
+@@GUARD@@
+unsafe fn os_installed_storage_committed_v1(_:Epoch)->bool { invariant() }
+fn control(_s:&mut Store,_x:Exchange)->wire::Reply { invariant() }
+impl State {
+@@SELECT_REPLY@@
+}
+impl Exchange {
+    // An actual CPU thread is never a live installed process. In the
+    // negative control the missing-grant cut wins before the clock.
+    // Otherwise only project the *clock* decision, not any issuer.
+    fn check(&self,s:&mut Store)->Result<(),u32> {
+        assert!(unsafe {os_scheduler_installed_console_v1()});
+        assert!(!unsafe {os_scheduler_process_live_v1(self.offer.current.owner.task)});
+        if self.caller==1 && (s.withdrawal || unsafe {lens_missing()}) {return Err(DENIED);}
+@@PENDING_CLOCK@@
+        Ok(())
+    }
+    fn complete(&self,_:&mut Store,_:(),answer:&Answer)->wire::Reply{
+@@ERROR_RESULT@@
+        invariant()
+    }
+}
+@@PENDING@@
+@@WAKE_REVISIT@@
+@@COMPLETE_POLL@@
+struct Plan {operation:u32,bytes:u32,deadline:u64,address:u64}
+fn request(caller:usize,plan:&Plan)->wire::Reply {
+    let mut g=Guard::enter().unwrap();
+    assert!(!g.supervisor && caller<=1);
+    let n=0;
+    let task=g.task;
+    assert!(!unsafe {os_scheduler_process_live_v1(task)});
+    if caller==1 {unsafe {lens_delay(0)}}
+@@BINDING@@
+@@ADMISSION@@
+    let w=&mut g.store().first.workers.io;
+@@SERIAL@@
+    // No user pointer, handle or live generation in this model.
+    let offer=Offer {serial,generation:0,current:Actor{owner:Owner{task}},
+        role:1,reserved:0,data:[0;8],handle:0,
+@@WIRE_TIME@@
+@@ENQUEUE@@
+    if caller==1 {unsafe {lens_delay(1)}}
+@@PARK@@
+    invariant() // a finite RECV gets only final timeout here
+}
+fn read_deadline(r:Offer)->Result<(),u32>{
+@@BROKER_CLOCK@@
+    Ok(())
+}
+fn pass(x:Exchange)->bool {
+    if x.caller==0 {
+        let _g=Guard::enter().unwrap();
+        assert_eq!(unsafe {pending()}.serial,0); // pre-BIND local AGAIN
+        return false;
+    }
+    let request={
+        let g=Guard::enter().unwrap();
+        assert!(g.supervisor);
+        unsafe {lens_delay(2)}
+        let r=unsafe {pending()};
+        if r.serial==0 {return false;}
+        assert_eq!(r.serial,x.offer.serial);
+        unsafe {lens_delay(3)}
+        if r.op==wire::READ {
+            assert_eq!(r.bytes,184);
+            if let Err(e)=read_deadline(r) {
+                unsafe {finish(r.serial,&Answer{status:e})}
+                return true; // negative reply delivered, no sample
+            }
+        } else {assert_eq!((r.op,r.bytes,r.deadline),(BIND,0,0));}
+        r
+    };
+    // Inert, read-only failure cut. No VFS or device. The observer is
+    // given "notice unknown", never a simulated completed transfer.
+    assert!(unsafe {os_scheduler_service_context_v1()});
+    unsafe {lens_delay(4)}
+    trace::os_installed_mount_sample_v1(0,false);
+    let mut g=Guard::enter().unwrap();
+    let again=unsafe {pending()};
+    // Reflect withdrawal before finish on the negative path only.
+    // There is no authority to withdraw in this harness.
+    g.store().withdrawal=true;
+    if again.serial!=0 {
+        assert_eq!(again.serial,request.serial);
+        unsafe {finish(again.serial,&Answer{status:wire::IO})}
+    }
+    false
+}
+#[no_mangle]
+pub extern "C" fn lens_reset(op:u32) {
+    assert!(unsafe {os_scheduler_service_context_v1()});
+    let s=unsafe {&mut *BSP.0.get()};
+    s.withdrawal=false;
+    let w=&s.first.workers.io;
+    assert!(w.selected.is_none() && w.slots.iter().all(Option::is_none));
+    assert_eq!(w.bound,[false;2]);
+    trace::reset(op as u8);
+}
+#[no_mangle]
+pub extern "C" fn lens_tick(t:u64) { trace::clock(t); }
+#[no_mangle]
+pub extern "C" fn lens_request(caller:u32,bytes:u32,end:u64)->u32{
+    let plan=Plan{operation:if caller==1 {wire::READ}else{wire::RECV},bytes,deadline:end,address:0};
+    let r=request(caller as usize,&plan);
+    assert!(r.status>0 && r.value==0);
+    if caller==1 {trace::returned(r.status);}
+    r.status as u32
+}
+#[no_mangle]
+pub extern "C" fn lens_poll()->u32 {
+    let turn=trace::take_turn();
+    let (selected,sleeping)={
+        let mut g=Guard::enter().unwrap();
+        assert!(g.supervisor);
+@@SELECT@@
+    let delivered=selected.is_some_and(pass);
+    assert!(selected.is_some() || sleeping);
+    let mut g=Guard::enter().unwrap();
+    assert!(g.supervisor);
+@@REVISIT@@
+    selected.map_or(0,|x|x.caller as u32+1)
+}
