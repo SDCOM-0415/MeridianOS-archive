@@ -1,0 +1,20 @@
+gcc O0 PASS protected console retirement: 23 inert cases
+gcc O2 PASS protected console retirement: 23 inert cases
+clang O0 PASS protected console retirement: 23 inert cases
+clang O2 PASS protected console retirement: 23 inert cases
+off preprocessing byte-identical
+gcc main PS2=0 object compiled
+gcc main PS2=1 object compiled
+gcc PS2 driver compiled only with invalid length fixture
+clang main PS2=0 object compiled
+clang main PS2=1 object compiled
+clang PS2 driver compiled only with invalid length fixture
+         U os_arch_halt
+         U os_x86_installed_console_retire_v1
+00000000 T os_x86_installed_console_retire_v1
+
+Original full log SHA-256:
+67968c950f906a32c3917f725f1217d48d77651fbdc05520ee548fcf04fd5508  host.log
+6f33cd62dca8cdf70687665c0a7166b5e5930ca9a34067e9ee4b524ea171b106  compile.log
+c4a9b2abce93519bb4c10f94777969149c67bd4203d4e27c04de4d2482aeffdc  baseline-off.i
+c4a9b2abce93519bb4c10f94777969149c67bd4203d4e27c04de4d2482aeffdc  candidate-off.i
