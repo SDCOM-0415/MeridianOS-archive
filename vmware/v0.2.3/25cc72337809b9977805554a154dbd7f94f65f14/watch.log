@@ -1,0 +1,118 @@
+Refreshing run status every 15 seconds. Press Ctrl+C to quit.
+
+* v0.2.3 Release ISO · 52321847389
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Build ISO in 1m17s (ID 161818340144)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Validate version
+  ✓ Install toolchain
+  ✓ Fetch and verify pinned tools from the GitHub archive
+  ✓ Build and test
+  ✓ Boot smoke (UEFI + Legacy BIOS)
+  ✓ Package ISO
+  ✓ Run actions/upload-artifact@v4
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Mirror to CNB Release (ID 161819181329)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/download-artifact@v4
+  * Sync release tag to CNB
+  * Ensure CNB Release exists
+  * Upload attachments to CNB Release
+  * Post Run actions/checkout@v4
+* Publish GitHub Release (ID 161819181381)
+  ✓ Set up job
+  * Run actions/checkout@v4
+  * Run actions/download-artifact@v4
+  * Publish
+  * Post Run actions/checkout@v4
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Build ISO: .github#4
+
+Refreshing run status every 15 seconds. Press Ctrl+C to quit.
+
+* v0.2.3 Release ISO · 52321847389
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Build ISO in 1m17s (ID 161818340144)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Validate version
+  ✓ Install toolchain
+  ✓ Fetch and verify pinned tools from the GitHub archive
+  ✓ Build and test
+  ✓ Boot smoke (UEFI + Legacy BIOS)
+  ✓ Package ISO
+  ✓ Run actions/upload-artifact@v4
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+* Mirror to CNB Release (ID 161819181329)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Sync release tag to CNB
+  ✓ Ensure CNB Release exists
+  * Upload attachments to CNB Release
+  * Post Run actions/checkout@v4
+✓ Publish GitHub Release in 12s (ID 161819181381)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Publish
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Build ISO: .github#4
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Publish GitHub Release: .github#2
+
+✓ v0.2.3 Release ISO · 52321847389
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Build ISO in 1m17s (ID 161818340144)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Validate version
+  ✓ Install toolchain
+  ✓ Fetch and verify pinned tools from the GitHub archive
+  ✓ Build and test
+  ✓ Boot smoke (UEFI + Legacy BIOS)
+  ✓ Package ISO
+  ✓ Run actions/upload-artifact@v4
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Mirror to CNB Release in 31s (ID 161819181329)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Sync release tag to CNB
+  ✓ Ensure CNB Release exists
+  ✓ Upload attachments to CNB Release
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ Publish GitHub Release in 12s (ID 161819181381)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/download-artifact@v4
+  ✓ Publish
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Build ISO: .github#4
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Publish GitHub Release: .github#2
+

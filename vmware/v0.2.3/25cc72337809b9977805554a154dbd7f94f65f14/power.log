@@ -1,0 +1,12 @@
+Selected VMware and vmrun messages (host paths omitted)
+[initial serial setup]
+serial0: Unable to create the server-side instance of the "\.\pipe\Meridian023-9LWCgG" named pipe: The filename, directory name, or volume label syntax is incorrect.
+The device will be disconnected.
+[captureScreen]
+Error: 此虚拟机不允许执行匿名客户机操作。必须先调用 VixVM_LoginInGuest，才能执行客户机操作
+[BIOS shutdown]
+2026-12-28T15:11:33.671Z In(05) vcpu-0 PIIX4: PM Soft Off.  Good-bye.
+2026-12-28T15:11:34.011Z In(05) vmx VMX exit (0).
+[UEFI shutdown]
+2026-12-28T15:13:23.070Z In(05) vcpu-0 PIIX4: PM Soft Off.  Good-bye.
+2026-12-28T15:13:23.487Z In(05) vmx VMX exit (0).

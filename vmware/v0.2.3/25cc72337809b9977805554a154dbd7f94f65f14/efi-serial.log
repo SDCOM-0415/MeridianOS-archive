@@ -1,0 +1,52 @@
+UEFI: booting x86-64
+Meridian OS | x86-64 | v0.2.3
+UEFI: ExitBootServices complete
+GOP 1024x768 pitch=4096
+Image base=0x0000000000200000
+Boot ABI v1 image_bytes=5091328 stack_bytes=65536 descriptor_bytes=24
+UEFI memory map entries=30
+MM: kernel PE split WP=1 NX=1
+MM: 2 MiB identity leaves=2022 PE splits=1
+MM: self-test passed
+MEM total_pages=1036270 free_pages=1036249 cr3=0x0000000000100000
+MM: high pages self-test passed; pages=262144
+Clock: PIT Hz=1193182 divisor=11932 resolution_ns=10000151 wall=RTC (unverified)
+APIC: no compatible MADT; using PIC
+IRQ v1: PIC PIT=32 PS/2=33
+PS/2 keyboard ready
+PCI functions=43
+PCIe: unsupported host; legacy config only
+EARLY: ELF mapped and released; not run
+EARLY: loads=2 image=2 stack=4 tables=5 entry=0x00000080000000b0
+IOMMU: ACPI=none-reported translation=unverified direct=allowed isolation=none
+DMA v1: AHCI port=0 64-bit coherent direct; no IOMMU isolation
+AHCI: SATA port=0 model=VMware Virtual SATA Hard Drive sectors=20971520 DMA28 single-sector flush
+AHCI: sd0 installed 10240 MiB
+RNG v1: unseeded (no trusted source)
+
+[VT1]
+Meridian OS | TTY1
+Switch: Alt+F1/F2 or serial Ctrl+] then 1/2.
+Type help for commands.
+Files: RAMFS (lost on reboot).
+TTY1 OS:/> version
+Meridian OS v0.2.3 (TTY ABI v1)
+TTY1 OS:/> uname
+Meridian OS x86_64
+TTY1 OS:/> uptime
+0:00:19
+TTY1 OS:/> df
+RAMFS /  0/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> tty
+TTY1 canonical echo=on intr=on
+TTY1 OS:/> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci rng ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Install: install upgrade (Live media)
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS:/> 

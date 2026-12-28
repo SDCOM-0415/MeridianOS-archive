@@ -1,0 +1,17 @@
+[2J[HTTY1 OS:/> df
+RAMFS /  0/32 slots used; 1024 bytes/file; volatile
+TTY1 OS:/> tty
+TTY1 canonical echo=on intr=on
+TTY1 OS:/> help
+help - commands
+System: version clear uptime date uname whoami hostname env history
+Resources: ps free mem pci rng ticks threads sched disk
+Power: reboot shutdown fault
+Files: ls cd pwd cat write mkdir rm cp mv touch edit df
+Language: lang [en|zh-CN|zh-TW]
+Install: install upgrade (Live media)
+Terminal: tty echo raw
+Ctrl+C - cancel input    Ctrl+U - erase line
+TTY1 OS:/> version
+Meridian OS v0.2.3 (TTY ABI v1)
+TTY1 OS:/> 
