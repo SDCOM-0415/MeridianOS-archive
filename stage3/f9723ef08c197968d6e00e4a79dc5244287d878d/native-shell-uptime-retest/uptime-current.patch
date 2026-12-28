@@ -1,0 +1,82 @@
+--- a/host.c
++++ b/host.c
+@@ -22,7 +22,7 @@
+     Reply info, sample;
+     unsigned info_queries, time_queries, labels, writes;
+     unsigned short_limit, write_mode;
+-    bool clock_source, pair;
++    bool clock_source, pair, sequence;
+     unsigned seq, pending, stage, finish, broker_failure;
+     char out[512], err[1024], file[256];
+ } f;
+@@ -47,11 +47,22 @@
+         assert(!q->a && !q->b && !q->c && !q->d);
+     switch(op) {
+     case MERIDIAN_NATIVE_INFO_V1:
++        /* First INFO is the entry check. Suppress the fourth command's bit. */
++        if (f.sequence && f.info_queries == 4) {
++            ++f.info_queries;
++            return (Reply){0,AVAILABLE & ~BIT(MONOTONIC_NS)};
++        }
+         return f.info_queries++ ? f.info : (Reply){0,AVAILABLE};
+     case MERIDIAN_NATIVE_PID_V1: return (Reply){0,37};
+     case MERIDIAN_NATIVE_MONOTONIC_NS_V1:
+         ++f.time_queries;
+         ++samples;
++        if (f.sequence) {
++            const uint64_t seconds[] = {86399,86400,0,90123};
++            assert(f.time_queries <= 4);
++            if (f.time_queries == 3) return (Reply){MERIDIAN_NATIVE_UNAVAILABLE_V1,0};
++            ticks=(seconds[f.time_queries-1]*1193182+11931)/11932;
++        }
+         if (f.clock_source) { ++real_checks; return sample_now(); }
+         return f.sample;
+     case MERIDIAN_NATIVE_HOSTNAME_V1:
+@@ -203,6 +214,29 @@
+     fresh(); f.info.value=0;
+     check("uptime\necho ok\n",false,0,"ok\n",unavailable,2,0);
+ }
++static void sequence(void) {
++    /* Same input stream, short writes, real clock arithmetic and a controlled
++     * counter. Neither temporary failure may reuse the prior day's output. */
++    fresh(); f.clock_source=f.sequence=true; f.short_limit=1;
++    check("uptime\nuptime\nuptime\nuptime\nuptime\n",false,0,
++          "23:59:59\n24:00:00\n25:02:03\n",
++          "mrdsh: uptime unavailable\nmrdsh: uptime unavailable\n",6,4);
++    assert(f.writes==27);
++#ifdef MRD_INSTALLED_OUTPUT
++    for(unsigned op=1;op<=2;++op) {
++        const char *s=op==1 ? "uptime > t.txt\n" : "uptime >> t.txt\n";
++        for(unsigned mode=ZERO;mode<=EXCESS;++mode) {
++            fresh(); f.pair=true; f.write_mode=mode;
++            check(s,false,125,"",invalid,2,1);
++            assert(f.stage==op && f.finish==3 && f.writes==1 && !f.file[0]);
++        }
++        fresh(); f.pair=true;
++        check(op==1 ? "uptime now > t.txt\n" : "uptime now >> t.txt\n",
++              false,2,"","mrdsh: syntax error\n",1,0);
++        assert(!f.stage && !f.writes);
++    }
++#endif
++}
+ static void syntax(void) {
+     const char *bad[]={"uptime now","uptime --","uptime ''","'uptime'","\"uptime\"","up\\time",
+         "T=uptime\n$T","T=time\nup$T","uptime >","uptime >> ../abc","uptime > $T"};
+@@ -216,7 +250,7 @@
+     fresh(); check("uptime >> t.txt\n",false,1,"","mrdsh: file service unavailable\n",2,1);
+     for(unsigned mode=STOP;mode<=PARTIAL;++mode) {
+         fresh(); f.write_mode=mode; f.short_limit=2;
+-        check("uptime\n",false,1,mode==PARTIAL?"0:":"",
++        check("uptime\n",false,mode==ZERO || mode==EXCESS ? 125 : 1,mode==PARTIAL?"0:":"",
+               (mode==STOP || mode==PARTIAL)?"mrdsh: output failed\n":invalid,2,1);
+     }
+ #ifdef MRD_INSTALLED_OUTPUT
+@@ -257,7 +291,7 @@
+     fresh(); check("hostname\n",false,127,"","mrdsh: no program grant\n",1,0);
+ #endif
+ #ifdef MRD_INSTALLED_MONOTONIC
+-    times(); replies(); syntax();
++    times(); replies(); syntax(); sequence();
+ #else
+     fresh(); check("uptime\n",false,127,"","mrdsh: no program grant\n",1,0);
+     fresh(); check("uptime > t.txt\n",false,127,"","mrdsh: no program grant\n",1,0);
