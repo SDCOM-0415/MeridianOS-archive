@@ -1,0 +1,22 @@
+Initial UEFI C invocation (host toolchain target description mismatch; retried):
+error: backend data layout 'e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128' does not match expected target description 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+1 error generated.
+
+Independent library profiles: 9
+A/B submitted/drawn pure comparisons=1396
+OFF identical: x86_64-unknown-linux-gnu 0
+OFF identical: x86_64-unknown-none 0
+OFF identical: x86_64-unknown-uefi 0
+A/B submitted/drawn pure comparisons=1396
+OFF identical: x86_64-unknown-linux-gnu 2
+OFF identical: x86_64-unknown-none 2
+OFF identical: x86_64-unknown-uefi 2
+A/B submitted/drawn pure comparisons=1396
+OFF identical: x86_64-unknown-linux-gnu z
+OFF identical: x86_64-unknown-none z
+OFF identical: x86_64-unknown-uefi z
+
+Original SHA256 (entire logs):
+d591c35e4784717dcdd57bad0cc0eebb47e51cf98f9eb0fec2e80d34b73886fa  attempt1.log
+b175add9e7395b134c02865208af65cf56c3d8d442e8655609e0543d92174030  build.log
+f4b7b84e047162a9ebe55efcb1f06c79bd4a2d6503e9330b9491aee08a5d1906  test.log
