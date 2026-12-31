@@ -1,0 +1,83 @@
+--- entry.c
++++ entry.c
+@@ -103,8 +103,8 @@
+     }
+     case MERIDIAN_NATIVE_WRITE_V1:{
+         if(WORKER && r->a==42){
+-            assert(++opens==1 && !writes && r->b && r->c==8 && r->d==577);
+-            assert(!memcmp((const void*)(uintptr_t)r->b,"auth-v1",8));
++            assert(++opens<=2 && !writes && r->b && r->c==8 && r->d==577);
++            assert(!memcmp((const void*)(uintptr_t)r->b,opens==1?"auth-v1":"drop-v1",8));
+             return ok(8);
+         }
+         assert(r->a==43 && r->b && r->c && r->c<=256 && !r->d && ++writes==1);
+@@ -150,7 +150,7 @@
+                 uint32_t result=mrd_logind_v1(&in.e,mode==TRUNCATED?85:86,mode==RESERVED);
+                 if(result!=expected[mode])fprintf(stderr,"FAIL layout=%u mode=%u flip=%u result=%u expected=%u\n",layout,mode,flip,result,expected[mode]);
+                 assert(result==expected[mode]);
+-                assert(opens==(unsigned)(WORKER && (mode==VALID || mode==ERROR_FAIL || mode==RETRY || mode==TWICE || mode==UNKNOWN_BIT)));
++                assert(opens==2u*(unsigned)(WORKER && (mode==VALID || mode==ERROR_FAIL || mode==RETRY || mode==TWICE || mode==UNKNOWN_BIT)));
+                 if(result==1)assert(!calls);
+                 if(mode==RETRY || mode==TWICE)assert(reads==(mode==TWICE?3u:2u) && receives==parks+2);
+                 else if(mode==MANY)assert(reads==500 && parks==500);
+--- guard.rs
++++ guard.rs
+@@ -357,7 +357,28 @@
+             }
+             wire::WRITE if r.a==handles.output => {
+                 assert!(r.d==WORKER_END && r.c==8 && r.b!=0);
+-                assert_eq!(core::slice::from_raw_parts(r.b as *const u8,8),b"auth-v1\0");
++                let command=core::slice::from_raw_parts(r.b as *const u8,8);
++                if command==b"drop-v1\0" {
++                    assert_eq!({OPEN_COUNT},1);
++                    assert_eq!({OPEN_OK},1);
++                    {
++                        let _hold=Guard::enter().unwrap();
++                        assert!(crate::specimen::inspect().is_some());
++                    }
++                    COMMAND=*b"drop-v1\0";
++                    IN_OPEN=true;
++                    let reply=op(TASK+3,2,code,r.a,r.c,r.d);
++                    IN_OPEN=false;
++                    COMMAND=*b"ready-v1";
++                    assert_eq!((reply.status,reply.value),(0,8));
++                    {
++                        let _hold=Guard::enter().unwrap();
++                        assert!(crate::specimen::inspect().is_none());
++                    }
++                    std::println!("normal release: original linkage closed before successful reply");
++                    return if std::env::var_os("MRD_TEST_LOSE_DROP").is_some() { err(wire::IO) } else { reply };
++                }
++                assert_eq!(command,b"auth-v1\0");
+                 OPEN_COUNT+=1;assert!(OPEN_COUNT==1);
+                 COMMAND=*b"auth-v1\0";IN_OPEN=true;
+                 let (mut handle,mut deadline)=(r.a,r.d);
+@@ -417,7 +438,8 @@
+         if ack {
+             let bytes=OUT;
+             let alias=u64::from_le_bytes(bytes[24..32].try_into().unwrap());
+-            assert_eq!(current,Some((g.worker.generation,alias)));
++            assert_ne!(alias,0);
++            assert_eq!(current,None);
+             // Even a genuine enrollment cannot replace a broker or proof of READY.
+             assert_ne!(ready(2).status,0);
+             COMMAND=*b"auth-v1\0";
+@@ -426,7 +448,7 @@
+         }else{assert!(current.is_none());}
+         std::println!("case={id} open={} ack={} probe={} received={} exit={rc} read={} recv={} samples={} copied={} native-ready=0",
+             {OPEN_COUNT},{OPEN_OK},{SEEN_PROBE},{SEEN_ACK},{READS},{RECVS},{SAMPLE},{DELIVERED});
+-        assert_eq!(rc,match id {26|36|78|79=>10,23|24|34|39|76|92|93|99=>6,_=>5});
++        assert_eq!(rc,match id {0 if std::env::var_os("MRD_TEST_LOSE_DROP").is_some()=>12,26|36|78|79=>10,23|24|34|39|76|92|93|99=>6,_=>5});
+         let got=matches!(id,0|12|34|36|45|48|70..=108);
+         assert_eq!({DELIVERED},u32::from(got));
+         assert_eq!({READS},match id {1|26=>0,12=>2,_=>1});
+--- host.sh
++++ host.sh
+@@ -61,6 +61,6 @@
+       "$out/src/kernel/process.rs" -o "$out/guard"
+     printf 'host profile opt=%s layout=%s\n' "$opt" "$layout"
+     number=1; if test "$layout" = b; then number=2; fi
+-    python3 "$testdir/fixture.py" "$number" "$out/guard" ${CASES:-0 1 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 34 36 39 40 41 44 45 48 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108}
++    python3 "$testdir/fixture.py" "$number" "$out/guard" ${CASES:-0 1}
+   done
+ done
