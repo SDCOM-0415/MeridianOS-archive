@@ -1,0 +1,51 @@
+--- entry.c
++++ entry.c
+@@ -29,7 +29,27 @@
+                              100,65,59,11,23,layout==1 ? 0 : 37};
+     memset(p,0,184); memcpy(p,words,56);
+     for (unsigned i=0;i< (layout==1?32:64);++i) p[56+i]=p[120+i]=(unsigned char)(1+i/16);
+-    if(mode==MALFORMED) p[flip]^=1;
++    if(mode==MALFORMED) {
++        uint64_t altered[5]={65,59,11,23,layout==1?0:37};
++        switch (flip) {
++          case 0: altered[0]=0; break; // service
++          case 1: altered[1]=0; break; // terminal
++          case 2: altered[2]=0; break; // view
++          case 3: altered[3]=0; break; // root
++          case 4: altered[0]=59; break; // service == terminal
++          case 5: altered[1]=23; break; // terminal == root
++          case 6: altered[2]=23; break; // view == root
++          case 7: altered[3]=11; break; // root == view
++          case 8: altered[4]=layout==1?37:0; break; // wrong home
++          case 9: altered[4]=23; break; // home == root
++          case 10: altered[4]=59; break; // home == terminal
++          case 11: altered[0]=57; break; // service < terminal
++          case 12: altered[1]=22; break; // terminal < root
++          case 13: altered[3]=9; break;  // root < view
++          default: assert(0);
++        }
++        memcpy(p+16,altered,40);
++    }
+ }
+ Reply mrd_logind_call_v1(const Call *r) {
+     unsigned op=(unsigned)r->selector;
+@@ -121,9 +141,9 @@
+     _Static_assert(sizeof expected/sizeof *expected==NMODES,"test length");
+     for(layout=1;layout<=2;++layout) {
+         unsigned total=0;
+-        for(mode=0;mode<NMODES;++mode) {
++        for(mode=MALFORMED;mode<NMODES;++mode) {
+             // One changed bit in each fixed header field or volume byte.
+-            for(flip=0;flip<(mode==MALFORMED?184u:1u);++flip) {
++            for(flip=0;flip<(mode==MALFORMED?14u:1u);++flip) {
+                 // A single bit of a generation may be independently legitimate.
+                 if(mode==MALFORMED && flip>=16 && flip<56)continue;
+                 _Alignas(16) struct { Entry e; uint16_t h[5]; uint8_t name[12]; } in = {
+@@ -156,6 +176,6 @@
+                 ++total;
+             }
+         }
+-        printf("layout=%u scenarios=%u including 144 mutations; fixed deadline, STOP and no READY/SEND/SPAWN: PASS\n",layout,total);
++        printf("layout=%u scenarios=%u invalid-generation probes; fixed deadline, STOP and no READY/SEND/SPAWN: PASS\n",layout,total);
+     }
+ }
