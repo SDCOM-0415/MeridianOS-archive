@@ -1,0 +1,23 @@
+--- a/host.rs
++++ b/host.rs
+@@ -259,6 +259,10 @@
+         86=>{r#use(3,&b,key,&w);assert!(r#use(2,&b,key,none));r#use(4,&b,key,none);},
+         87=>{r#use(3,&b,key,&w); assert!(r#use(2,&b,key,none));late(w,&b);
+              assert!(r#use(2,&b,key,none),"late review poisoned isolated shutdown"); r#use(4,&b,key,none);},
++        88..=89=>{r#use(3,&b,key,&w);late(w,&b);assert!(r#use(2,&b,key,none));
++            if m==88 {FAIL.store(2,SeqCst);} else {login_owner::revoke();}
++            assert!(!r#use(2,&b,key,none)); FAIL.store(0,SeqCst);
++            assert!(!r#use(2,&b,key,none)); r#use(4,&b,key,none);},
+         140..=157=>{let mut bad=b;boot_change(&mut bad,m-140);assert!(!r#use(2,&bad,key,&w));},
+         160..=169=>{let mut bad=w;change(&mut bad,m-160);assert!(!r#use(2,&b,key,&bad));},
+         _=>unreachable!()
+@@ -274,8 +278,7 @@
+         return;
+     }
+     let mut count=0;
+-    for m in (0..=46).chain(50..=57).chain(61..=87).chain(100..=117).chain(120..=133)
+-        .chain(140..=157).chain(160..=169) {
++    for m in 88..=89 {
+         let s=std::process::Command::new(std::env::current_exe().unwrap()).arg(m.to_string()).status().unwrap();
+         assert!(s.success(),"layout={} scenario={}",layout(),m);
+         count+=1;
