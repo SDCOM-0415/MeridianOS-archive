@@ -1,0 +1,46 @@
+diff --git a/src/kernel/ext4_mount.rs b/src/kernel/ext4_mount.rs
+index 01f7d45..98368c0 100644
+--- a/src/kernel/ext4_mount.rs
++++ b/src/kernel/ext4_mount.rs
+@@ -74,7 +74,7 @@ unsafe fn confirm_runs(source: &mut Volume<'_>, seal: &Seal, read: ReadRun) -> C
+     while at < ids.len() {
+         let first = ids[at];
+         let mut n = 1;
+-        while n < 8 && ids.get(at + n) == Some(&(first + n as u32)) { n += 1; }
++        while n < 1 && ids.get(at + n) == Some(&(first + n as u32)) { n += 1; }
+         let mut bytes = 0;
+         let data = read(source.0.context, first, n as u32, &mut bytes);
+         if data.is_null() || bytes as usize != n * size_of::<Block>() { return Err(Io); }
+diff --git a/src/kernel/partuuid.rs b/src/kernel/partuuid.rs
+index 176cd61..8d34c2c 100644
+--- a/src/kernel/partuuid.rs
++++ b/src/kernel/partuuid.rs
+@@ -149,27 +149,11 @@ const fn advance_byte(mut value: u32) -> u32 {
+     value
+ }
+ 
+-// Only the installed service broker repeats a complete GPT scan within
+-// each observation. Keep the 1 KiB read-only table out of ordinary / Live.
+-#[cfg(os_installed_broker)]
+-static GPT_CRC: [u32; 256] = {
+-    let mut table = [0; 256];
+-    let mut i = 0;
+-    while i < table.len() {
+-        table[i] = advance_byte(i as u32);
+-        i += 1;
+-    }
+-    table
+-};
+-
+ #[inline(always)]
+ fn crc32_extend(mut crc: u32, bytes: &[u8]) -> u32 {
+     for &b in bytes {
+         let value = crc ^ u32::from(b);
+-        #[cfg(os_installed_broker)]
+-        { crc = (value >> 8) ^ GPT_CRC[value as u8 as usize]; }
+-        #[cfg(not(os_installed_broker))]
+-        { crc = advance_byte(value); }
++        crc = advance_byte(value);
+     }
+     crc
+ }

@@ -1,0 +1,101 @@
+[control/bios-1] whole-boot reads=9611, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 8 0 1
+
+[control/bios-2] whole-boot reads=9611, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 23 0 1
+
+[control/bios-3] whole-boot reads=9611, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 11 0 1
+
+[single/bios-1] whole-boot reads=14934, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 29 0 2
+
+[single/bios-2] whole-boot reads=14934, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 17 0 1
+
+[single/bios-3] whole-boot reads=14542, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 13 0 0
+
+[bit/bios-1] whole-boot reads=9610, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 7 0 1
+
+[bit/bios-2] whole-boot reads=9735, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 9 0 1
+
+[bit/bios-3] whole-boot reads=9610, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 7 0 1
+
+[combined/bios-1] whole-boot reads=14148, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 19 0 1
+
+[combined/bios-2] whole-boot reads=14540, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 11 0 0
+
+[combined/bios-3] whole-boot reads=14540, flushes=0, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 13 0 1
+
+[control/uefi-1] whole-boot reads=8255, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 10 0 1
+
+[control/uefi-2] whole-boot reads=8130, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 8 0 1
+
+[control/uefi-3] whole-boot reads=8185, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 8 0 1
+
+[single/uefi-1] whole-boot reads=13061, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 14 0 1
+
+[single/uefi-2] whole-boot reads=12698, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 13 0 0
+
+[single/uefi-3] whole-boot reads=13453, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 12 0 1
+
+[bit/uefi-1] whole-boot reads=8130, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 8 0 1
+
+[bit/uefi-2] whole-boot reads=8130, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 8 0 1
+
+[bit/uefi-3] whole-boot reads=8255, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 9 0 1
+
+[combined/uefi-1] whole-boot reads=12444, flushes=6, writes=0
+
+[combined/uefi-2] whole-boot reads=13061, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 12 0 1
+
+[combined/uefi-3] whole-boot reads=12745, flushes=6, writes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 11 0 1
+
+[extended/control/uefi]
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 7 0 1
+
+[extended/combined/uefi]
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 27 0 2
