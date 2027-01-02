@@ -1,0 +1,24 @@
+gcc O0
+role=1: exact 176/184-byte frames, malformed lengths, phase, clock, geometry, routes and handles checked
+role=2: exact 176/184-byte frames, malformed lengths, phase, clock, geometry, routes and handles checked
+5760 cross-language single-bit mismatch rejections passed
+clang O0
+role=1: exact 176/184-byte frames, malformed lengths, phase, clock, geometry, routes and handles checked
+role=2: exact 176/184-byte frames, malformed lengths, phase, clock, geometry, routes and handles checked
+5760 cross-language single-bit mismatch rejections passed
+gcc O2
+role=1: exact 176/184-byte frames, malformed lengths, phase, clock, geometry, routes and handles checked
+role=2: exact 176/184-byte frames, malformed lengths, phase, clock, geometry, routes and handles checked
+5760 cross-language single-bit mismatch rejections passed
+clang O2
+role=1: exact 176/184-byte frames, malformed lengths, phase, clock, geometry, routes and handles checked
+role=2: exact 176/184-byte frames, malformed lengths, phase, clock, geometry, routes and handles checked
+5760 cross-language single-bit mismatch rejections passed
+
+[v1 ELF 对比]
+mountd identical c9f30d1ef19f79209bde4645f41a47d1bfe76755b058b62fc23f23efaae8eaa9
+deviced identical 8cb88de7388e9e346b20c4f08acc20858dda41a88130c05321aa27de9e609162
+
+[通常构建]
+Ran 23 tests in 0.136s
+OK
