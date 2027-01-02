@@ -1,0 +1,95 @@
+[control/bios-1] reads=9611 flushes=0 writes=0 written_bytes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 7 0 1
+
+[control/bios-2] reads=9611 flushes=0 writes=0 written_bytes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 1 10 0 1
+
+[control/uefi-1] reads=8130 flushes=6 writes=0 written_bytes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 7 0 1
+
+[control/uefi-2] reads=8130 flushes=6 writes=0 written_bytes=0
+INSTALLED: init and three services signalled ready; no login implied
+INSTALLED DEV QA: first READ timing 0 14 0 1
+
+[before-effective/bios-1] reads=7347 flushes=0 writes=0 written_bytes=0
+INSTALLED QA: first mount 2 1 7 1 4 1 1 2
+INSTALLED QA: mount pending 7
+INSTALLED QA: mount sample split 7 1 2
+INSTALLED DEV QA: first READ timing unavailable
+INSTALLED: init departed; reason=257 code=17; stopped
+
+[before-effective/bios-2] reads=7347 flushes=0 writes=0 written_bytes=0
+INSTALLED QA: first mount 2 1 7 1 4 2 1 1
+INSTALLED QA: mount pending 7
+INSTALLED QA: mount sample split 7 1 2
+INSTALLED DEV QA: first READ timing unavailable
+INSTALLED: init departed; reason=257 code=17; stopped
+
+[before-effective/uefi-1] reads=5866 flushes=6 writes=0 written_bytes=0
+INSTALLED QA: first mount 2 1 7 1 4 1 1 1
+INSTALLED QA: mount pending 7
+INSTALLED QA: mount sample split 7 1 2
+INSTALLED DEV QA: first READ timing unavailable
+INSTALLED: init departed; reason=257 code=17; stopped
+
+[before-effective/uefi-2] reads=5866 flushes=6 writes=0 written_bytes=0
+INSTALLED QA: first mount 2 1 7 1 4 1 1 1
+INSTALLED QA: mount pending 7
+INSTALLED QA: mount sample split 7 1 2
+INSTALLED DEV QA: first READ timing unavailable
+INSTALLED: init departed; reason=257 code=17; stopped
+
+[after-effective/bios-1] reads=7347 flushes=0 writes=0 written_bytes=0
+INSTALLED QA: first mount 2 1 7 1 4 1 1 1
+INSTALLED QA: mount pending 7
+INSTALLED QA: mount sample split 2 6 1
+INSTALLED DEV QA: first READ timing unavailable
+INSTALLED: init departed; reason=257 code=17; stopped
+
+[after-effective/bios-2] reads=7347 flushes=0 writes=0 written_bytes=0
+INSTALLED QA: first mount 2 1 7 1 4 1 1 1
+INSTALLED QA: mount pending 7
+INSTALLED QA: mount sample split 2 6 1
+INSTALLED DEV QA: first READ timing unavailable
+INSTALLED: init departed; reason=257 code=17; stopped
+
+[after-effective/uefi-1] reads=5866 flushes=6 writes=0 written_bytes=0
+INSTALLED QA: first mount 2 1 7 1 4 1 1 1
+INSTALLED QA: mount pending 7
+INSTALLED QA: mount sample split 3 6 1
+INSTALLED DEV QA: first READ timing unavailable
+INSTALLED: init departed; reason=257 code=17; stopped
+
+[after-effective/uefi-2] reads=5866 flushes=6 writes=0 written_bytes=0
+INSTALLED QA: first mount 2 1 7 1 4 1 1 1
+INSTALLED QA: mount pending 7
+INSTALLED QA: mount sample split 3 6 1
+INSTALLED DEV QA: first READ timing unavailable
+INSTALLED: init departed; reason=257 code=17; stopped
+
+[before/bios-1 preflight invalid: delay guard did not engage]
+INSTALLED DEV QA: first READ timing 0 10 0 1
+
+[before/bios-2 preflight invalid: delay guard did not engage]
+INSTALLED DEV QA: first READ timing 1 7 0 1
+
+[before/uefi-1 preflight invalid: delay guard did not engage]
+INSTALLED DEV QA: first READ timing 0 9 0 1
+
+[before/uefi-2 preflight invalid: delay guard did not engage]
+INSTALLED DEV QA: first READ timing 0 9 0 1
+
+[after/bios-1 preflight invalid: delay guard did not engage]
+INSTALLED DEV QA: first READ timing 0 8 0 1
+
+[after/bios-2 preflight invalid: delay guard did not engage]
+INSTALLED DEV QA: first READ timing 0 7 0 1
+
+[after/uefi-1 preflight invalid: delay guard did not engage]
+INSTALLED DEV QA: first READ timing 1 12 0 1
+
+[after/uefi-2 preflight invalid: delay guard did not engage]
+INSTALLED DEV QA: first READ timing 0 13 0 1

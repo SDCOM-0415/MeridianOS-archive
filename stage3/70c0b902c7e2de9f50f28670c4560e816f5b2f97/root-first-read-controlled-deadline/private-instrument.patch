@@ -1,0 +1,68 @@
+diff --git a/src/kernel/installed_storage_broker.rs b/src/kernel/installed_storage_broker.rs
+index 173d26c..1f77e62 100644
+--- a/src/kernel/installed_storage_broker.rs
++++ b/src/kernel/installed_storage_broker.rs
+@@ -85,6 +85,20 @@ extern "C" {
+     fn os_installed_mount_sample_v1(notice: u8, valid: bool, tick: u64);
+ }
+ 
++// Private timing experiment; not part of any ordinary or deployed build.
++#[cfg(any(mrd_local_delay_before, mrd_local_delay_after))]
++fn qa_wait_for_original_deadline(r: &Request) {
++    // The caller holds no process/preemption guard. Let the PIT advance
++    // in the original permanent console without scheduling another task.
++    if !unsafe { os_scheduler_service_context_v1() } { return; }
++    let now = unsafe { os_ticks() };
++    if !(1..=100).contains(&r.deadline.saturating_sub(now)) { return; }
++    while unsafe { os_ticks() } < r.deadline {
++        // SAFETY: the actual service console is interruptible.
++        unsafe { core::arch::asm!("hlt", options(nomem,nostack,preserves_flags)); }
++    }
++}
++
+ fn failed() -> ! { unsafe { os_panic(c"installed storage ledger".as_ptr()) } }
+ struct Hold;
+ impl Hold {
+@@ -374,12 +388,20 @@ impl Registry {
+         let watch = request.role == MOUNT && matches!(request.op,BIND | READ) && fetch == Some(1);
+         #[cfg(os_installed_mount_trace)]
+         if watch { unsafe { os_installed_mount_window_v1(true); } }
++        #[cfg(mrd_local_delay_before)]
++        if watch && request.op == READ && request.bytes == 184 {
++            qa_wait_for_original_deadline(&request);
++        }
+         let sample = fetch.and_then(|n| view.sample(seals, n));
+         #[cfg(os_installed_mount_trace)]
+         if watch {
+             let tick = sample.as_ref().map_or(0, |(mount, _)| mount.header.tick);
+             unsafe { os_installed_mount_sample_v1(os_installed_mount_window_v1(false),sample.is_some(),tick); }
+         }
++        #[cfg(mrd_local_delay_after)]
++        if watch && request.op == READ && request.bytes == 184 && sample.is_some() {
++            qa_wait_for_original_deadline(&request);
++        }
+         #[cfg(os_installed_mount_periodic_trace)]
+         if request.role == MOUNT && request.op == READ && fetch.is_some_and(|seq| seq > 1) {
+             extern "C" { fn os_installed_mount_periodic_sampled_v1(); }
+diff --git a/src/resources/resources.mk b/src/resources/resources.mk
+index 66cf1c0..611b1cd 100644
+--- a/src/resources/resources.mk
++++ b/src/resources/resources.mk
+@@ -565,6 +565,17 @@ $(MRD_BOOT_CODEC): src/resources/installed_root.rs src/resources/system_manifest
+ 	$(RUSTC) $(filter-out --emit=obj,$(RUST_KERNEL_FLAGS)) --target x86_64-unknown-uefi -C no-redzone=yes \
+ 	    $(if $(filter 1,$(EXT4_PROBE)),--cfg mrd_system_manifest_v1 -C codegen-units=1) --crate-name meridian_installed_root $< -o $@
+ 
++# Private disposable timing investigation; never ship this Make change.
++ifneq ($(MRD_LOCAL_DELAY),)
++ifneq ($(INSTALLED_DEV_VALIDATION),1)
++$(error private first-read timing requires development validation)
++endif
++ifneq ($(filter $(MRD_LOCAL_DELAY),before after),$(MRD_LOCAL_DELAY))
++$(error unexpected private delay phase)
++endif
++$(MRD_BOOT)/reader.rs.obj: private RUST_KERNEL_FLAGS += --cfg mrd_local_delay_$(MRD_LOCAL_DELAY)
++$(MRD_BOOT)/reader.rs.obj: mrd-program-force
++endif
+ $(MRD_BOOT)/reader.rs.obj: src/boot/installed/reader.rs src/boot/installed/selection.rs \
+                            src/kernel/installed_view.rs src/kernel/installed_io.rs src/kernel/installed_storage.rs \
+                            src/kernel/installed_storage_broker.rs src/kernel/installed_storage_ipc.rs src/kernel/installed_login_files.rs \
