@@ -1,0 +1,35 @@
+[分卷登记与后续撤销]
+O2: good root_samples=10 home_samples=10 ledger_probes=2 enroll=1 retired=1
+O2: unordered-mounts root_samples=10 home_samples=10 ledger_probes=2 enroll=1 retired=1
+O2: incarnation-alias root_samples=10 home_samples=10 ledger_probes=2 enroll=1 retired=1
+O2: switch-witness root_samples=6 home_samples=6 ledger_probes=1 enroll=1 retired=1
+O2: withdrawn root_samples=7 home_samples=7 ledger_probes=1 enroll=1 retired=1
+O2: replacement root_samples=7 home_samples=7 ledger_probes=1 enroll=1 retired=1
+O2: home-changed root_samples=10 home_samples=10 ledger_probes=2 enroll=1 retired=1
+O2: explicit-veto root_samples=6 home_samples=6 ledger_probes=1 enroll=1 retired=1
+O2: open-live-control existing grant withheld/aborted, disk-lock attempts=1
+O2: open-revoked existing grant withheld/aborted, disk-lock attempts=0
+O2: wrong-record root_samples=1 home_samples=0 ledger_probes=0 enroll=1 retired=1
+O2: wrong-queue root_samples=1 home_samples=0 ledger_probes=0 enroll=1 retired=1
+O2: wrong-mount root_samples=1 home_samples=1 ledger_probes=0 enroll=1 retired=1
+O2: torn root_samples=2 home_samples=1 ledger_probes=0 enroll=1 retired=1
+O2: aliased-sources root_samples=0 home_samples=0 ledger_probes=0 enroll=1 retired=1
+O0/O2 66 cases
+
+[COFF 与默认构建]
+split coff libraries compiled
+legacy coff libraries compiled
+error[E0046]: not all trait items implemented, missing: `approve`, `release`
+  --> coff-probe.rs:65:1
+   |
+65 | impl Authority for ProtectedIssuer {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ missing `approve`, `release` in implementation
+   |
+   = help: implement the missing item: `fn approve(&mut self, _: &Job, _: Option<Previous<'_>>, _: &[u8], _: u32) -> bool { todo!() }`
+   = help: implement the missing item: `fn release(&mut self, _: u64, _: Outcome) { todo!() }`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0046`.
+Ran 23 tests in 0.130s
+OK
