@@ -1,0 +1,35 @@
+[ROOT 页借用：关键通过与拒绝]
+O2: good: verified reads=[716, 2] peak_charged=446 admissions=1 closed=1
+O2: two-reads: verified reads=[717, 2] peak_charged=446 admissions=1 closed=1
+O2: free-page: verified reads=[715, 2] peak_charged=446 admissions=1 closed=1
+O2: gate-loss: verified reads=[715, 2] peak_charged=446 admissions=1 closed=1
+O2: home-link-changed: verified reads=[715, 2] peak_charged=446 admissions=1 closed=1
+O2: read-withdrawal: verified reads=[716, 2] peak_charged=446 admissions=1 closed=1
+O2: after-copy: verified reads=[716, 2] peak_charged=446 admissions=1 closed=1
+O2: post-record: verified reads=[716, 2] peak_charged=446 admissions=1 closed=1
+O2: no-plan: verified reads=[0, 0] peak_charged=0 admissions=0 closed=0
+O2: bad-stamps: verified reads=[0, 0] peak_charged=0 admissions=1 closed=1
+O0/O2 58 cases
+
+[真实 GPT / ext4 普通文件]
+system.img: OK
+home.img: OK
+Two independently fixed raw images matched exact GPT rows, ROOT_B seal and HOME geometry; GPT=10 ROOT prepare=416 ROOT confirm=303 HOME identity=2
+allocated exact raw GPT/ROOT_B content verified, ROOT loan I/O delta=1
+Two independently fixed raw images matched exact GPT rows, ROOT_B seal and HOME geometry; GPT=10 ROOT prepare=416 ROOT confirm=303 HOME identity=2
+free exact raw GPT/ROOT_B content verified, ROOT loan I/O delta=0
+Two independently fixed raw images matched exact GPT rows, ROOT_B seal and HOME geometry; GPT=10 ROOT prepare=416 ROOT confirm=303 HOME identity=2
+boundary exact raw GPT/ROOT_B content verified, ROOT loan I/O delta=0
+unconfirmed page withheld, zeroed, no further I/O
+system.img: OK
+home.img: OK
+
+[COFF]
+Ordinary split libraries and explicit original ROOT reader/provider cross-compiled; incomplete profiles rejected.
+Concrete Controller/RootPages call path compiled to COFF, retains original admission and paired read references, no writer symbols.
+
+[原观察回归] O0/O2 34 cases
+
+[默认检查]
+Ran 23 tests in 0.156s
+OK
