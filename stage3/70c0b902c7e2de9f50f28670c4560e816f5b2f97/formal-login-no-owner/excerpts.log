@@ -1,0 +1,27 @@
+
+[bios]
+validation firmware+boot reads 1671 flushes 0
+INSTALLED: record read; HOME A
+INSTALLED: manifest and 8 system files matched; no execution
+INSTALLED: dedicated console isolated; no input enabled
+INSTALLED: independently provisioned login owner unavailable; no launch
+INSTALLED: cannot install service authority
+INSTALLED: root not bound; stopped
+
+[uefi]
+validation firmware+boot reads 226 flushes 6
+INSTALLED: record read; HOME A
+INSTALLED: manifest and 8 system files matched; no execution
+INSTALLED: dedicated console isolated; no input enabled
+INSTALLED: independently provisioned login owner unavailable; no launch
+INSTALLED: cannot install service authority
+INSTALLED: root not bound; stopped
+
+[preflight]
+first compile: wrong runtime import; corrected
+first carrier build: dual cfg and GPT library missing; corrected
+first carrier check: UEFI carrier readback mismatch; fixture unexpected directory; corrected
+
+[ordinary checks]
+Ran 23 tests in 0.169s
+OK
